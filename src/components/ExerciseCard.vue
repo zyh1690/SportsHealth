@@ -6,7 +6,7 @@
         class="exercise-thumb"
         :src="assetUrl(exercise.image)"
         :alt="exercise.imageAlt"
-        mode="aspectFill"
+        mode="aspectFit"
         lazy-load
       />
       <view class="exercise-main">
@@ -81,7 +81,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import {
   PhArrowSquareOut,
   PhBookOpenText,
@@ -103,6 +103,9 @@ const props = defineProps({
 
 const emit = defineEmits(['update:done'])
 const expanded = ref(props.initiallyExpanded)
+watch(() => props.initiallyExpanded, (shouldExpand) => {
+  if (shouldExpand) expanded.value = true
+})
 const categories = { strength: '力量', stability: '稳定', mobility: '活动度', activate: '控制', respiratory: '呼吸', power: '爆发', carry: '负重行走' }
 const categoryLabel = computed(() => categories[props.exercise.category] || props.exercise.category)
 const equipmentLabel = computed(() => props.exercise.equipment?.length ? props.exercise.equipment.join('、') : '无需器械')
@@ -253,9 +256,33 @@ function toggle() {
 }
 
 @media (max-width: 390px) {
-  .exercise-summary { min-height: 112px; }
-  .exercise-thumb { width: 92px; min-height: 88px; flex-basis: 92px; }
   .exercise-summary { gap: 10px; }
+}
+@media (max-width: 430px) {
+  .exercise-summary {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 52px;
+    align-items: stretch;
+    padding: 12px;
+  }
+  .exercise-thumb {
+    width: 100%;
+    height: 190px;
+    min-height: 0;
+    grid-column: 1 / -1;
+    border-radius: 14px;
+    background: #f7f3ec;
+  }
+  .exercise-main { grid-column: 1; align-self: center; padding: 3px 0; }
+  .summary-actions { grid-column: 2; grid-row: 2; min-height: 92px; justify-self: end; }
+  .exercise-name { font-size: 18px; }
+  .role-badge { font-size: 12px; }
+  .exercise-purpose { font-size: 14px; line-height: 1.55; }
+  .exercise-meta { font-size: 13px; line-height: 1.45; }
+  .detail-label, .warning-title { font-size: 13px; }
+  .detail-line, .detail-copy, .warning-copy { font-size: 14px; }
+  .resource-link { font-size: 13px; }
 }
 @media (min-width: 720px) {
   .exercise-thumb { width: 150px; min-height: 112px; flex-basis: 150px; }

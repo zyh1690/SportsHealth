@@ -10,10 +10,11 @@ const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 const conditions = readJson('content/conditions.json').conditions
 const rehabilitationExercises = readJson('content/exercises.json').exercises
 const performanceExercises = readJson('content/performance-exercises.json').exercises
-const exercises = [...rehabilitationExercises, ...performanceExercises]
+const fitnessOptions = readJson('content/fitness-performance-options.json')
+const exercises = [...rehabilitationExercises, ...performanceExercises, ...fitnessOptions.exercises]
 const rehabilitationGuidance = readJson('content/exercise-guidance.json').guidance
 const performanceGuidance = readJson('content/performance-guidance.json').guidance
-const guidance = [...rehabilitationGuidance, ...performanceGuidance]
+const guidance = [...rehabilitationGuidance, ...performanceGuidance, ...fitnessOptions.exercises]
 const regions = readJson('content/regions.json').regions
 const videos = readJson('content/videos.json').videos
 const trainingSplits = readJson('content/training-splits.json')
@@ -21,10 +22,13 @@ const functionalPrograms = readJson('content/functional-programs.json')
 
 const ids = (items) => new Set(items.map((item) => item.id))
 
-test('all 41 exercises have complete guidance and a project-owned image', () => {
+test('all 61 exercises have complete guidance and a project-owned image', () => {
   assert.equal(rehabilitationExercises.length, 19)
   assert.equal(performanceExercises.length, 22)
-  assert.equal(exercises.length, 41)
+  assert.equal(fitnessOptions.exercises.length, 20)
+  assert.equal(exercises.length, 61)
+  assert.equal(ids(exercises).size, exercises.length, 'exercise IDs must remain unique across all catalogs')
+  assert.equal(new Set(exercises.map((item) => item.name)).size, exercises.length, 'exercise names must remain distinct across all catalogs')
   assert.equal(guidance.length, exercises.length)
   assert.deepEqual([...ids(guidance)].sort(), [...ids(exercises)].sort())
   guidance.forEach((item) => {
@@ -103,6 +107,19 @@ test('sport tracks contain resolved purpose-led modules and the confirmed 22 per
   assert.deepEqual(fitness.modules.filter((module) => module.priority === 'optional').map((module) => module.code), ['B'])
   const forbiddenWarmups = new Set(['ex-90-90-hip-switch', 'ex-shoulder-cars', 'ex-hip-cars'])
   fitness.modules.flatMap((module) => module.exercises).forEach((item) => assert.ok(!forbiddenWarmups.has(item.exerciseId)))
+  assert.deepEqual(fitness.modules.map((module) => fitnessOptions.alternatives[module.id]?.length), [8, 8, 4])
+  const optionIds = fitness.modules.flatMap((module) => {
+    const defaults = new Set(module.exercises.map((item) => item.exerciseId))
+    return fitnessOptions.alternatives[module.id].map((option) => {
+      assert.ok(defaults.has(option.replaces), `${module.id}: invalid default slot ${option.replaces}`)
+      assert.ok(exerciseIds.has(option.exerciseId), `${module.id}: unknown alternative ${option.exerciseId}`)
+      assert.ok(option.purpose)
+      assert.ok(!forbiddenWarmups.has(option.exerciseId))
+      return option.exerciseId
+    })
+  })
+  assert.equal(new Set(optionIds).size, 20)
+  assert.deepEqual(new Set(optionIds), ids(fitnessOptions.exercises))
 })
 
 test('pes anserine guidance is searchable by confirmed common terms', () => {

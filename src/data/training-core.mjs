@@ -33,6 +33,26 @@ function uniqueStrings(items) {
   return [...new Set(items.filter((item) => typeof item === 'string' && item.length > 0))]
 }
 
+export function dailyCompletionSummary(planIds = [], completedIds = []) {
+  const uniquePlanIds = uniqueStrings(Array.isArray(planIds) ? planIds : [])
+  const uniqueCompletedIds = uniqueStrings(Array.isArray(completedIds) ? completedIds : [])
+  const planSet = new Set(uniquePlanIds)
+  const completedSet = new Set(uniqueCompletedIds)
+  const completedPlanIds = uniquePlanIds.filter((id) => completedSet.has(id))
+  const extraCompletedIds = uniqueCompletedIds.filter((id) => !planSet.has(id))
+  return {
+    planIds: uniquePlanIds,
+    completedPlanIds,
+    extraCompletedIds,
+    planTotal: uniquePlanIds.length,
+    planCompleted: completedPlanIds.length,
+    extraCompleted: extraCompletedIds.length,
+    percent: uniquePlanIds.length
+      ? Math.round((completedPlanIds.length / uniquePlanIds.length) * 100)
+      : null,
+  }
+}
+
 export function trainingDayExerciseGroups({
   conditions = [],
   selectedConditionIds = [],

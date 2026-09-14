@@ -6,10 +6,12 @@
           <text class="date-label">{{ dateLabel }}</text>
           <text class="page-title">今日工作台</text>
           <view class="local-note"><PhLockKey :size="14" weight="fill" /> 你的选择与打卡只保存在本机</view>
+          <text class="day-progress-copy">{{ progressLabel }}</text>
         </view>
-        <view class="progress-ring" :style="progressStyle">
-          <view class="progress-inner"><text>{{ progressPercent }}%</text></view>
+        <view v-if="!isRecoveryDay" class="progress-ring" :style="progressStyle" :aria-label="progressLabel">
+          <view class="progress-inner"><text>{{ progressSummary.planCompleted }}/{{ progressSummary.planTotal }}</text></view>
         </view>
+        <view v-else class="recovery-pill"><PhMoonStars :size="18" weight="duotone" /><text>恢复日</text></view>
       </view>
 
       <view v-if="!selectedConditions.length" class="empty-state onboarding">
@@ -38,7 +40,7 @@
               <view class="primary-button" @tap="toggleExercise(nextExercise.id, true)">
                 <PhCheckCircle :size="19" weight="fill" /> 完成并继续
               </view>
-              <view class="ghost-button" @tap="goTraining">查看动作</view>
+              <view class="ghost-button" @tap="goTraining('today', nextExercise.id)">查看动作</view>
             </view>
           </view>
         </view>
@@ -146,6 +148,7 @@ import {
   assetUrl,
   chainEdges,
   chainGroups,
+  dailyCompletionSummary,
   getCondition,
   getExercise,
   getFunctionalTrack,
@@ -160,6 +163,8 @@ const {
   selectedConditionIds,
   selectedSplitId,
   selectedSportTrackId,
+  activeDateKey,
+  completedExerciseIds,
   completedSet,
   toggleExercise,
   loadExample,
@@ -167,17 +172,26 @@ const {
 const selectedConditions = computed(() => selectedConditionIds.value.map(getCondition).filter(Boolean))
 const focusPreview = computed(() => selectedConditions.value.slice(0, 3))
 
-const now = new Date()
-const dateLabel = new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric', weekday: 'long' }).format(now)
+const currentDate = computed(() => {
+  const [year, month, day] = activeDateKey.value.split('-').map(Number)
+  return year && month && day ? new Date(year, month - 1, day) : new Date()
+})
+const dateLabel = computed(() => new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric', weekday: 'long' }).format(currentDate.value))
 const selectedSplit = computed(() => selectedTrainingSplit(selectedSplitId.value))
-const todayPlan = computed(() => trainingDayForSplit(selectedSplitId.value, now.getDay()))
+const todayPlan = computed(() => trainingDayForSplit(selectedSplitId.value, currentDate.value.getDay()))
 const isRecoveryDay = computed(() => !todayPlan.value || todayPlan.value.isRest)
 const sessionGroups = computed(() => trainingSessionGroups(selectedConditionIds.value, todayPlan.value))
 const sessionExerciseIds = computed(() => sessionGroups.value.allIds)
 const nextExercise = computed(() => sessionExerciseIds.value.map(getExercise).find((item) => item && !completedSet.value.has(item.id)))
-const completedCount = computed(() => sessionExerciseIds.value.filter((id) => completedSet.value.has(id)).length)
-const progressPercent = computed(() => sessionExerciseIds.value.length ? Math.round((completedCount.value / sessionExerciseIds.value.length) * 100) : 0)
-const progressStyle = computed(() => ({ background: `conic-gradient(var(--color-teal-500) ${progressPercent.value}%, #dedfd9 0)` }))
+const progressSummary = computed(() => dailyCompletionSummary(sessionExerciseIds.value, completedExerciseIds.value))
+const progressStyle = computed(() => ({ background: `conic-gradient(var(--color-teal-500) ${progressSummary.value.percent || 0}%, #dedfd9 0)` }))
+const progressLabel = computed(() => {
+  if (isRecoveryDay.value) return progressSummary.value.extraCompleted
+    ? `恢复日 · 额外完成 ${progressSummary.value.extraCompleted}`
+    : '今天是恢复日'
+  const base = `今日计划 ${progressSummary.value.planCompleted}/${progressSummary.value.planTotal}`
+  return progressSummary.value.extraCompleted ? `${base} · 额外完成 ${progressSummary.value.extraCompleted}` : base
+})
 const estimatedMinutes = computed(() => Math.max(3, Math.min(8, Math.ceil((nextExercise.value?.difficulty || 1) * 2.5))))
 const todayPlanTitle = computed(() => todayPlan.value ? `${todayPlan.value.day} · ${todayPlan.value.focus}` : '今日 · 恢复日')
 const todayPlanLabel = computed(() => todayPlan.value && !todayPlan.value.isRest ? selectedSplit.value.name : '轻松活动，留意整体恢复')
@@ -203,13 +217,14 @@ const chainSummary = computed(() => {
   return `${groupCount} 组关系${unlinkedCount ? ` · ${unlinkedCount} 个待关联` : ''}`
 })
 const selectedSportTrack = computed(() => getFunctionalTrack(selectedSportTrackId.value))
-const sportSuggestion = computed(() => suggestedSportModule(selectedSportTrackId.value, now))
+const sportSuggestion = computed(() => suggestedSportModule(selectedSportTrackId.value, currentDate.value))
 
 function goBody() { uni.reLaunch({ url: '/pages/body/body' }) }
 function goChain() { uni.reLaunch({ url: '/pages/profile/profile' }) }
-function goTraining(mode = 'today') {
+function goTraining(mode = 'today', exerciseId = '') {
   const targetMode = typeof mode === 'string' ? mode : 'today'
-  uni.reLaunch({ url: `/pages/training/training?mode=${targetMode}` })
+  const exerciseQuery = exerciseId ? `&exercise=${encodeURIComponent(exerciseId)}` : ''
+  uni.reLaunch({ url: `/pages/training/training?mode=${targetMode}${exerciseQuery}` })
 }
 function goCondition(id) { uni.navigateTo({ url: `/pages/condition/condition?id=${id}` }) }
 </script>
@@ -218,6 +233,8 @@ function goCondition(id) { uni.navigateTo({ url: `/pages/condition/condition?id=
 .date-label { display: block; margin-bottom: 7px; color: var(--color-teal-700); font-size: 13px; font-weight: 700; }
 .progress-ring { width: 56px; height: 56px; padding: 5px; flex: 0 0 56px; border-radius: 50%; }
 .progress-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: var(--color-bg); border-radius: 50%; color: var(--color-teal-700); font-size: 11px; font-weight: 750; }
+.day-progress-copy { display: block; margin-top: 7px; color: var(--color-text-secondary); font-size: 13px; font-weight: 680; }
+.recovery-pill { min-height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; color: var(--color-teal-700); background: var(--color-teal-050); border-radius: 14px; font-size: 13px; font-weight: 720; }
 .onboarding { margin-top: 28px; }
 .onboarding-icon { width: 62px; height: 62px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; color: var(--color-teal-700); background: var(--color-teal-050); border-radius: 20px; }
 .empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }

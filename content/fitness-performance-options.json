@@ -1,0 +1,132 @@
+{
+  "exercises": [
+    {
+      "id": "ex-med-ball-chest-pass", "name": "药球胸前爆发传球", "targetMuscles": ["胸肩", "核心", "臀腿"], "category": "power", "difficulty": 2, "equipment": ["轻药球", "牢固墙面"],
+      "cues": ["分腿站稳，球置胸前", "脚髋发力后双手迅速向前传球", "待反弹减速后再接球"], "commonErrors": ["只用手臂推球", "迎着高速反弹硬接", "墙面不牢固"], "contraindications": ["肩腕急性疼痛", "无安全投球区"], "videos": [], "source": "ACE 药球训练",
+      "image": "static/exercises/ex-med-ball-chest-pass.jpg", "imageAlt": "分腿站姿将药球从胸前向牢固墙面传出的动作示范", "purpose": "把下肢蹬地力量传递为水平推送功率。", "dosage": "建议起点：3 组 × 4–6 次，组间充分休息。", "side": "分腿站姿左右领先腿交替。", "setup": ["选能承受药球冲击的墙面并清空前方区域", "使用可控轻药球，距离墙面至少一大步"], "regression": "双脚平行站姿轻传球，不接反弹球。", "progression": "在动作稳定后增加传球速度，不先加重球。", "stopConditions": ["肩腕或胸部锐痛", "反弹路径不可控"], "references": [{"name": "ACE Medicine Ball Training for Power and Control", "url": "https://www.acefitness.org/continuing-education/certified/august-2026/9179/throw-catch-slam-smarter-medicine-ball-training/"}]
+    },
+    {
+      "id": "ex-dumbbell-push-press", "name": "哑铃借力推举", "targetMuscles": ["臀腿", "肩带", "核心"], "category": "power", "difficulty": 3, "equipment": ["两只轻哑铃"],
+      "cues": ["哑铃置肩侧，身体直立", "短促屈髋屈膝后快速蹬地推举", "顶端肋骨不外翻，再受控回肩"], "commonErrors": ["下蹲过深", "用腰后仰代偿", "哑铃失控落下"], "contraindications": ["无法无痛上举", "眩晕或肩部急性疼痛"], "videos": [], "source": "ACE Push Press",
+      "image": "static/exercises/ex-dumbbell-push-press.jpg", "imageAlt": "两只哑铃经浅屈膝蹬地后在头顶受控伸直的借力推举示范", "purpose": "练习腿部力量经稳定躯干传至上肢。", "dosage": "建议起点：3 组 × 3–5 次，使用轻负重并充分休息。", "side": "双侧同步，保持重量一致。", "setup": ["先确认无负重上举和浅蹲均稳定无痛", "清空头顶空间并将哑铃稳放肩侧"], "regression": "用单只轻哑铃或空手练习浅屈膝与伸展节奏。", "progression": "先提高速度控制，再小幅加重。", "stopConditions": ["肩颈锐痛或眩晕", "腰部持续后仰或哑铃失控"], "references": [{"name": "ACE Push Press", "url": "https://www.acefitness.org/resources/everyone/exercise-library/24/push-press/"}]
+    },
+    {
+      "id": "ex-squat-jump-stick", "name": "原地蹲跳与稳定落地", "targetMuscles": ["臀腿", "小腿", "核心"], "category": "power", "difficulty": 2, "equipment": ["防滑地面"],
+      "cues": ["浅蹲后快速向上起跳", "双脚安静落地并屈髋屈膝", "停稳两秒再开始下一次"], "commonErrors": ["追求高度忽略落地", "膝盖内扣", "连续弹跳不暂停"], "contraindications": ["膝踝近期损伤", "无法安静落地"], "videos": [], "source": "NSCA 落地技术",
+      "image": "static/exercises/ex-squat-jump-stick.jpg", "imageAlt": "原地蹲跳后双脚屈髋屈膝安静落地并停稳的示范", "purpose": "发展垂直爆发力，同时练习低冲击的制动。", "dosage": "建议起点：2–3 组 × 3–5 次，每次落地停 2 秒。", "side": "双脚同步。", "setup": ["选择防滑、无障碍地面", "先确认徒手深蹲和踮脚落地均无痛"], "regression": "快速提踵后停稳，或做不离地的快速站起。", "progression": "逐步提高起跳高度，但仍每次停稳。", "stopConditions": ["膝踝髋锐痛", "落地持续内扣或噪声很大"], "references": [{"name": "NSCA Landing Mechanics", "url": "https://www.nsca.com/education/articles/tsac-report/training-considerations-for-the-female-firefighter-bridging-the-evidence-gap-in-tactical-strength-and-conditioning/"}]
+    },
+    {
+      "id": "ex-landmine-squat-press", "name": "地雷管蹲起推举", "targetMuscles": ["臀腿", "肩带", "核心"], "category": "power", "difficulty": 3, "equipment": ["牢固固定的地雷管"],
+      "cues": ["双手握杆端于胸前", "浅蹲后蹬地并斜向上推杆", "站稳后将杆受控收回"], "commonErrors": ["固定端松动", "腰部后仰", "杆端回落失控"], "contraindications": ["肩膝腰急性疼痛", "固定装置不可靠"], "videos": [], "source": "ACE 综合力量训练",
+      "image": "static/exercises/ex-landmine-squat-press.jpg", "imageAlt": "从浅蹲站起并双手斜向上推起固定地雷管的示范", "purpose": "以稳定器械路径练习下肢向上肢的力量传递。", "dosage": "建议起点：3 组 × 4–6 次，先用空杆或轻负重。", "side": "双侧同步。", "setup": ["确认地雷管铰接端牢固且杆片锁紧", "站在杆端前方，保持头顶和前方空间"], "regression": "空杆慢速蹲起推举。", "progression": "维持躯干稳定后增加推举意图或少量负重。", "stopConditions": ["肩膝腰锐痛", "杆端或固定端失稳"], "references": [{"name": "NSCA Landmine Squat to Press", "url": "https://www.nsca.com/globalassets/education/nsca-coach/nsca-coach-7.3.pdf"}]
+    },
+    {
+      "id": "ex-med-ball-lunge-pass", "name": "弓步药球胸前传球", "targetMuscles": ["臀腿", "胸肩", "核心"], "category": "power", "difficulty": 3, "equipment": ["轻药球", "牢固墙面或可靠搭档"],
+      "cues": ["持球于胸前准备", "前迈成弓步的同时向目标传球", "先站稳再处理回球"], "commonErrors": ["前膝内扣", "边失衡边接球", "搭档未准备"], "contraindications": ["无法无痛弓步", "无安全传球对象"], "videos": [], "source": "ACE Medicine Ball Lunge to Chest Pass",
+      "image": "static/exercises/ex-med-ball-lunge-pass.jpg", "imageAlt": "前迈进入弓步并从胸前向墙面传出药球的示范", "purpose": "整合单腿制动、躯干稳定与水平传球。", "dosage": "建议起点：每侧 2–3 组 × 4 次。", "side": "左右领先腿等量完成。", "setup": ["确认墙面可承受药球，或与已准备接球的搭档配合", "使用轻球并留足前迈与反弹空间"], "regression": "原地分腿站姿胸前传球。", "progression": "提高前迈速度，但先保持准确传球和稳定落地。", "stopConditions": ["膝肩锐痛", "接球或弓步失控"], "references": [{"name": "ACE Medicine Ball Lunge to Chest Pass", "url": "https://www.acefitness.org/resources/everyone/exercise-library/264/medicine-ball-lunge-to-chest-pass/"}]
+    },
+    {
+      "id": "ex-incline-power-pushup", "name": "高位爆发俯卧撑", "targetMuscles": ["胸肌", "肩带", "核心"], "category": "power", "difficulty": 3, "equipment": ["稳固高台"],
+      "cues": ["双手撑牢高台，身体成直线", "屈肘下降后快速推起，手可轻微离台", "双手回台时柔和吸收冲击"], "commonErrors": ["台面滑动", "腰部下塌", "手离台过高无法控制"], "contraindications": ["肩腕急性疼痛", "无法完成稳定高位俯卧撑"], "videos": [], "source": "NSCA 上肢爆发训练",
+      "image": "static/exercises/ex-incline-power-pushup.jpg", "imageAlt": "双手在固定高台做小幅离台的爆发俯卧撑示范", "purpose": "在较低自重负荷下发展上肢快速推力。", "dosage": "建议起点：2–3 组 × 3–5 次，每次重新稳定。", "side": "双侧同步。", "setup": ["选不滑动的高台并确认足部防滑", "先完成无痛、稳定的普通高位俯卧撑"], "regression": "不离台快速推起、慢速下降。", "progression": "逐步降低支撑高度，不追求高幅离台。", "stopConditions": ["肩腕或胸部锐痛", "回台时手肘或躯干失控"], "references": [{"name": "NSCA Developing Powerful Athletes", "url": "https://dxpprod.nsca.com/contentassets/e4dd144726594fd3ba2cc4af571d6079/developing_powerful_athletes_part_2__practical.3.pdf"}]
+    },
+    {
+      "id": "ex-med-ball-scoop-toss", "name": "药球下手前抛", "targetMuscles": ["臀腿", "核心", "肩带"], "category": "power", "difficulty": 3, "equipment": ["轻药球", "安全投球区"],
+      "cues": ["球置髋前并浅屈髋膝", "蹬地伸髋让球从下向前抛出", "投出后保持站姿，不追球"], "commonErrors": ["用腰猛甩", "球过重", "投球方向有人"], "contraindications": ["无安全投球区", "腰肩急性疼痛"], "videos": [], "source": "NSCA 药球抛投训练",
+      "image": "static/exercises/ex-med-ball-scoop-toss.jpg", "imageAlt": "双手从髋前向前上方抛出轻药球的下手抛投示范", "purpose": "把髋伸展力量转化为向前投掷的速度。", "dosage": "建议起点：3 组 × 3–5 次，间歇走回捡球。", "side": "双侧同步。", "setup": ["选择只向前抛且无人穿越的场地", "球轻到可快速抛出，身前空间足够"], "regression": "不放球的快速髋伸练习，或更轻药球短距离抛投。", "progression": "增加抛投距离，不先增加球重。", "stopConditions": ["腰肩锐痛", "投球区域有人或反弹不可控"], "references": [{"name": "NSCA Medicine Ball Scoop Throw", "url": "https://www.nsca.com/globalassets/education/tsac-report/tsac-report-74.pdf"}]
+    },
+    {
+      "id": "ex-step-up-knee-drive", "name": "快速登阶提膝", "targetMuscles": ["臀腿", "小腿", "核心"], "category": "power", "difficulty": 2, "equipment": ["稳固低台阶"],
+      "cues": ["一脚全掌踩稳低台", "用台上腿快速推地并带动另一膝上提", "顶端停稳后缓慢迈下"], "commonErrors": ["后脚跳起代偿", "支撑膝内扣", "台阶过高"], "contraindications": ["膝踝锐痛", "无法稳定登阶"], "videos": [], "source": "ACE 登阶动作资料",
+      "image": "static/exercises/ex-step-up-knee-drive.jpg", "imageAlt": "单脚登上低台阶并带动对侧膝提起后停稳的示范", "purpose": "在低冲击单腿支撑下练习向上快速发力。", "dosage": "建议起点：每侧 2–3 组 × 5 次。", "side": "左右分别完成等量。", "setup": ["选择低且防滑的固定台阶", "先确认普通登阶与下阶可控无痛"], "regression": "扶固定支撑物慢速登阶，不提膝。", "progression": "减少扶持并提高上阶速度，不增加台阶高度。", "stopConditions": ["膝踝锐痛", "单腿顶端持续失衡"], "references": [{"name": "ACE Step-up Overview", "url": "https://www.acefitness.org/resources/pros/expert-articles/9061/glute-goals-an-evidence-based-glute-workout/"}]
+    },
+    {
+      "id": "ex-overhead-carry", "name": "单侧过头负重行走", "targetMuscles": ["肩带", "核心", "臀中肌"], "category": "carry", "difficulty": 3, "equipment": ["轻壶铃或哑铃"],
+      "cues": ["单臂将轻负重稳定举过头顶", "肩胛稳定且肋骨保持下收", "沿直线小步行走后安全放下"], "commonErrors": ["腰部后仰", "肘部松动", "负重偏离身体太远"], "contraindications": ["肩部上举受限或疼痛", "无法安全举放负重"], "videos": [], "source": "NSCA Loaded Carries",
+      "image": "static/exercises/ex-overhead-carry.jpg", "imageAlt": "单手将轻壶铃稳定举过头顶并保持身体直立行走的示范", "purpose": "在移动中训练肩带稳定和躯干抗侧弯。", "dosage": "建议起点：每侧 2–3 组 × 10–15 米。", "side": "左右手分别等量完成。", "setup": ["先确认空手举臂及轻负重站立保持无痛", "清空行走路线，必要时请人保护"], "regression": "改为单侧前架行走或原地短时举物保持。", "progression": "先延长可控距离，再考虑小幅增加负重。", "stopConditions": ["肩腕锐痛或麻木", "负重无法稳定在肩上方"], "references": [{"name": "NSCA Loaded Carries", "url": "https://www.nsca.com/education/articles/nsca-coach/increase-hip-and-trunk-stability-with-loaded-carries/"}]
+    },
+    {
+      "id": "ex-bottoms-up-carry", "name": "壶铃倒置行走", "targetMuscles": ["握力肌群", "肩带", "核心"], "category": "carry", "difficulty": 3, "equipment": ["轻壶铃"],
+      "cues": ["握柄让壶铃球体朝上", "手腕中立、前臂垂直", "短步前行并随时可安全放铃"], "commonErrors": ["使用过重壶铃", "手腕后折", "壶铃晃动仍继续走"], "contraindications": ["手腕或肩部急性疼痛", "无法安全倒置持铃"], "videos": [], "source": "NSCA Loaded Carries",
+      "image": "static/exercises/ex-bottoms-up-carry.jpg", "imageAlt": "单手将轻壶铃球体朝上倒置持于肩前并行走的示范", "purpose": "提高握持、腕肩稳定和步态中的抗晃动能力。", "dosage": "建议起点：每侧 2 组 × 8–12 米。", "side": "双手分别完成相同距离。", "setup": ["选最轻可控壶铃并确认柄不湿滑", "在清空的走道练习，先原地保持"], "regression": "原地倒置保持 5–10 秒，或改普通前架持铃。", "progression": "保持铃体稳定后逐渐延长距离。", "stopConditions": ["腕肩锐痛", "铃体明显倾倒或握力将失效"], "references": [{"name": "NSCA Loaded Carries", "url": "https://www.nsca.com/education/articles/nsca-coach/increase-hip-and-trunk-stability-with-loaded-carries/"}]
+    },
+    {
+      "id": "ex-offset-rack-carry", "name": "单侧前架偏载行走", "targetMuscles": ["腹斜肌", "上背", "臀中肌"], "category": "carry", "difficulty": 2, "equipment": ["单只壶铃或哑铃"],
+      "cues": ["单侧负重稳定贴肩前", "双肩和骨盆保持水平", "小步平稳行走并自然呼吸"], "commonErrors": ["负重侧耸肩", "身体向反侧歪", "手腕过度折叠"], "contraindications": ["肩腕急性疼痛", "负重影响呼吸"], "videos": [], "source": "NSCA Loaded Carries",
+      "image": "static/exercises/ex-offset-rack-carry.jpg", "imageAlt": "一侧肩前架持壶铃、另一手空置并保持躯干直立行走的示范", "purpose": "在单侧高位负重下整合呼吸、上背与骨盆稳定。", "dosage": "建议起点：每侧 2–3 组 × 15–20 米。", "side": "左右持重手交替完成。", "setup": ["先安全将负重带到肩前", "检查路线和呼吸不受限"], "regression": "减轻负重并缩短距离。", "progression": "先延长距离，再增加负重。", "stopConditions": ["手腕麻木或肩锐痛", "明显侧弯或呼吸不适"], "references": [{"name": "NSCA Loaded Carries", "url": "https://www.nsca.com/education/articles/nsca-coach/increase-hip-and-trunk-stability-with-loaded-carries/"}]
+    },
+    {
+      "id": "ex-sandbag-bearhug-carry", "name": "沙袋抱胸行走", "targetMuscles": ["上背", "核心", "臀腿"], "category": "carry", "difficulty": 2, "equipment": ["软沙袋"],
+      "cues": ["双臂把沙袋贴近胸腹", "保持躯干高、避免遮挡视线", "用短步行走并自然呼吸"], "commonErrors": ["抱得太高影响呼吸", "腰背塌陷", "沙袋太重无法放下"], "contraindications": ["胸闷或呼吸受限", "腰背急性疼痛"], "videos": [], "source": "NSCA 负重移动资料",
+      "image": "static/exercises/ex-sandbag-bearhug-carry.jpg", "imageAlt": "双臂将软沙袋贴近胸前并保持躯干直立行走的示范", "purpose": "训练前侧非对称物体负重时的整体支撑和步态。", "dosage": "建议起点：2–3 组 × 15–25 米。", "side": "双臂抱持，不分左右。", "setup": ["使用可安全抱起和放下的软沙袋", "清空路线并保证视线及呼吸通畅"], "regression": "使用更轻沙袋或原地抱持。", "progression": "保持姿势和呼吸后延长距离。", "stopConditions": ["胸闷、异常气促或眩晕", "腰背锐痛或视线被遮挡"], "references": [{"name": "NSCA Strength and Conditioning Basics", "url": "https://www.nsca.com/contentassets/116c55d64e1343d2b264e05aaf158a91/basics_of_strength_and_conditioning_manual.pdf"}]
+    },
+    {
+      "id": "ex-weighted-step-up", "name": "单侧负重登阶", "targetMuscles": ["臀腿", "核心", "上背"], "category": "strength", "difficulty": 2, "equipment": ["低台阶", "单只轻哑铃"],
+      "cues": ["一脚全掌踩稳台阶", "台上腿主导站起，躯干不侧歪", "受控迈下后换腿"], "commonErrors": ["后脚大力蹬地", "膝盖内扣", "负重侧歪"], "contraindications": ["膝踝髋锐痛", "无法完成徒手登阶"], "videos": [], "source": "ACE 登阶训练",
+      "image": "static/exercises/ex-weighted-step-up.jpg", "imageAlt": "单手持轻哑铃并由台上腿主导登上低台阶的示范", "purpose": "把单腿力量与偏载躯干控制整合到垂直移动。", "dosage": "建议起点：每侧 2–3 组 × 6 次。", "side": "左右腿及持重手轮换，保持总量对称。", "setup": ["确认徒手登阶无痛且台面牢固", "用轻哑铃，选择低台阶"], "regression": "徒手并扶固定支撑物登阶。", "progression": "先减少手扶，再小幅增加负重。", "stopConditions": ["膝踝锐痛", "支撑腿持续内扣或躯干明显侧倾"], "references": [{"name": "NSCA Loaded Step-up", "url": "https://www.nsca.com/contentassets/d517d8be9a724670810caf7050f652c9/ptq5.1.1-strength-training-for-the-older-client-a-blueprint-for-program-design.pdf"}]
+    },
+    {
+      "id": "ex-sandbag-ground-to-stand", "name": "沙袋地面抱起站立", "targetMuscles": ["臀腿", "上背", "核心"], "category": "strength", "difficulty": 3, "equipment": ["软沙袋"],
+      "cues": ["站近沙袋并屈髋屈膝下蹲", "双手抱紧沙袋，贴近身体站起", "顶端站稳后原路受控放下"], "commonErrors": ["弯腰远距离提袋", "沙袋离身体太远", "放下时直接松手"], "contraindications": ["腰髋膝锐痛", "无法安全抱起轻沙袋"], "videos": [], "source": "ACE 沙袋训练",
+      "image": "static/exercises/ex-sandbag-ground-to-stand.jpg", "imageAlt": "双手把软沙袋贴近胸前并完成站立的示范", "purpose": "把地面拾物、全身发力和站姿稳定整合到一项任务。", "dosage": "建议起点：2–3 组 × 4–6 次，先用轻沙袋。", "side": "双臂共同抱起，不分左右。", "setup": ["沙袋置于双脚之间且周围无障碍", "先确认徒手屈髋屈膝及抱持轻物均无痛"], "regression": "把沙袋垫高至膝下位置，再抱起站立。", "progression": "在动作稳定后略增沙袋重量或降低起始高度。", "stopConditions": ["腰髋膝锐痛", "沙袋滑脱或脊柱无法保持稳定"], "references": [{"name": "ACE Ultimate Sandbag Workout", "url": "https://www.acefitness.org/resources/pros/expert-articles/4974/30-minute-ultimate-sandbag-workout/"}]
+    },
+    {
+      "id": "ex-reverse-sled-drag", "name": "雪橇倒退拖行", "targetMuscles": ["股四头肌", "臀腿", "核心"], "category": "strength", "difficulty": 3, "equipment": ["训练雪橇", "拖带"],
+      "cues": ["面对雪橇握稳拖带", "保持躯干高，连续小步向后走", "每一步脚掌平稳落地"], "commonErrors": ["身后路线不清", "负重过重导致后仰", "大步跌落"], "contraindications": ["膝踝急性疼痛", "没有安全倒退路线"], "videos": [], "source": "NSCA 雪橇训练资料",
+      "image": "static/exercises/ex-reverse-sled-drag.jpg", "imageAlt": "面向雪橇握拖带并沿空旷路线小步向后拖行的示范", "purpose": "在负重倒退移动中训练下肢持续推地与姿势控制。", "dosage": "建议起点：2–3 组 × 10–20 米，轻负重。", "side": "双腿交替步行。", "setup": ["清空身后路线并由同伴确认安全", "先用轻负重试走，拖带长度足够"], "regression": "空载倒退小步走，或减轻雪橇负重。", "progression": "先延长可控距离，再小幅加重。", "stopConditions": ["膝踝锐痛", "身后有人或失去方向控制"], "references": [{"name": "NSCA Backward Sled Drag", "url": "https://www.nsca.com/globalassets/education/tsac-report/tsac-report-70.pdf"}]
+    },
+    {
+      "id": "ex-lateral-bear-crawl", "name": "侧向熊爬", "targetMuscles": ["肩带", "核心", "臀腿"], "category": "stability", "difficulty": 3, "equipment": ["防滑地面"],
+      "cues": ["熊爬姿势抬膝离地少许", "同方向手脚小步侧移", "肩和骨盆保持平稳"], "commonErrors": ["手脚交叉绊住", "臀部抬太高", "肩胛塌陷"], "contraindications": ["手腕肩部疼痛", "腰痛随爬行加重"], "videos": [], "source": "NSCA 多方向训练",
+      "image": "static/exercises/ex-lateral-bear-crawl.jpg", "imageAlt": "熊爬姿势膝盖离地并向侧方小步移动的示范", "purpose": "把四点支撑协调转化为侧向移动与抗旋转。", "dosage": "建议起点：每方向 2 组 × 4–6 小步。", "side": "左右方向等量。", "setup": ["四足位手在肩下，膝在髋下", "留出左右各两米防滑空间"], "regression": "静态熊式支撑后原地交替侧点手脚。", "progression": "增加侧移距离，保持小步和躯干稳定。", "stopConditions": ["手腕肩腰锐痛", "躯干持续塌陷或手脚绊住"], "references": [{"name": "NSCA Side Bear Crawl", "url": "https://www.nsca.com/globalassets/education/tsac-report/tsac-report-70.pdf"}]
+    },
+    {
+      "id": "ex-lateral-lunge", "name": "侧向弓步推回", "targetMuscles": ["臀中肌", "内收肌", "股四头肌"], "category": "strength", "difficulty": 2, "equipment": [],
+      "cues": ["向侧方迈出可控步幅", "迈出腿屈髋屈膝，另一腿较直", "迈出脚推地回中位"], "commonErrors": ["膝盖内扣", "脚跟离地", "步幅过大"], "contraindications": ["髋膝踝或腹股沟锐痛", "无法舒适侧移"], "videos": [], "source": "ACE 侧向弓步资料",
+      "image": "static/exercises/ex-lateral-lunge.jpg", "imageAlt": "侧向迈步屈髋屈膝并保持支撑脚全掌着地的示范", "purpose": "以较浅幅度训练侧向负重接受和推回力量。", "dosage": "建议起点：每侧 2–3 组 × 6 次。", "side": "左右分别完成。", "setup": ["清空左右空间并从小步幅开始", "保持支撑脚全掌落地"], "regression": "手扶固定支撑物做浅幅侧向弓步。", "progression": "逐步增加可控幅度后加轻药球。", "stopConditions": ["腹股沟或膝踝锐痛", "支撑膝持续内扣"], "references": [{"name": "ACE Lunge Variations", "url": "https://www.acefitness.org/resources/pros/expert-articles/5818/5-lunge-variations-you-need-to-try/"}]
+    },
+    {
+      "id": "ex-lateral-shuffle-stop", "name": "侧滑步急停", "targetMuscles": ["臀中肌", "股四头肌", "小腿"], "category": "stability", "difficulty": 3, "equipment": ["防滑地面", "标记物"],
+      "cues": ["低重心侧滑两三步", "靠近标记时逐步缩短步幅", "双脚稳定站住两秒"], "commonErrors": ["速度过快直接急刹", "脚交叉绊住", "停下时膝内扣"], "contraindications": ["近期踝膝损伤", "无法稳定侧移"], "videos": [], "source": "NSCA 变向减速资料",
+      "image": "static/exercises/ex-lateral-shuffle-stop.jpg", "imageAlt": "运动者侧滑步靠近标记并双脚屈髋屈膝停稳的示范", "purpose": "训练侧向移动后可预期的减速和重新站稳。", "dosage": "建议起点：每方向 2–3 组 × 3 趟，每趟约 3–4 米。", "side": "左右方向等量。", "setup": ["防滑平地上放两个相距约 3 米的标记", "先以慢速侧滑，确认停步空间"], "regression": "侧向走步后停稳。", "progression": "先增速度，仍不做突然反向变向。", "stopConditions": ["踝膝锐痛", "连续两次无法停稳"], "references": [{"name": "NSCA Acceleration and Deceleration Mechanics", "url": "https://www.nsca.com/education/articles/kinetic-select/acceleration-and-deceleration-mechanics/"}]
+    },
+    {
+      "id": "ex-drop-squat-stick", "name": "快速沉髋制动", "targetMuscles": ["臀腿", "核心", "小腿"], "category": "stability", "difficulty": 2, "equipment": ["防滑地面"],
+      "cues": ["从自然站姿轻踮脚准备", "快速屈髋屈膝沉入运动姿势", "双脚全掌压地并停两秒"], "commonErrors": ["脚离地过高", "膝盖内扣", "躯干塌陷"], "contraindications": ["膝踝疼痛", "无法舒适快速下蹲"], "videos": [], "source": "NSCA 落地减速资料",
+      "image": "static/exercises/ex-drop-squat-stick.jpg", "imageAlt": "从站姿快速沉髋屈膝并双脚全掌停稳的示范", "purpose": "在不需要远跳的条件下复习双脚制动姿势。", "dosage": "建议起点：2–3 组 × 5 次，每次停 2 秒。", "side": "双脚同步。", "setup": ["在防滑空地站立，双脚与髋同宽", "先练习慢速屈髋屈膝并确认无痛"], "regression": "慢速进入运动姿势并停稳。", "progression": "略提高沉髋速度，保持安静落地。", "stopConditions": ["膝踝锐痛", "膝盖持续内扣或无法停稳"], "references": [{"name": "NSCA Landing Mechanics", "url": "https://www.nsca.com/education/articles/tsac-report/training-considerations-for-the-female-firefighter-bridging-the-evidence-gap-in-tactical-strength-and-conditioning/"}]
+    },
+    {
+      "id": "ex-lateral-step-up", "name": "侧向登阶控制", "targetMuscles": ["臀中肌", "股四头肌", "核心"], "category": "strength", "difficulty": 2, "equipment": ["稳固低台阶"],
+      "cues": ["侧对低台并将近侧脚踩上", "由台上腿推地站起", "同一路径受控迈下"], "commonErrors": ["后脚跳起代偿", "支撑膝内扣", "台阶太高"], "contraindications": ["膝踝髋锐痛", "无法稳定普通登阶"], "videos": [], "source": "NSCA 侧向登阶训练",
+      "image": "static/exercises/ex-lateral-step-up.jpg", "imageAlt": "侧身踏上低台阶并由台上腿主导站起的示范", "purpose": "在低冲击台阶上练习侧向单腿承重与骨盆控制。", "dosage": "建议起点：每侧 2–3 组 × 6 次。", "side": "左右分别完成。", "setup": ["选择低、防滑且固定的台阶", "旁边留足侧向站立空间"], "regression": "扶栏杆做低台侧向登阶。", "progression": "逐步减少扶持或持轻负重。", "stopConditions": ["膝踝髋锐痛", "骨盆大幅倾斜或支撑膝持续内扣"], "references": [{"name": "NSCA Lateral Step Up", "url": "https://www.nsca.com/globalassets/education/tsac-report/tsac-report-70.pdf"}]
+    }
+  ],
+  "alternatives": {
+    "fitness-power": [
+      {"exerciseId": "ex-med-ball-scoop-toss", "replaces": "ex-kettlebell-swing", "purpose": "用髋伸展产生向前爆发输出。"},
+      {"exerciseId": "ex-step-up-knee-drive", "replaces": "ex-kettlebell-swing", "purpose": "用低冲击登阶练习快速髋膝伸展。"},
+      {"exerciseId": "ex-med-ball-lunge-pass", "replaces": "ex-med-ball-rotational-throw", "purpose": "把脚髋力量传入协调投掷。"},
+      {"exerciseId": "ex-med-ball-chest-pass", "replaces": "ex-med-ball-slam", "purpose": "以胸前快速传球替换药球爆发输出。"},
+      {"exerciseId": "ex-incline-power-pushup", "replaces": "ex-med-ball-slam", "purpose": "用高位快速推起练习上肢爆发输出。"},
+      {"exerciseId": "ex-squat-jump-stick", "replaces": "ex-box-jump", "purpose": "不使用跳箱也能练习垂直爆发和落地。"},
+      {"exerciseId": "ex-dumbbell-push-press", "replaces": "ex-landmine-rotation", "purpose": "用腿部驱动向上肢传递力量。"},
+      {"exerciseId": "ex-landmine-squat-press", "replaces": "ex-landmine-rotation", "purpose": "沿稳定斜向轨迹练习全身传力。"}
+    ],
+    "fitness-loaded": [
+      {"exerciseId": "ex-bottoms-up-carry", "replaces": "ex-turkish-get-up", "purpose": "用倒置持铃移动替代复杂起身中的肩腕稳定挑战。"},
+      {"exerciseId": "ex-weighted-step-up", "replaces": "ex-front-rack-reverse-lunge", "purpose": "通过登阶整合单腿力量与偏载支撑。"},
+      {"exerciseId": "ex-sandbag-ground-to-stand", "replaces": "ex-turkish-get-up", "purpose": "以沙袋拾起站立替代复杂地面起身，练习全身姿势转换。"},
+      {"exerciseId": "ex-offset-rack-carry", "replaces": "ex-suitcase-carry", "purpose": "改变负重高度，继续练习偏载抗侧弯。"},
+      {"exerciseId": "ex-overhead-carry", "replaces": "ex-farmer-carry", "purpose": "用过头负重增加移动中的肩带稳定需求。"},
+      {"exerciseId": "ex-sandbag-bearhug-carry", "replaces": "ex-farmer-carry", "purpose": "以抱胸负重挑战躯干支撑与步态。"},
+      {"exerciseId": "ex-reverse-sled-drag", "replaces": "ex-farmer-carry", "purpose": "改用倒退拖行训练负重移动与下肢持续发力。"},
+      {"exerciseId": "ex-lateral-bear-crawl", "replaces": "ex-bear-crawl", "purpose": "以侧向移动提高四点支撑协调难度。"}
+    ],
+    "fitness-multidirectional": [
+      {"exerciseId": "ex-lateral-lunge", "replaces": "ex-cossack-squat", "purpose": "以较浅幅度练习侧向力量。"},
+      {"exerciseId": "ex-drop-squat-stick", "replaces": "ex-broad-jump-stick", "purpose": "不远跳也能练习双脚减速姿势。"},
+      {"exerciseId": "ex-lateral-shuffle-stop", "replaces": "ex-lateral-bound", "purpose": "改用侧滑步练习侧向移动后的制动。"},
+      {"exerciseId": "ex-lateral-step-up", "replaces": "ex-step-down", "purpose": "以侧向登阶训练单腿承重和骨盆控制。"}
+    ]
+  }
+}

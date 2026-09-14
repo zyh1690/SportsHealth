@@ -6,7 +6,7 @@
           <text class="page-title">训练</text>
           <text class="page-subtitle">选择适合当前节奏的训练结构，再按目标补充专项运动能力。</text>
         </view>
-        <view class="progress-pill"><PhCheckCircle :size="17" weight="fill" /> 今日 {{ completedExerciseIds.length }}</view>
+        <view class="progress-pill"><PhCheckCircle :size="17" weight="fill" /> {{ progressLabel }}</view>
       </view>
 
       <view class="segmented-control training-tabs">
@@ -34,9 +34,11 @@
           <ExerciseCard
             v-for="exercise in todayPreparationExercises"
             :key="exercise.id"
+            :id="exerciseAnchorId(exercise.id)"
             :exercise="exercise"
             trackable
             :done="completedSet.has(exercise.id)"
+            :initially-expanded="targetExerciseId === exercise.id"
             @update:done="toggleExercise(exercise.id, $event)"
           />
           <template v-if="todayPersonalRehabExercises.length">
@@ -44,10 +46,12 @@
             <ExerciseCard
               v-for="exercise in todayPersonalRehabExercises"
               :key="exercise.id"
+              :id="exerciseAnchorId(exercise.id)"
               :exercise="exercise"
               role="个人康复"
               trackable
               :done="completedSet.has(exercise.id)"
+              :initially-expanded="targetExerciseId === exercise.id"
               @update:done="toggleExercise(exercise.id, $event)"
             />
           </template>
@@ -105,13 +109,14 @@
               <text class="day-detail-copy">{{ selectedDay.target }}</text>
               <text v-if="selectedDay.postNote" class="day-detail-assumption">{{ selectedDay.postNote }}</text>
             </view>
+            <view v-if="!selectedDayIsToday && !selectedDay.isRest" class="preview-note">计划预览：只有今天的训练可以打卡</view>
             <template v-if="!selectedDay.isRest">
               <view class="section-heading"><view><text class="section-title">准备与功能支持</text><text class="section-note">主训练重量、组数和动作按个人情况安排</text></view></view>
               <ExerciseCard
                 v-for="exercise in exercisesForDay(selectedDay)"
                 :key="exercise.id"
                 :exercise="exercise"
-                trackable
+                :trackable="selectedDayIsToday"
                 :done="completedSet.has(exercise.id)"
                 @update:done="toggleExercise(exercise.id, $event)"
               />
@@ -170,8 +175,14 @@
           </view>
         </view>
 
-        <view class="section-heading"><view><text class="section-title">动作与用途</text><text class="section-note">{{ activeModuleExercises.length }} 个动作 · 用途优先于堆数量</text></view></view>
-        <view v-for="item in activeModuleExercises" :key="item.exerciseId" class="module-exercise">
+        <view class="section-heading fitness-actions-heading"><view><text class="section-title">{{ activeTrack.id === 'fitness' ? '当前推荐组合' : '动作与用途' }}</text><text class="section-note">{{ activeModuleExercises.length }} 个动作{{ activeTrack.id === 'fitness' ? ` · ${activeModule.alternatives?.length || 0} 个同用途可替换项，非额外必做` : ' · 用途优先于堆数量' }}</text></view><view v-if="activeTrack.id === 'fitness'" class="restore-button" role="button" aria-label="恢复本模块默认动作" @tap="restoreCurrentFitnessModule">恢复默认</view></view>
+        <view v-for="item in activeModuleExercises" :key="item.slotId || item.exerciseId" class="module-exercise">
+          <view v-if="activeTrack.id === 'fitness'" class="fitness-slot-head"><text>{{ slotGroupLabel(item.slotId) }}</text><view class="replace-button" role="button" :aria-label="`替换${item.exercise.name}`" @tap="toggleOptionPicker(item.slotId)">{{ openOptionSlotId === item.slotId ? '收起选项' : `替换 · ${item.alternatives.length} 个选项` }}</view></view>
+          <view v-if="activeTrack.id === 'fitness' && openOptionSlotId === item.slotId" class="fitness-option-panel surface-card">
+            <text class="fitness-option-hint">只替换这个用途位；当前模块仍为 {{ activeModuleExercises.length }} 个动作</text>
+            <view class="fitness-option-row" :class="{ selected: item.exerciseId === item.slotId }" role="button" @tap="chooseOption(item.slotId, item.slotId)"><view><text class="fitness-option-name">{{ getExercise(item.slotId)?.name }} · 默认</text><text class="fitness-option-purpose">{{ activeModule.exercises.find((slot) => slot.exerciseId === item.slotId)?.purpose }}</text></view><PhCheckCircle v-if="item.exerciseId === item.slotId" :size="18" weight="fill" /></view>
+            <view v-for="option in item.alternatives" :key="option.exerciseId" class="fitness-option-row" :class="{ selected: item.exerciseId === option.exerciseId }" role="button" @tap="chooseOption(item.slotId, option.exerciseId)"><view><text class="fitness-option-name">{{ getExercise(option.exerciseId)?.name }}</text><text class="fitness-option-purpose">{{ option.purpose }}</text></view><PhCheckCircle v-if="item.exerciseId === option.exerciseId" :size="18" weight="fill" /></view>
+          </view>
           <view class="purpose-strip"><text>为什么做</text><view>{{ item.purpose }}</view></view>
           <ExerciseCard
             :exercise="item.exercise"
@@ -198,9 +209,11 @@
           <ExerciseCard
             v-for="exercise in filteredExercises"
             :key="exercise.id"
+            :id="exerciseAnchorId(exercise.id)"
             :exercise="exercise"
             trackable
             :done="completedSet.has(exercise.id)"
+            :initially-expanded="targetExerciseId === exercise.id"
             @update:done="toggleExercise(exercise.id, $event)"
           />
         </view>
@@ -213,13 +226,15 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { PhBarbell, PhCalendarCheck, PhCheckCircle, PhMagnifyingGlass, PhX } from '@phosphor-icons/vue'
 import AppNav from '../../components/AppNav.vue'
 import ExerciseCard from '../../components/ExerciseCard.vue'
+import { fitnessModuleSlots } from '../../data/fitness-options-core.mjs'
 import {
   db,
+  dailyCompletionSummary,
   exerciseIdsForPlanDay,
   exercisesForFunctionalModule,
   getExercise,
@@ -248,27 +263,48 @@ const categories = [
 const mode = ref('today')
 const query = ref('')
 const categoryId = ref('all')
-const selectedWeekday = ref(new Date().getDay())
 const activeTrackId = ref('')
 const activeModuleId = ref('')
+const targetExerciseId = ref('')
 const {
   selectedConditionIds,
   selectedSplitId,
   selectedSportTrackId,
+  activeDateKey,
   completedExerciseIds,
   completedSet,
+  fitnessSelections,
+  configureFitnessOptions,
   toggleExercise,
+  chooseFitnessExercise,
+  restoreFitnessModule,
   setSelectedSplit,
   setSelectedSportTrack,
 } = useWorkspace()
+configureFitnessOptions(db.functionalTracks)
 
+const currentDate = computed(() => {
+  const [year, month, day] = activeDateKey.value.split('-').map(Number)
+  return year && month && day ? new Date(year, month - 1, day) : new Date()
+})
+const currentWeekday = computed(() => currentDate.value.getDay())
+const selectedWeekday = ref(currentWeekday.value)
 const selectedSplit = computed(() => selectedTrainingSplit(selectedSplitId.value))
-const todayDay = computed(() => trainingDayForSplit(selectedSplitId.value))
+const todayDay = computed(() => trainingDayForSplit(selectedSplitId.value, currentWeekday.value))
 const orderedDays = computed(() => [1, 2, 3, 4, 5, 6, 0].map((weekday) => selectedSplit.value.days.find((day) => day.weekday === weekday)))
 const selectedDay = computed(() => selectedSplit.value.days.find((day) => day.weekday === selectedWeekday.value) || selectedSplit.value.days[0])
 const todayGroups = computed(() => trainingSessionGroups(selectedConditionIds.value, todayDay.value))
 const todayPreparationExercises = computed(() => todayGroups.value.preparationIds.map(getExercise).filter(Boolean))
 const todayPersonalRehabExercises = computed(() => todayGroups.value.personalRehabIds.map(getExercise).filter(Boolean))
+const progressSummary = computed(() => dailyCompletionSummary(todayGroups.value.allIds, completedExerciseIds.value))
+const progressLabel = computed(() => {
+  if (!progressSummary.value.planTotal) return progressSummary.value.extraCompleted
+    ? `恢复日 · 额外完成 ${progressSummary.value.extraCompleted}`
+    : '今天是恢复日'
+  const base = `今日计划 ${progressSummary.value.planCompleted}/${progressSummary.value.planTotal}`
+  return progressSummary.value.extraCompleted ? `${base} · 额外完成 ${progressSummary.value.extraCompleted}` : base
+})
+const selectedDayIsToday = computed(() => selectedDay.value.weekday === currentWeekday.value)
 const todayActionSummary = computed(() => {
   const preparationCount = todayPreparationExercises.value.length
   const rehabCount = todayPersonalRehabExercises.value.length
@@ -277,11 +313,41 @@ const todayActionSummary = computed(() => {
 
 const activeTrack = computed(() => db.functionalTracks.find((track) => track.id === activeTrackId.value) || db.functionalTracks[0])
 const activeModule = computed(() => activeTrack.value.modules.find((module) => module.id === activeModuleId.value) || activeTrack.value.modules[0])
-const activeModuleExercises = computed(() => exercisesForFunctionalModule(activeModule.value))
+const activeModuleExercises = computed(() => activeTrack.value.id === 'fitness'
+  ? fitnessModuleSlots(activeModule.value, fitnessSelections.value, getExercise)
+  : exercisesForFunctionalModule(activeModule.value))
+const openOptionSlotId = ref('')
+const fitnessSlotLabels = {
+  'ex-kettlebell-swing': '快速髋伸与向上发力',
+  'ex-med-ball-rotational-throw': '协调投掷与全身传力',
+  'ex-med-ball-slam': '快速上肢与药球输出',
+  'ex-box-jump': '垂直爆发与稳定落地',
+  'ex-landmine-rotation': '器械全身传力',
+  'ex-turkish-get-up': '肩带稳定与复杂协调',
+  'ex-front-rack-reverse-lunge': '单腿力量与躯干支撑',
+  'ex-suitcase-carry': '偏载抗侧弯',
+  'ex-farmer-carry': '综合负重移动',
+  'ex-bear-crawl': '四点支撑协调',
+  'ex-cossack-squat': '侧向力量',
+  'ex-broad-jump-stick': '双脚减速',
+  'ex-lateral-bound': '侧向移动与制动',
+  'ex-step-down': '单腿控制',
+  'ex-copenhagen-plank': '侧向核心与内收支撑',
+}
+function slotGroupLabel(slotId) { return fitnessSlotLabels[slotId] || '同用途动作' }
+function toggleOptionPicker(slotId) { openOptionSlotId.value = openOptionSlotId.value === slotId ? '' : slotId }
+function chooseOption(slotId, exerciseId) {
+  chooseFitnessExercise(activeModule.value.id, slotId, exerciseId)
+  openOptionSlotId.value = ''
+}
+function restoreCurrentFitnessModule() {
+  restoreFitnessModule(activeModule.value.id)
+  openOptionSlotId.value = ''
+}
 
 const exerciseUsageText = (() => {
   const usages = new Map()
-  db.functionalTracks.forEach((track) => track.modules.forEach((module) => module.exercises.forEach((item) => {
+  db.functionalTracks.forEach((track) => track.modules.forEach((module) => [...module.exercises, ...(module.alternatives || [])].forEach((item) => {
     const text = `${track.name} ${module.name} ${item.purpose}`
     usages.set(item.exerciseId, `${usages.get(item.exerciseId) || ''} ${text}`)
   })))
@@ -300,12 +366,25 @@ const filteredExercises = computed(() => {
 watch(activeTrack, (track) => {
   if (!track.modules.some((module) => module.id === activeModuleId.value)) activeModuleId.value = track.modules[0]?.id || ''
 }, { immediate: true })
+watch(activeModule, () => { openOptionSlotId.value = '' })
+watch(currentWeekday, (weekday) => {
+  selectedWeekday.value = weekday
+})
 
 function exercisesForDay(day) { return exerciseIdsForPlanDay(day).map(getExercise).filter(Boolean) }
 function countDayExercises(day) { return exercisesForDay(day).length }
 function chooseSplit(id) {
   setSelectedSplit(id)
-  selectedWeekday.value = new Date().getDay()
+  selectedWeekday.value = currentWeekday.value
+}
+function exerciseAnchorId(id) { return `exercise-${id}` }
+function revealTargetExercise() {
+  if (!targetExerciseId.value) return
+  nextTick(() => {
+    setTimeout(() => {
+      uni.pageScrollTo({ selector: `#${exerciseAnchorId(targetExerciseId.value)}`, duration: 260 })
+    }, 50)
+  })
 }
 function openTrack(id) { activeTrackId.value = id }
 function priorityLabel(priority) {
@@ -316,12 +395,21 @@ activeTrackId.value = selectedSportTrackId.value || db.functionalTracks[0]?.id |
 
 onLoad((options) => {
   if (tabs.some((tab) => tab.id === options?.mode)) mode.value = options.mode
+  const requestedExercise = typeof options?.exercise === 'string' && getExercise(options.exercise) ? options.exercise : ''
+  if (!requestedExercise) return
+  targetExerciseId.value = requestedExercise
+  mode.value = todayGroups.value.allIds.includes(requestedExercise) ? 'today' : 'library'
+  if (mode.value === 'library') {
+    query.value = ''
+    categoryId.value = 'all'
+  }
+  revealTargetExercise()
 })
 </script>
 
 <style scoped>
 .training-header { align-items: center; }
-.progress-pill { min-height: 40px; padding: 0 11px; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; color: var(--color-teal-700); background: var(--color-teal-050); border-radius: 13px; font-size: 11px; font-weight: 750; }
+.progress-pill { min-height: 40px; padding: 0 11px; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; color: var(--color-teal-700); background: var(--color-teal-050); border-radius: 13px; font-size: 13px; font-weight: 750; }
 .training-tabs { overflow-x: auto; scrollbar-width: none; }
 .training-tabs .segmented-item { min-width: 84px; flex: 1 0 auto; }
 .training-view { margin-top: 18px; }
@@ -365,6 +453,7 @@ onLoad((options) => {
 .day-card.active .day-split { color: #fff; }
 .day-detail { margin-top: 12px; }
 .day-detail-head { padding: 17px; }
+.preview-note { margin-top: 10px; padding: 11px 13px; color: var(--color-amber-700); background: var(--color-amber-100); border-radius: 12px; font-size: 13px; line-height: 1.5; font-weight: 680; }
 .day-detail-title { display: block; font-size: 18px; font-weight: 780; }
 .day-detail-copy, .day-detail-assumption { display: block; margin-top: 7px; color: var(--color-text-secondary); font-size: 12px; line-height: 1.6; }
 .day-detail-assumption { color: var(--color-text-muted); font-size: 10px; }
@@ -391,6 +480,17 @@ onLoad((options) => {
 .module-meta-grid view view { margin-top: 4px; color: var(--color-text-secondary); font-size: 11px; line-height: 1.5; }
 .module-meta-grid .placement { grid-column: 1 / -1; }
 .module-exercise { margin-bottom: 12px; }
+.fitness-actions-heading { align-items: center; gap: 10px; }
+.restore-button, .replace-button { min-height: 44px; padding: 0 12px; display: flex; align-items: center; justify-content: center; color: var(--color-teal-700); background: var(--color-teal-050); border: 1px solid var(--border-soft); border-radius: 11px; font-size: 12px; font-weight: 740; flex: 0 0 auto; }
+.fitness-slot-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 17px 0 7px; }
+.fitness-slot-head > text { color: var(--color-text-secondary); font-size: 12px; font-weight: 760; }
+.fitness-option-panel { margin-bottom: 8px; padding: 12px; }
+.fitness-option-hint { display: block; margin-bottom: 7px; color: var(--color-text-muted); font-size: 11px; line-height: 1.5; }
+.fitness-option-row { min-height: 58px; padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid var(--border-soft); border-radius: 11px; margin-top: 7px; }
+.fitness-option-row.selected { color: var(--color-teal-700); background: var(--color-teal-050); border-color: var(--color-teal-500); }
+.fitness-option-row > view { min-width: 0; }
+.fitness-option-name { display: block; font-size: 12px; font-weight: 760; }
+.fitness-option-purpose { display: block; margin-top: 3px; color: var(--color-text-muted); font-size: 10px; line-height: 1.5; }
 .module-exercise :deep(.exercise-card) { margin-bottom: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
 .purpose-strip { padding: 10px 13px; display: flex; align-items: flex-start; gap: 9px; color: var(--color-text-secondary); background: var(--color-teal-050); border: 1px solid var(--border-soft); border-bottom: 0; border-radius: var(--radius-md) var(--radius-md) 0 0; font-size: 11px; line-height: 1.5; }
 .purpose-strip text { flex: 0 0 auto; color: var(--color-teal-700); font-weight: 760; }
@@ -415,6 +515,10 @@ onLoad((options) => {
 }
 
 @media (max-width: 430px) {
+  .training-header { flex-wrap: wrap; }
+  .progress-pill { flex-basis: 100%; }
+  .training-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
+  .training-tabs .segmented-item { min-width: 0; padding: 0 4px; font-size: 12px; white-space: nowrap; }
   .split-selector { grid-auto-columns: minmax(132px, 46%); }
   .overview-top, .track-overview-top, .module-intro-top { flex-direction: column; }
   .overview-frequency { align-self: flex-start; }

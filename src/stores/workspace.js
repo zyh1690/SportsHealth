@@ -1,4 +1,5 @@
 import { computed, ref } from 'vue'
+import { FITNESS_SELECTIONS_KEY, loadFitnessSelections, resetFitnessModule, saveFitnessSelections, selectFitnessExercise } from '../data/fitness-options-core.mjs'
 import {
   WORKSPACE_VERSION,
   addExampleConditions,
@@ -16,8 +17,10 @@ const selectedSplitId = ref('')
 const selectedSportTrackId = ref('')
 const completionByDate = ref({})
 const completedExerciseIds = ref([])
+const activeDateKey = ref('')
 const ready = ref(false)
-let activeDateKey = ''
+const fitnessSelections = ref({})
+let configuredFitnessTracks = []
 
 const storage = {
   getItem(key) {
@@ -29,7 +32,7 @@ const storage = {
 }
 
 function snapshot() {
-  const dateKey = activeDateKey || localDateKey()
+  const dateKey = activeDateKey.value || localDateKey()
   const datedCompletion = { ...completionByDate.value }
   if (completedExerciseIds.value.length) datedCompletion[dateKey] = [...completedExerciseIds.value]
   else delete datedCompletion[dateKey]
@@ -48,7 +51,7 @@ function applyWorkspace(workspace, dateKey = localDateKey()) {
   selectedSplitId.value = normalized.selectedSplitId
   selectedSportTrackId.value = normalized.selectedSportTrackId
   completionByDate.value = normalized.completionByDate
-  activeDateKey = dateKey
+  activeDateKey.value = dateKey
   completedExerciseIds.value = currentCompletionIds(normalized, dateKey)
 }
 
@@ -64,10 +67,9 @@ function initWorkspace() {
   ready.value = true
 }
 
-function syncCurrentDate() {
+function syncCurrentDate(dateKey = localDateKey()) {
   initWorkspace()
-  const dateKey = localDateKey()
-  if (dateKey === activeDateKey) return
+  if (dateKey === activeDateKey.value) return
   const saved = saveWorkspace(storage, snapshot())
   applyWorkspace(saved, dateKey)
 }
@@ -82,8 +84,8 @@ function toggleCondition(id) {
 
 function toggleExercise(id, completed) {
   syncCurrentDate()
-  const updated = withExerciseCompletion(snapshot(), id, completed, activeDateKey)
-  applyWorkspace(updated, activeDateKey)
+  const updated = withExerciseCompletion(snapshot(), id, completed, activeDateKey.value)
+  applyWorkspace(updated, activeDateKey.value)
   persist()
 }
 
@@ -104,7 +106,7 @@ function setSelectedSportTrack(id) {
 
 function loadExample() {
   syncCurrentDate()
-  applyWorkspace(addExampleConditions(snapshot()), activeDateKey)
+  applyWorkspace(addExampleConditions(snapshot()), activeDateKey.value)
   persist()
 }
 
@@ -113,6 +115,23 @@ function clearWorkspace() {
   applyWorkspace(createBlankWorkspace(), dateKey)
   ready.value = true
   persist()
+  fitnessSelections.value = {}
+  storage.setItem(FITNESS_SELECTIONS_KEY, JSON.stringify({ version: 1, selections: {} }))
+}
+
+function configureFitnessOptions(tracks) {
+  configuredFitnessTracks = tracks
+  fitnessSelections.value = loadFitnessSelections(storage, tracks)
+}
+
+function chooseFitnessExercise(moduleId, slotId, exerciseId) {
+  initWorkspace()
+  fitnessSelections.value = saveFitnessSelections(storage, selectFitnessExercise(fitnessSelections.value, configuredFitnessTracks, moduleId, slotId, exerciseId), configuredFitnessTracks)
+}
+
+function restoreFitnessModule(moduleId) {
+  initWorkspace()
+  fitnessSelections.value = saveFitnessSelections(storage, resetFitnessModule(fitnessSelections.value, configuredFitnessTracks, moduleId), configuredFitnessTracks)
 }
 
 export function useWorkspace() {
@@ -123,6 +142,9 @@ export function useWorkspace() {
     selectedSportTrackId,
     completionByDate,
     completedExerciseIds,
+    activeDateKey,
+    fitnessSelections,
+    configureFitnessOptions,
     selectedSet: computed(() => new Set(selectedConditionIds.value)),
     completedSet: computed(() => new Set(completedExerciseIds.value)),
     toggleCondition,
@@ -131,6 +153,8 @@ export function useWorkspace() {
     setSelectedSportTrack,
     loadExample,
     clearWorkspace,
+    chooseFitnessExercise,
+    restoreFitnessModule,
     syncCurrentDate,
   }
 }

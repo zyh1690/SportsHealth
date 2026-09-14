@@ -11,13 +11,14 @@ import musclesData from '../../content/muscles.json'
 import exerciseGuidanceData from '../../content/exercise-guidance.json'
 import performanceExercisesData from '../../content/performance-exercises.json'
 import performanceGuidanceData from '../../content/performance-guidance.json'
+import fitnessOptionsData from '../../content/fitness-performance-options.json'
 import trainingSplitsData from '../../content/training-splits.json'
 import functionalProgramsData from '../../content/functional-programs.json'
 import { collectSelectedRelationshipEdges, groupRelationshipGraph } from './graph-core.mjs'
-import { resolveSelectedSplit, splitDayForWeekday, sportModuleSuggestion, trainingDayExerciseGroups, weekRotationIndex } from './training-core.mjs'
+import { dailyCompletionSummary, resolveSelectedSplit, splitDayForWeekday, sportModuleSuggestion, trainingDayExerciseGroups, weekRotationIndex } from './training-core.mjs'
 
 const allGuidance = [...exerciseGuidanceData.guidance, ...performanceGuidanceData.guidance]
-const allExercises = [...exercisesData.exercises, ...performanceExercisesData.exercises]
+const allExercises = [...exercisesData.exercises, ...performanceExercisesData.exercises, ...fitnessOptionsData.exercises]
 const guidanceMap = Object.fromEntries(allGuidance.map((item) => [item.id, item]))
 const enrichedExercises = allExercises.map((exercise) => ({
   ...exercise,
@@ -33,7 +34,10 @@ export const db = {
   muscles: musclesData.muscles,
   trainingSplits: trainingSplitsData.splits,
   defaultSplitId: trainingSplitsData.defaultId,
-  functionalTracks: functionalProgramsData.tracks,
+  functionalTracks: functionalProgramsData.tracks.map((track) => track.id === 'fitness' ? {
+    ...track,
+    modules: track.modules.map((module) => ({ ...module, alternatives: fitnessOptionsData.alternatives[module.id] || [] })),
+  } : track),
 }
 
 const byId = (arr) => Object.fromEntries(arr.map((x) => [x.id, x]))
@@ -130,6 +134,8 @@ export function trainingSessionGroups(conditionIds, day) {
     day,
   })
 }
+
+export { dailyCompletionSummary }
 
 export function selectedTrainingSplit(id) {
   return resolveSelectedSplit(db.trainingSplits, id, db.defaultSplitId)

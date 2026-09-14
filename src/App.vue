@@ -1,7 +1,25 @@
 <script>
+import { useWorkspace } from './stores/workspace.js'
+
+function refreshLocalDate() {
+  useWorkspace().syncCurrentDate()
+}
+
+let dateRefreshTimer = null
+
 export default {
   onLaunch() {
     console.log('SportsHealth App Launch')
+    refreshLocalDate()
+  },
+  onShow() {
+    refreshLocalDate()
+    clearInterval(dateRefreshTimer)
+    dateRefreshTimer = setInterval(refreshLocalDate, 60000)
+  },
+  onHide() {
+    clearInterval(dateRefreshTimer)
+    dateRefreshTimer = null
   },
 }
 </script>

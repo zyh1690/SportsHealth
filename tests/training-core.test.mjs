@@ -1,11 +1,38 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
+  dailyCompletionSummary,
   trainingDayExerciseGroups,
   resolveSelectedSplit,
   splitDayForWeekday,
   sportModuleSuggestion,
 } from '../src/data/training-core.mjs'
+
+test('daily progress deduplicates plan and completion while separating extra work', () => {
+  assert.deepEqual(
+    dailyCompletionSummary(
+      ['planned-a', 'planned-b', 'planned-b', 'planned-c'],
+      ['planned-a', 'planned-a', 'planned-c', 'extra-a'],
+    ),
+    {
+      planIds: ['planned-a', 'planned-b', 'planned-c'],
+      completedPlanIds: ['planned-a', 'planned-c'],
+      extraCompletedIds: ['extra-a'],
+      planTotal: 3,
+      planCompleted: 2,
+      extraCompleted: 1,
+      percent: 67,
+    },
+  )
+})
+
+test('daily progress uses a recovery-day state when the plan is empty', () => {
+  const summary = dailyCompletionSummary([], ['extra-a'])
+  assert.equal(summary.planTotal, 0)
+  assert.equal(summary.planCompleted, 0)
+  assert.equal(summary.extraCompleted, 1)
+  assert.equal(summary.percent, null)
+})
 
 const conditionFixtures = [
   { id: 'ankle', regions: ['region-ankle-right'], rehabExercises: ['knee-to-wall'], prevention: ['calf-raise'] },
