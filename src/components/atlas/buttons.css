@@ -1,0 +1,20 @@
+/* Scoped to the H5 atlas, including its nested inspector and directory. */
+html.atlas-fullscreen, html.atlas-fullscreen body { overflow: hidden; }
+.atlas uni-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  line-height: 1.45;
+  cursor: pointer;
+  overflow: visible;
+}
+.atlas uni-button:focus-visible { outline: 2px solid #50c3b7; outline-offset: -2px; }
+.atlas uni-button[disabled] { opacity: .5; cursor: default; }
+.atlas uni-button svg { flex-shrink: 0; }

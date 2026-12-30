@@ -1,0 +1,17 @@
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+
+Dataset (BodyParts3D 4.0, isa_BP3D_4.0_obj_99.zip)
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+https://creativecommons.org/licenses/by/4.0/
+Mitsuhashi et al. (2009). https://doi.org/10.1093/nar/gkn613
+
+Adapted from the English names and browser geometry prepared by Human Atlas,
+which converted axes and units, simplified geometry and packed the data.
+https://github.com/ashemag/human-atlas/blob/1c38bf35c254a891200d3cedecfd57abebe83d8d/public/ATTRIBUTION.md
+
+SportsHealth selected an educational subset, welded and simplified each
+mesh, corrected sidedness of two meshes, assigned display groups and
+colors, added Chinese labels and links to regions, and repacked the data.
+The adapted geometry file atlas-v1.bin is shared under CC BY 4.0.
+This is an incomplete adult male reference for education, not for diagnosis.

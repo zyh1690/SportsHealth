@@ -2,6 +2,7 @@
 
 面向个人自我管理的运动康复内容工作台。通过「今日 / 身体 / 动力链 / 训练」四个入口，整理关注问题、下一步动作、可能的跨部位关联与训练进度。界面以手机阅读为主，并在桌面端切换为有边界的多栏布局。
 
+- **三维身体地图**支持拖动旋转、缩放、透视、隐藏和单独显示。可从 26 个部位查看相关问题，或搜索中英文结构名和 FMA 编号。
 - **身体问题**覆盖 26 个部位和 27 条内容，支持按部位、症状、别名、英文或拼音检索。每项都有就医信号、自我观察、需要区分的情况和恢复训练建议。
 - **动力链**将 47 条观察关系分成个人观察、资料支持、需验证三类。详情页从两端展示关联，个人图仅连接已关注的问题。六个场景可以独立预览，不会更改关注或打卡。方向只用于安排观察顺序。
 - **动作库**有 68 个动作，可点图放大。[谭成义教学选读](https://zyh1690.github.io/SportsHealth/#/pages/training/training?mode=library&category=picks)复用五张动作卡，公开教学及跟练评论用于说明选题，本站另列动作资料与参考起始量。
@@ -70,7 +71,11 @@ App：HBuilderX 运行到手机或模拟器（`npm run dev:app` 由 HBuilderX �
 
 ## 人体图数据来源与署名
 
-人体底图为 AI 生成的部位导航示意，不能用于精确解剖定位。训练图的替换原因、保留范围和生成提示词见[训练图核对记录](design/exercise-image-review.md)。
+网页版默认使用 [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) 的三维数据子集。[处理过程和复现说明](design/atlas.md)记录了原始版本、压缩方式、校正及限制。
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+
+二维备用图为 AI 生成的部位导航示意，不能用于精确解剖定位。训练图的替换原因、保留范围和生成提示词见[训练图核对记录](design/exercise-image-review.md)。
 
 肌肉名称与编号来自 BodyParts3D 4.0 经 [Human Atlas](https://github.com/ashemag/human-atlas) 整理的数据，沿用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本项目调整了中文分组、侧别与部位链接。分组参考 OpenStax 的[头颈和背部](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back)、[躯干与盆底](https://openstax.org/books/anatomy-and-physiology/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax)、[上肢](https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs)、[下肢](https://openstax.org/books/anatomy-and-physiology/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs)和[心脏](https://openstax.org/books/anatomy-and-physiology/pages/19-1-heart-anatomy)章节。部位入口只供浏览，不能据此推断疼痛来源。
 

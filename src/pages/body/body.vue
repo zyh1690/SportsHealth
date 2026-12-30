@@ -1,18 +1,27 @@
 <template>
   <view class="workspace-page">
-    <view class="workspace-main">
-      <view class="page-header">
-        <view>
-          <text class="page-title">身体</text>
-          <text class="page-subtitle">从部位、问题或肌肉开始探索。关注后可在动力链里查看相关线索。</text>
+    <view class="workspace-main" :class="{ 'atlas-page': showAtlas }">
+      <view class="body-heading">
+        <view class="page-header">
+          <view>
+            <text class="page-title">身体</text>
+            <text v-if="showAtlas" class="atlas-guide">拖动旋转 · 滚轮缩放 · 点选结构</text>
+            <text v-if="!showAtlas" class="page-subtitle">从部位、问题或肌肉开始探索。关注后可在动力链里查看相关线索。</text>
+          </view>
+        </view>
+        <view class="segmented-control body-tabs">
+          <view v-for="tab in tabs" :key="tab.id" class="segmented-item" :class="{ active: mode === tab.id }" @tap="mode = tab.id">{{ tab.label }}</view>
         </view>
       </view>
 
-      <view class="segmented-control body-tabs">
-        <view v-for="tab in tabs" :key="tab.id" class="segmented-item" :class="{ active: mode === tab.id }" @tap="mode = tab.id">{{ tab.label }}</view>
+      <!-- #ifdef H5 -->
+      <AnatomyAtlas v-if="showAtlas" :initial-part-id="atlasPart" :initial-region-id="atlasRegion" @open="openRegion" @fallback="switchToFlat" @select="rememberSelection" />
+      <view v-if="mode === 'map' && flat" class="atlas-retry">
+        <text>{{ flatNotice || '正在查看二维部位图' }}</text>
+        <view class="secondary-button" @tap="flat = false">打开三维</view>
       </view>
-
-      <view v-if="mode === 'map'" class="body-map-layout">
+      <!-- #endif -->
+      <view v-if="mode === 'map' && !showAtlas" class="body-map-layout">
         <view class="map-card surface-card">
           <view class="map-controls">
             <view class="small-segment">
@@ -63,7 +72,7 @@
         </view>
       </view>
 
-      <view v-else class="muscle-view">
+      <view v-else-if="mode === 'muscles'" class="muscle-view">
         <view class="muscle-intro surface-card">
           <PhInfo :size="22" weight="duotone" />
           <text>肌肉库用于认识名称和所属部位，不用于根据单块肌肉自行诊断疼痛。</text>
@@ -107,6 +116,9 @@
               <view><text>侧别</text><view>{{ sideLabel(selectedMuscle.side) }}</view></view>
               <view><text>FMA</text><view>{{ selectedMuscle.fma }}</view></view>
             </view>
+            <!-- #ifdef H5 -->
+            <view v-if="selectedMuscle.regionId" class="primary-button locate-muscle" @tap="locateMuscle">在三维图中定位 <PhCubeFocus :size="17" /></view>
+            <!-- #endif -->
             <view v-if="selectedMuscle.regionId" class="secondary-button" @tap="openRegion(selectedMuscle.regionId)">查看该部位问题 <PhArrowSquareOut :size="16" /></view>
             <text v-else class="muscle-detail-note">该结构仅供查阅名称，暂无对应的运动问题。</text>
           </view>
@@ -126,7 +138,10 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { PhArrowSquareOut, PhCaretRight, PhInfo, PhMagnifyingGlass, PhX } from '@phosphor-icons/vue'
+import { PhArrowSquareOut, PhCaretRight, PhCubeFocus, PhInfo, PhMagnifyingGlass, PhX } from '@phosphor-icons/vue'
+// #ifdef H5
+import AnatomyAtlas from '../../components/atlas/AnatomyAtlas.vue'
+// #endif
 import AppNav from '../../components/AppNav.vue'
 import BodyMap from '../../components/BodyMap.vue'
 import ConditionCard from '../../components/ConditionCard.vue'
@@ -135,6 +150,28 @@ import { useWorkspace } from '../../stores/workspace.js'
 
 const tabs = [{ id: 'map', label: '身体地图' }, { id: 'conditions', label: '问题库' }, { id: 'muscles', label: '肌肉参考' }]
 const mode = ref('map')
+const flat = ref(true)
+const showAtlas = computed(() => mode.value === 'map' && !flat.value)
+// #ifdef H5
+flat.value = false
+const flatNotice = ref('')
+const atlasPart = ref('')
+const atlasRegion = ref('region-shoulder-right')
+function rememberSelection({ partId, regionId }) {
+  atlasPart.value = partId
+  atlasRegion.value = regionId
+}
+function switchToFlat(reason) {
+  flatNotice.value = reason
+  flat.value = true
+}
+function locateMuscle() {
+  rememberSelection({ partId: selectedMuscle.value.id, regionId: selectedMuscle.value.regionId })
+  flat.value = false
+  mode.value = 'map'
+  uni.pageScrollTo({ scrollTop: 0, duration: 0 })
+}
+// #endif
 const view = ref('front')
 const query = ref('')
 const muscleQuery = ref('')
@@ -183,6 +220,29 @@ function clearMuscleFilters() { muscleQuery.value = ''; muscleKey.value = '' }
 
 <style scoped>
 .body-tabs { margin-bottom: 18px; }
+.atlas-page { width: min(100%, 1660px); padding-top: max(12px, env(safe-area-inset-top)); padding-inline: 12px; }
+.atlas-page .body-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 3px 12px; }
+.atlas-page .page-header, .atlas-page .body-tabs { margin: 0; }
+.atlas-page .page-title { font-size: 26px; white-space: nowrap; }
+.atlas-guide { display: none; }
+@media (min-width: 1070px) {
+  .atlas-page .page-header > view { display: flex; align-items: center; gap: 18px; }
+  .atlas-guide { display: block; font-size: 13px; color: var(--color-text-secondary); }
+}
+.atlas-page .segmented-item { min-width: 0; min-height: 36px; padding: 0 clamp(6px, 2vw, 22px); font-size: 12px; }
+.locate-muscle { margin-bottom: 10px; }
+.atlas-retry { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; color: var(--color-text-secondary); font-size: 12px; }
+.atlas-retry .secondary-button { flex-shrink: 0; }
+@media (min-width: 700px) {
+  .atlas-page { padding: 20px 24px 110px; }
+  .atlas-page .body-heading { margin: 0 0 18px; }
+  .atlas-page .page-title { font-size: 34px; }
+  .atlas-page .segmented-item { min-height: 40px; min-width: 108px; font-size: 14px; }
+}
+@media (min-width: 900px) {
+  .atlas-page { padding: 24px 26px 12px 236px; }
+  .atlas-page .legal-note { margin-top: 10px; }
+}
 .map-card { padding: 14px; overflow: hidden; }
 .map-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--color-text-muted); font-size: 10px; }
 .small-segment { padding: 3px; display: flex; gap: 3px; background: var(--color-surface-soft); border-radius: 11px; }
