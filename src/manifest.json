@@ -1,7 +1,10 @@
 {
-    "name" : "",
+    "name" : "SportsHealth",
     "appid" : "",
-    "description" : "",
+    "description" : "运动康复与功能性训练",
+    "h5" : {
+        "title": "SportsHealth · 运动康复与功能性训练"
+    },
     "versionName" : "1.0.0",
     "versionCode" : "100",
     "transformPx" : false,

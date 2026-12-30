@@ -4,14 +4,14 @@
       "id": "ex-knee-to-wall",
       "image": "static/exercises/ex-knee-to-wall.webp",
       "imageAlt": "侧面示范膝盖向墙移动且脚跟保持着地的踝背屈练习",
-      "purpose": "在脚跟不离地的前提下练习踝背屈，并记录双侧活动表现。",
+      "purpose": "练习足跟不抬起的踝背屈，比较左右脚趾到墙的距离。",
       "dosage": "建议起点：每侧 2 组 × 8 次，慢速往返。",
       "side": "双侧都做；可记录距离差异，不用一次追平。",
       "setup": ["面向墙采用半跪姿或稳定分腿站姿，一脚在前且脚尖正对前方", "前脚全掌着地，膝盖对准第二脚趾"],
       "regression": "前脚靠近墙，缩小前移距离。",
       "progression": "脚跟稳定后，逐步把前脚后移 1–2 厘米。",
       "stopConditions": ["出现锐痛、明显卡住或脚踝新发肿胀", "为了触墙必须抬脚跟或膝盖明显内扣"],
-      "references": [{"name": "AAOS 足踝训练计划", "url": "https://orthoinfo.aaos.org/globalassets/pdfs/foot-and-ankle-conditioning-program---2025.pdf"}]
+      "references": [{"name": "PubMed · 膝触墙测量方法", "url": "https://pubmed.ncbi.nlm.nih.gov/11676731/"}, {"name": "AAOS 足踝训练计划", "url": "https://orthoinfo.aaos.org/globalassets/pdfs/foot-and-ankle-conditioning-program---2025.pdf"}]
     },
     {
       "id": "ex-calf-foamroll",
@@ -23,7 +23,7 @@
       "setup": ["坐在垫上，泡沫轴放在小腿肌肉下方", "双手在身后支撑，避开跟腱、骨点与膝窝"],
       "regression": "臀部不抬离地，减少压在泡沫轴上的体重。",
       "progression": "耐受良好时将另一条腿轻放在上方增加压力。",
-      "stopConditions": ["刺痛、麻木、无力或疼痛突然增加", "已知骨折、肌肉撕裂或急性肿胀区域"],
+      "stopConditions": ["刺痛、麻木、无力或疼痛突然增加", "新发单侧小腿肿热痛不要滚压，应尽快就医。若伴胸痛或气短，立即呼叫急救"],
       "references": [{"name": "HSS 全身泡沫轴练习", "url": "https://www.hss.edu/health-library/move-better/foam-roller-exercises"}]
     },
     {
@@ -120,7 +120,7 @@
     {
       "id": "ex-single-leg-rdl",
       "image": "static/exercises/ex-single-leg-rdl.webp",
-      "imageAlt": "单腿支撑并以髋为轴前倾的罗马尼亚硬拉示范",
+      "imageAlt": "手扶固定物、单腿支撑并以髋为轴前倾的罗马尼亚硬拉示范",
       "purpose": "练习单腿髋铰链、后侧链力量与骨盆控制。",
       "dosage": "建议起点：每侧 2 组 × 6–8 次。",
       "side": "双侧分别完成；可先练更不稳定的一侧。",
@@ -198,7 +198,7 @@
     {
       "id": "ex-single-leg-squat",
       "image": "static/exercises/ex-single-leg-squat.webp",
-      "imageAlt": "单腿支撑向后坐并让膝盖对准脚尖的浅蹲示范",
+      "imageAlt": "手扶固定物，单腿支撑向后坐并让膝盖对准脚尖的浅蹲示范",
       "purpose": "观察并练习单腿下蹲时的髋膝踝协同控制。",
       "dosage": "建议起点：每侧 2 组 × 5–8 次浅蹲。",
       "side": "双侧比较质量，不以次数证明是否存在问题。",
@@ -246,6 +246,97 @@
       "progression": "增加范围、慢速下降，之后再加入轻负重。",
       "stopConditions": ["膝盖锐痛、肿胀、卡锁或打软", "身体失去平衡或前膝持续内扣"],
       "references": [{"name": "AAOS 膝部训练计划", "url": "https://orthoinfo.aaos.org/globalassets/pdfs/2017-rehab_knee.pdf"}]
+    },
+    {
+      "id": "ex-supported-balance",
+      "image": "static/exercises/ex-supported-balance.webp",
+      "imageAlt": "手扶固定栏杆，一脚踩稳、另一脚轻离地的单腿平衡姿势",
+      "purpose": "在有支撑的环境下练习移重，为走路、上下台阶和恢复单腿训练做准备。",
+      "dosage": "每侧 2 次，每次 5–10 秒。",
+      "side": "左右轮流，较难的一侧保留手扶。",
+      "setup": ["站在防滑平地，手边有牢固台面，清空周围杂物", "双脚同宽，目视前方，双手先扶稳"],
+      "regression": "双手扶稳，只做左右移重，另一脚尖保留接触。",
+      "progression": "能稳定保持且没有不适时，逐渐改为指尖轻扶，再延长时间。",
+      "stopConditions": ["眩晕、明显摇晃或关节打软", "不能舒适负重，或足踝出现新发肿痛"],
+      "references": [{"name":"NHS · 单腿平衡", "url":"https://www.nhs.uk/live-well/exercise/balance-exercises/"}]
+    },
+    {
+      "id": "ex-sit-to-stand",
+      "image": "static/exercises/ex-sit-to-stand.webp",
+      "imageAlt": "双脚踩实，从稳固椅子上起身，髋部刚离开椅面的侧视图",
+      "purpose": "练习从椅子起身和缓慢坐下，在可调高度下恢复髋膝承重。",
+      "dosage": "从 1 组 5 次开始。",
+      "side": "双脚均匀承重，留意是否偏向一侧。",
+      "setup": ["椅背靠墙防滑，坐在座面前半部", "两脚分开与髋同宽，脚跟落地，双手可向前伸"],
+      "regression": "改用较高的座面，或用扶手协助站起。",
+      "progression": "起身和坐下都稳定、次日没有加重，再逐渐增加次数。",
+      "stopConditions": ["膝盖打软、明显关节痛或头晕", "不能稳定坐下或站稳"],
+      "references": [{"name":"NHS · 坐站力量练习", "url":"https://www.nhs.uk/live-well/exercise/strength-exercises/"}]
+    },
+    {
+      "id": "ex-glute-bridge",
+      "image": "static/exercises/ex-glute-bridge.webp",
+      "imageAlt": "仰卧双脚踩地抬髋，肩、髋、膝大致连成斜线",
+      "purpose": "在躯干稳定的同时练习伸髋，作为负重髋铰链前的基础练习。",
+      "dosage": "1–2 组 × 6–8 次，顶端停 1–2 秒。",
+      "side": "双脚同时发力，骨盆两侧等高。",
+      "setup": ["仰卧屈膝，双脚与髋同宽踩稳", "双臂放身侧，后脑和肩背自然落在垫上"],
+      "regression": "先轻轻收臀，再尝试小幅抬髋。",
+      "progression": "重复动作稳定且隔天舒适后，先延长顶端停留时间。",
+      "stopConditions": ["腰痛向腿部放射或髋部锐痛", "后侧大腿突然拉扯或反复抽筋"],
+      "references": [{"name":"Mayo Clinic · 核心练习与臀桥", "url":"https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851"}, {"name":"剑桥大学医院 · 臀肌腱训练", "url":"https://www.cuh.nhs.uk/patient-information/gluteal-tendinopathy/"}]
+    },
+    {
+      "id": "ex-wrist-extension",
+      "image": "static/exercises/ex-wrist-extension.webp",
+      "imageAlt": "坐姿前臂平放桌上，手掌朝下，手背从桌沿轻轻抬起",
+      "purpose": "让前臂得到支撑，在不抓握重物时练习手腕抬起与回落。",
+      "dosage": "每侧 1 组 5–8 次，放慢回程。",
+      "side": "一侧完成后换手，不强求两边角度相同。",
+      "setup": ["坐在桌边，肘部弯曲，前臂掌侧贴桌", "手掌朝下，手伸出桌沿，手指自然放松"],
+      "regression": "从手腕平直开始，只做很小幅度。",
+      "progression": "无痛且回程稳定后再扩大范围。需要加阻力时，先请专业人员确认适合负重。",
+      "stopConditions": ["近期跌倒撑地后仍痛，或局部明显肿胀", "出现麻木、放射痛、握力下降或疼痛加重"],
+      "references": [{"name":"剑桥大学医院 · 腕关节主动练习", "url":"https://www.cuh.nhs.uk/patient-information/hand-therapy-active-wrist-exercises/"}, {"name":"Northern Lincolnshire NHS · 网球肘练习", "url":"https://www.nlg.nhs.uk/resources/physiotherapy-tennis-elbow/"}]
+    },
+    {
+      "id": "ex-seated-cable-row",
+      "image": "static/exercises/ex-seated-cable-row.webp",
+      "imageAlt": "坐姿双脚抵住踏板，双手对握把手沿低位绳索拉至腹前",
+      "purpose": "练习水平拉力，协调肘部后移与肩胛滑动。适合背部训练日。",
+      "dosage": "轻重量 1–2 组 × 8–12 次，保留 2–3 次余力。",
+      "side": "双手同步，避免把手偏向一侧。",
+      "setup": ["检查绳扣和配重插销，双脚抵稳踏板，膝微屈", "双手掌心相对握把，背部自然伸展，绳索有轻微张力"],
+      "regression": "降低配重，缩短前伸距离。",
+      "progression": "能稳定完成目标次数且无关节不适后，再增加一档小重量。",
+      "stopConditions": ["肩前、肘外侧或腰部锐痛", "手臂麻木或无法控制配重回程"],
+      "references": [{"name":"Mayo Clinic · 坐姿器械划船", "url":"https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/seated-row/vid-20084688"}]
+    },
+    {
+      "id": "ex-lat-pulldown",
+      "image": "static/exercises/ex-lat-pulldown.webp",
+      "imageAlt": "坐稳并用挡垫固定大腿，双手掌心相对，将三角把手拉到上胸前方",
+      "purpose": "训练垂直拉力，学习让上臂下拉和肩胛运动相互配合。",
+      "dosage": "轻重量 1–2 组 × 8–12 次，保留 2–3 次余力。",
+      "side": "双肘同时向下，把手保持在身体中线。",
+      "setup": ["调整大腿挡垫，双脚平放，检查三角把手与绳扣", "掌心相对握紧两侧手柄，胸廓自然抬起，躯干可轻微后倾并保持稳定"],
+      "regression": "减轻重量，只做肩部舒适的行程。",
+      "progression": "全程平稳无痛且不用摆动借力时，逐步增加重量。",
+      "stopConditions": ["抬臂或下拉时肩部锐痛、手臂麻木", "颈腰不适或无法控制回放"],
+      "references": [{"name":"Mayo Clinic · 高位下拉", "url":"https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/lat-pull-down/vid-20084683"}]
+    },
+    {
+      "id": "ex-leg-extension",
+      "image": "static/exercises/ex-leg-extension.webp",
+      "imageAlt": "坐姿背靠靠垫，小腿前侧抵住滚垫，双膝接近伸直",
+      "purpose": "单独练习膝关节伸直时股四头肌的发力与回程控制，作为腿日可选动作。",
+      "dosage": "轻重量 1–2 组 × 10–12 次，保留 2–3 次余力。",
+      "side": "双腿同步，骨盆不偏向一侧。",
+      "setup": ["调整靠背，使膝关节大致对准器械转轴", "滚垫抵在踝上方的小腿前侧，背贴靠垫，双手握稳把手"],
+      "regression": "先卸下配重试做，或坐在稳固椅子上空手伸膝。",
+      "progression": "全程能控制且膝部当日和次日都舒适后，再小幅加重。",
+      "stopConditions": ["膝前刺痛、卡住、打软或新发肿胀", "术后或近期膝部损伤尚未确认适合器械负荷"],
+      "references": [{"name":"Mayo Clinic · 坐姿膝伸展", "url":"https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/knee-extension/vid-20084686"}]
     }
   ]
 }

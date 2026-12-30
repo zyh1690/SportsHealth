@@ -8,6 +8,8 @@
       :key="r.id"
       :data-id="r.id"
       class="marker-hit"
+      role="button"
+      :aria-label="r.name"
       :class="{ mus: layer === 'muscle' }"
       :style="markerBoxStyle(r)"
       @tap="layer === 'muscle' ? openMuscle(r) : preview(r)"
@@ -130,6 +132,6 @@ defineExpose({ setSelected })
   background: #ffffff; border-radius: 10px;
   padding: 7px 12px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
-.label-name { font-size: 14px; font-weight: 700; color: #1f1f1f; }
+.label-name { white-space: nowrap; font-size: 14px; font-weight: 700; color: #1f1f1f; }
 .label-arrow { font-size: 14px; color: #2b7876; }
 </style>

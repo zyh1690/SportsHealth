@@ -9,12 +9,21 @@
         </view>
       </view>
 
-      <view class="chain-actions">
+      <view class="scenario-tabs">
+        <view class="scenario-tab" role="button" :class="{ active: !scenario }" @tap="scenario = null">我的关注</view>
+        <view v-for="item in db.chainScenarios" :key="item.name" class="scenario-tab" role="button" :class="{ active: scenario?.name === item.name }" @tap="scenario = item">{{ item.name }}</view>
+      </view>
+      <view v-if="scenario" class="scenario-note surface-card">
+        <text class="section-title">{{ scenario.name }}</text>
+        <text class="scenario-copy">{{ scenario.observation }}</text>
+        <text class="section-note">仅预览，不会更改关注或训练。可从节点详情单独加入关注。</text>
+      </view>
+      <view v-else class="chain-actions">
         <view class="secondary-button" @tap="loadExample"><PhSparkle :size="17" weight="fill" /> 载入示例</view>
         <view v-if="selectedConditionIds.length" class="ghost-button" @tap="confirmClear"><PhTrash :size="17" /> 清空当前</view>
       </view>
 
-      <view v-if="selectedConditions.length" class="selected-strip">
+      <view v-if="!scenario && selectedConditions.length" class="selected-strip">
         <view v-for="condition in selectedConditions" :key="condition.id" class="selected-chip">
           <text>{{ condition.name }}</text>
           <view class="chip-remove" :aria-label="`移除${condition.name}`" @tap="toggleCondition(condition.id)"><PhX :size="13" weight="bold" /></view>
@@ -23,13 +32,13 @@
       </view>
 
       <view class="section-heading">
-        <view><text class="section-title">关联分组</text><text class="section-note">完整展示所有关系、分支与循环；未关联项单独保留</text></view>
+        <view><text class="section-title">{{ scenario ? '场景预览' : '关联分组' }}</text><text class="section-note">点选节点查看依据，箭头只表示观察顺序</text></view>
       </view>
-      <ChainMap :edges="edges" :selected-ids="selectedConditionIds" />
+      <ChainMap :key="scenario?.name || 'personal'" :edges="edges" :selected-ids="visibleIds" />
 
-      <template v-if="trainList.length">
+      <template v-if="!scenario && trainList.length">
         <view class="section-heading">
-          <view><text class="section-title">关联训练清单</text><text class="section-note">已完成 {{ completedInList }} / {{ trainList.length }} · 已合并重复动作</text></view>
+          <view><text class="section-title">关联训练清单</text><text class="section-note">已完成 {{ completedInList }} / {{ trainList.length }} · 先看就医提示，按恢复阶段选练</text></view>
           <view class="training-link" @tap="goTraining">全部训练 <PhArrowRight :size="15" /></view>
         </view>
         <view class="progress-bar"><view :style="{ width: progressPercent + '%' }"></view></view>
@@ -43,7 +52,7 @@
         />
       </template>
 
-      <view v-else-if="!selectedConditionIds.length" class="setup-card surface-card">
+      <view v-else-if="!scenario && !selectedConditionIds.length" class="setup-card surface-card">
         <PhListChecks :size="30" weight="duotone" />
         <text class="setup-title">从你的真实关注开始</text>
         <text class="setup-copy">首次打开保持空白。你可以自己选择问题，或载入现有个人链作为示例再编辑。</text>
@@ -57,7 +66,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import {
   PhArrowRight,
   PhListChecks,
@@ -70,7 +79,7 @@ import {
 import AppNav from '../../components/AppNav.vue'
 import ChainMap from '../../components/ChainMap.vue'
 import ExerciseCard from '../../components/ExerciseCard.vue'
-import { aggregateExerciseIds, chainEdges, getCondition, getExercise } from '../../data/index.js'
+import { db, aggregateExerciseIds, chainEdges, getCondition, getExercise } from '../../data/index.js'
 import { useWorkspace } from '../../stores/workspace.js'
 
 const {
@@ -83,7 +92,9 @@ const {
 } = useWorkspace()
 
 const selectedConditions = computed(() => selectedConditionIds.value.map(getCondition).filter(Boolean))
-const edges = computed(() => chainEdges(selectedConditionIds.value))
+const scenario = ref(null)
+const visibleIds = computed(() => scenario.value?.conditionIds || selectedConditionIds.value)
+const edges = computed(() => chainEdges(visibleIds.value))
 const trainList = computed(() => aggregateExerciseIds(selectedConditionIds.value).map(getExercise).filter(Boolean))
 const completedInList = computed(() => trainList.value.filter((item) => completedSet.value.has(item.id)).length)
 const progressPercent = computed(() => trainList.value.length ? Math.round((completedInList.value / trainList.value.length) * 100) : 0)
@@ -103,6 +114,11 @@ function confirmClear() {
 
 <style scoped>
 .chain-header { margin-bottom: 13px; }
+.scenario-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
+.scenario-tab { min-height: 44px; display: flex; align-items: center; padding: 0 13px; border-radius: 22px; font-size: 14px; font-weight: 650; border: 1px solid var(--border-soft); background: var(--color-surface); color: var(--color-text-secondary); cursor: pointer; }
+.scenario-tab.active { background: var(--color-teal-800); color: #fff; }
+.scenario-note { padding: 16px; }
+.scenario-copy { display: block; margin: 8px 0; color: var(--color-text-secondary); line-height: 1.65; font-size: 15px; }
 .chain-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .selected-strip { margin-top: 14px; display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
 .selected-chip,

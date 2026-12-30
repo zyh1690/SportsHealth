@@ -4,6 +4,8 @@
  */
 import regionsData from '../../content/regions.json'
 import conditionsData from '../../content/conditions.json'
+import chainScenarios from '../../content/chain-scenarios.json'
+import strengthPicks from '../../content/strength-picks.json'
 import exercisesData from '../../content/exercises.json'
 import videosData from '../../content/videos.json'
 import planData from '../../content/plan.json'
@@ -15,6 +17,7 @@ import fitnessOptionsData from '../../content/fitness-performance-options.json'
 import trainingSplitsData from '../../content/training-splits.json'
 import functionalProgramsData from '../../content/functional-programs.json'
 import { collectSelectedRelationshipEdges, groupRelationshipGraph } from './graph-core.mjs'
+import { filterConditions } from './condition-search.mjs'
 import { dailyCompletionSummary, resolveSelectedSplit, splitDayForWeekday, sportModuleSuggestion, trainingDayExerciseGroups, weekRotationIndex } from './training-core.mjs'
 
 const allGuidance = [...exerciseGuidanceData.guidance, ...performanceGuidanceData.guidance]
@@ -28,6 +31,8 @@ const enrichedExercises = allExercises.map((exercise) => ({
 export const db = {
   regions: regionsData.regions,
   conditions: conditionsData.conditions,
+  chainScenarios: chainScenarios.scenarios,
+  strengthPicks,
   exercises: enrichedExercises,
   videos: videosData.videos,
   plan: planData,
@@ -56,13 +61,13 @@ export const getFunctionalTrack = (id) => functionalTrackMap[id]
 /** 某部位下有多少块肌肉（用于人体图肌肉层） */
 export const muscleCountByRegion = (() => {
   const m = {}
-  musclesData.muscles.forEach((x) => { m[x.regionId] = (m[x.regionId] || 0) + 1 })
+  musclesData.muscles.forEach((x) => { if (x.regionId) m[x.regionId] = (m[x.regionId] || 0) + 1 })
   return m
 })()
 /** 部位 regionId → 肌肉分组键（肩/胸/髋…），用于跳转肌肉库筛选 */
 export const muscleKeyByRegionId = (() => {
   const m = {}
-  musclesData.muscles.forEach((x) => { if (!m[x.regionId]) m[x.regionId] = x.key })
+  musclesData.muscles.forEach((x) => { if (x.regionId && !m[x.regionId]) m[x.regionId] = x.key })
   return m
 })()
 
@@ -71,14 +76,9 @@ export function conditionsForRegion(regionId) {
   return db.conditions.filter((c) => c.regions.includes(regionId))
 }
 
-/** 全局搜索：命中主名或任一别名（含拼音别名） */
+/** 问题库与百科共用部位、症状和别名检索。 */
 export function searchConditions(query) {
-  const q = (query || '').trim().toLowerCase()
-  if (!q) return []
-  return db.conditions.filter((c) => {
-    if (c.name.toLowerCase().includes(q)) return true
-    return c.aliases.some((a) => a.toLowerCase().includes(q))
-  })
+  return filterConditions(db.conditions, regionMap, query)
 }
 
 /** 动力链关联解析：根据 ChainLink 拿关联伤病对象 */
@@ -97,6 +97,12 @@ export function resolveExercises(ids) {
  */
 export function chainEdges(selectedIds) {
   return collectSelectedRelationshipEdges(db.conditions, selectedIds)
+}
+
+/** 详情页从完整图取直接邻边，任意一端录入即可，个人图仍只含已关注项。 */
+const allEdges = chainEdges(db.conditions.map((item) => item.id))
+export function conditionEdges(id) {
+  return allEdges.filter((edge) => edge.from === id || edge.to === id)
 }
 
 /** 将全部已选关系按弱连通分组；不会因“最长路径”丢弃节点或边。 */

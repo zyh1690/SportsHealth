@@ -1,6 +1,6 @@
 {
   "regions": [
-    { "id": "region-neck", "name": "颈部", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.53, "y": 0.14, "r": 0.06 } } },
+    { "id": "region-neck", "name": "颈部", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.53, "y": 0.155, "r": 0.06 }, "back": { "x": 0.421, "y": 0.155, "r": 0.06 } } },
     { "id": "region-shoulder-right", "name": "右肩", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.35, "y": 0.21, "r": 0.085 }, "back": { "x": 0.56, "y": 0.205, "r": 0.055 } } },
     { "id": "region-shoulder-left", "name": "左肩", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.716, "y": 0.21, "r": 0.085 }, "back": { "x": 0.28, "y": 0.205, "r": 0.055 } } },
     { "id": "region-chest", "name": "胸部", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.53, "y": 0.24, "r": 0.1 } } },
@@ -10,8 +10,12 @@
     { "id": "region-hip-left", "name": "左髋", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.66, "y": 0.47, "r": 0.1 } } },
     { "id": "region-knee-right", "name": "右膝", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.44, "y": 0.7, "r": 0.08 } } },
     { "id": "region-knee-left", "name": "左膝", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.62, "y": 0.7, "r": 0.08 } } },
-    { "id": "region-ankle-right", "name": "右脚踝", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.43, "y": 0.91, "r": 0.07 } } },
-    { "id": "region-ankle-left", "name": "左脚踝", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.63, "y": 0.91, "r": 0.07 } } },
+    { "id": "region-thigh-right", "name": "右大腿后侧", "system": "musculoskeletal", "hotspot": { "back": { "x": 0.51, "y": 0.615, "r": 0.06 } } },
+    { "id": "region-thigh-left", "name": "左大腿后侧", "system": "musculoskeletal", "hotspot": { "back": { "x": 0.33, "y": 0.615, "r": 0.06 } } },
+    { "id": "region-calf-right", "name": "右小腿", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.425, "y": 0.80, "r": 0.06 }, "back": { "x": 0.52, "y": 0.77, "r": 0.06 } } },
+    { "id": "region-calf-left", "name": "左小腿", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.635, "y": 0.80, "r": 0.06 }, "back": { "x": 0.31, "y": 0.77, "r": 0.06 } } },
+    { "id": "region-ankle-right", "name": "右脚踝", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.43, "y": 0.91, "r": 0.07 }, "back": { "x": 0.52, "y": 0.906, "r": 0.06 } } },
+    { "id": "region-ankle-left", "name": "左脚踝", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.63, "y": 0.91, "r": 0.07 }, "back": { "x": 0.31, "y": 0.906, "r": 0.06 } } },
     { "id": "region-elbow-right", "name": "右肘", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.315, "y": 0.38, "r": 0.07 } } },
     { "id": "region-elbow-left", "name": "左肘", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.75, "y": 0.38, "r": 0.07 } } },
     { "id": "region-wrist-right", "name": "右腕", "system": "musculoskeletal", "hotspot": { "front": { "x": 0.28, "y": 0.52, "r": 0.07 } } },

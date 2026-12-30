@@ -4,7 +4,7 @@
       <view class="page-header">
         <view>
           <text class="page-title">身体</text>
-          <text class="page-subtitle">从部位、问题或肌肉开始探索；加入关注后会同步到今日、动力链和训练。</text>
+          <text class="page-subtitle">从部位、问题或肌肉开始探索。关注后可在动力链里查看相关线索。</text>
         </view>
       </view>
 
@@ -19,16 +19,16 @@
               <view :class="{ active: view === 'front' }" @tap="view = 'front'">正面</view>
               <view :class="{ active: view === 'back' }" @tap="view = 'back'">背面</view>
             </view>
-            <text>点击圆点选择部位</text>
+            <text>点圆点选部位，再点名称查看</text>
           </view>
           <BodyMap :regions="regions" :view="view" :width="mapWidth" layer="region" @open="openRegion" />
           <text class="map-attribution">AI 生成教学模型 · 仅作部位导航，不是精确解剖图</text>
         </view>
         <view class="map-aside">
-          <view class="section-heading"><view><text class="section-title">常用部位</text><text class="section-note">快速打开对应问题</text></view></view>
+          <view class="section-heading"><view><text class="section-title">{{ view === 'front' ? '正面' : '背面' }}部位</text><text class="section-note">左右以图中人物自身为准</text></view></view>
           <view class="region-grid">
             <view v-for="region in commonRegions" :key="region.id" class="region-button" @tap="openRegion(region.id)">
-              <text>{{ region.name }}</text><PhCaretRight :size="16" />
+              <text>{{ region.name }}</text><text class="region-count">{{ region.count }}</text><PhCaretRight :size="16" />
             </view>
           </view>
         </view>
@@ -37,8 +37,11 @@
       <view v-else-if="mode === 'conditions'" class="condition-view">
         <view class="search-field surface-card">
           <PhMagnifyingGlass :size="20" />
-          <input v-model="query" placeholder="搜索：膝前痛、踝背屈、肩部……" aria-label="搜索身体问题" />
+          <input v-model="query" placeholder="搜索部位、症状、别名或拼音" aria-label="搜索身体问题" />
           <view v-if="query" class="clear-search" @tap="query = ''"><PhX :size="16" /></view>
+        </view>
+        <view class="muscle-filter-row topic-row">
+          <view v-for="term in topics" :key="term" class="category-chip" :class="{ active: query === term }" @tap="query = query === term ? '' : term">{{ term || '全部' }}</view>
         </view>
         <view class="condition-toolbar">
           <text>{{ filteredConditions.length }} 条内容</text>
@@ -68,7 +71,7 @@
         <view class="muscle-toolbar">
           <view class="search-field surface-card">
             <PhMagnifyingGlass :size="20" />
-            <input v-model="muscleQuery" placeholder="搜索肌肉英文名或 FMA 编号" aria-label="搜索肌肉" />
+            <input v-model="muscleQuery" placeholder="搜索部位、肌肉英文名或 FMA 编号" aria-label="搜索肌肉" />
             <view v-if="muscleQuery" class="clear-search" @tap="muscleQuery = ''"><PhX :size="16" /></view>
           </view>
           <view class="muscle-filter-row">
@@ -79,7 +82,7 @@
 
         <view class="condition-toolbar">
           <text>{{ muscleMatches.length }} 个结构条目</text>
-          <text v-if="muscleMatches.length > visibleMuscles.length">当前显示前 {{ visibleMuscles.length }} 项，可继续搜索缩小范围</text>
+          <text v-if="muscleMatches.length > visibleMuscles.length">已显示 {{ visibleMuscles.length }} 项</text>
         </view>
 
         <view class="muscle-layout">
@@ -88,6 +91,7 @@
               <view><text class="muscle-name">{{ muscle.name }}</text><text class="muscle-meta">{{ muscle.region }} · {{ sideLabel(muscle.side) }} · {{ muscle.fma }}</text></view>
               <PhCaretRight :size="16" />
             </view>
+            <view v-if="visibleMuscles.length < muscleMatches.length" class="secondary-button" @tap="muscleLimit += 60">显示更多</view>
             <view v-if="!visibleMuscles.length" class="empty-muscle-list">
               <text class="muscle-detail-name">没有匹配结构</text>
               <text class="muscle-detail-note">试试英文名称的一部分，或清除部位筛选。</text>
@@ -103,7 +107,8 @@
               <view><text>侧别</text><view>{{ sideLabel(selectedMuscle.side) }}</view></view>
               <view><text>FMA</text><view>{{ selectedMuscle.fma }}</view></view>
             </view>
-            <view class="secondary-button" @tap="openRegion(selectedMuscle.regionId)">查看该部位问题 <PhArrowSquareOut :size="16" /></view>
+            <view v-if="selectedMuscle.regionId" class="secondary-button" @tap="openRegion(selectedMuscle.regionId)">查看该部位问题 <PhArrowSquareOut :size="16" /></view>
+            <text v-else class="muscle-detail-note">该结构仅供查阅名称，暂无对应的运动问题。</text>
           </view>
 
           <view v-else class="muscle-detail empty-muscle-detail surface-card">
@@ -120,12 +125,12 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { PhArrowSquareOut, PhCaretRight, PhInfo, PhMagnifyingGlass, PhX } from '@phosphor-icons/vue'
 import AppNav from '../../components/AppNav.vue'
 import BodyMap from '../../components/BodyMap.vue'
 import ConditionCard from '../../components/ConditionCard.vue'
-import { db, searchConditions } from '../../data/index.js'
+import { db, searchConditions, conditionsForRegion } from '../../data/index.js'
 import { useWorkspace } from '../../stores/workspace.js'
 
 const tabs = [{ id: 'map', label: '身体地图' }, { id: 'conditions', label: '问题库' }, { id: 'muscles', label: '肌肉参考' }]
@@ -140,11 +145,13 @@ const mapWidth = ref(windowWidth < 700
   ? Math.max(220, Math.min(250, windowWidth - 76))
   : 300)
 const regions = db.regions
-const commonIds = ['region-shoulder-right', 'region-thoracic-spine', 'region-lumbar', 'region-hip-left', 'region-knee-right', 'region-ankle-right']
-const commonRegions = computed(() => commonIds.map((id) => regions.find((item) => item.id === id)).filter(Boolean))
+const topics = ['', '跑步', '久坐', '推举', '抓握', '单腿', '膝', '髋', '肩', '腰', '足踝']
+const commonRegions = computed(() => regions.filter((region) => region.hotspot[view.value])
+  .map((region) => ({ ...region, count: conditionsForRegion(region.id).length }))
+  .sort((a, b) => a.hotspot[view.value].y - b.hotspot[view.value].y))
 const { selectedConditionIds, selectedSet, toggleCondition } = useWorkspace()
 const filteredConditions = computed(() => query.value.trim() ? searchConditions(query.value) : db.conditions)
-const muscleGroupOrder = ['head', 'shoulder', 'scapula', 'chest', 'elbow', 'wrist', 'thoracic', 'abdomen', 'lumbar', 'hip', 'glute', 'knee', 'ankle']
+const muscleGroupOrder = ['neck', 'shoulder', 'scapula', 'chest', 'elbow', 'wrist', 'thoracic', 'abdomen', 'lumbar', 'hip', 'glute', 'thigh', 'knee', 'calf', 'ankle', 'head', 'pelvic', 'heart']
 const muscleGroups = computed(() => {
   const groups = new Map()
   db.muscles.forEach((muscle) => {
@@ -162,10 +169,15 @@ const muscleMatches = computed(() => {
     return [muscle.name, muscle.fma, muscle.region].some((value) => String(value || '').toLowerCase().includes(keyword))
   })
 })
-const visibleMuscles = computed(() => muscleMatches.value.slice(0, 60))
+const muscleLimit = ref(60)
+const visibleMuscles = computed(() => muscleMatches.value.slice(0, muscleLimit.value))
+watch([muscleQuery, muscleKey], () => {
+  muscleLimit.value = 60
+  selectedMuscle.value = null
+})
 
 function openRegion(id) { uni.navigateTo({ url: `/pages/region/region?id=${id}` }) }
-function sideLabel(side) { return side === 'R' ? '右侧' : side === 'L' ? '左侧' : '居中' }
+function sideLabel(side) { return side === 'R' ? '右侧' : side === 'L' ? '左侧' : '未分侧' }
 function clearMuscleFilters() { muscleQuery.value = ''; muscleKey.value = '' }
 </script>
 
@@ -178,6 +190,8 @@ function clearMuscleFilters() { muscleQuery.value = ''; muscleKey.value = '' }
 .small-segment view.active { color: var(--color-teal-800); background: #fff; box-shadow: 0 2px 7px rgba(24, 42, 39, 0.08); }
 .map-attribution { display: block; margin-top: 8px; color: var(--color-text-muted); font-size: 9px; text-align: center; }
 .region-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.topic-row { margin-top: 12px; }
+.region-count { margin-left: auto; padding: 0 6px; color: var(--color-teal-700); }
 .region-button { min-height: 50px; padding: 0 13px; display: flex; align-items: center; justify-content: space-between; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--border-soft); border-radius: 14px; font-size: 12px; font-weight: 700; }
 .search-field { min-height: 52px; padding: 0 15px; display: flex; align-items: center; gap: 10px; color: var(--color-teal-700); }
 .search-field input { min-width: 0; height: 52px; flex: 1; color: var(--color-text); font-size: 14px; }
@@ -190,7 +204,7 @@ function clearMuscleFilters() { muscleQuery.value = ''; muscleKey.value = '' }
 .category-chip { min-height: 44px; padding: 0 13px; display: flex; align-items: center; flex: 0 0 auto; color: var(--color-text-secondary); background: var(--color-surface); border: 1px solid var(--border-soft); border-radius: 999px; font-size: 11px; font-weight: 680; }
 .category-chip.active { color: #fff; background: var(--color-teal-700); border-color: var(--color-teal-700); }
 .muscle-layout { display: grid; gap: 12px; }
-.muscle-list { overflow: hidden; }
+.muscle-list { max-height: 55vh; overflow-y: auto; }
 .muscle-row { min-height: 64px; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border-soft); }
 .muscle-row:first-child { border-top: 0; }
 .muscle-row.active { color: var(--color-teal-800); background: var(--color-teal-050); }
@@ -206,6 +220,10 @@ function clearMuscleFilters() { muscleQuery.value = ''; muscleKey.value = '' }
 .muscle-facts > view > view { margin-top: 3px; color: var(--color-text); font-size: 11px; font-weight: 680; }
 .empty-muscle-detail { text-align: center; }
 
+@media (max-width: 719px) {
+  .muscle-list { max-height: 36vh; }
+  .muscle-row { min-height: 56px; }
+}
 @media (min-width: 720px) {
   .body-map-layout { display: grid; grid-template-columns: minmax(360px, 0.95fr) minmax(300px, 1.05fr); gap: 22px; align-items: start; }
   .map-aside .section-heading { margin-top: 0; }

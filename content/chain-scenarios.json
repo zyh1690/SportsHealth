@@ -1,0 +1,34 @@
+{
+  "scenarios": [
+    {
+      "name": "跑步与蹬地",
+      "observation": "记录跑量、坡度和第二天早晨的反应。分清痛在小腿肚、脚跟后方还是脚掌下方。",
+      "conditionIds": ["cond-shin-pain", "cond-calf-strain", "cond-achilles", "cond-plantar-fasciitis"]
+    },
+    {
+      "name": "下楼与落地",
+      "observation": "从已有的走路或下楼体验开始，分开记脚踝不稳、膝盖晃动和疼痛位置。无需跳跃试痛。",
+      "conditionIds": ["cond-ankle-instability", "cond-ankle-dorsiflex-right", "cond-knee-instability-right", "cond-pes-anserine", "cond-runner-knee", "cond-patellar-tendon"]
+    },
+    {
+      "name": "单腿支撑",
+      "observation": "回想穿鞋、上台阶或跑步时，臀外侧疲劳和膝外侧不适各在什么时候出现。",
+      "conditionIds": ["cond-lateral-hip", "cond-hip-abduction", "cond-itb", "cond-runner-knee", "cond-pelvic-rotation"]
+    },
+    {
+      "name": "久坐与抬臂",
+      "observation": "对比久坐后和走动后转头、抬臂的感受。将颈部活动与肩胛运动分开记录。",
+      "conditionIds": ["cond-neck-pain", "cond-thoracic-shift-right", "cond-scapular-control", "cond-shoulder-impingement"]
+    },
+    {
+      "name": "握持与推拉",
+      "observation": "记录握法、负重和不舒服的部位。比较握紧、提起和放回三个阶段。",
+      "conditionIds": ["cond-wrist-load", "cond-lateral-elbow", "cond-scapular-control", "cond-shoulder-impingement"]
+    },
+    {
+      "name": "髋铰链与负重",
+      "observation": "回想弯腰取物时，大腿后侧牵拉、屏气和腰部不适的先后。无需大重量重现症状。",
+      "conditionIds": ["cond-hamstring", "cond-trunk-bracing", "cond-pelvic-rotation", "cond-low-back-pain"]
+    }
+  ]
+}

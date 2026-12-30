@@ -4,8 +4,8 @@
       "id": "ex-knee-to-wall", "name": "膝触墙（踝背屈）",
       "targetMuscles": ["胫骨前肌", "小腿后侧", "比目鱼肌"],
       "category": "mobility", "difficulty": 1, "equipment": ["墙"],
-      "cues": ["脚后跟贴地，膝盖朝脚尖方向前移贴墙", "脚跟离地即停止，记录膝盖到墙距离", "缓慢、有控制，感受跟腱拉伸"],
-      "commonErrors": ["脚跟翘起", "膝盖内扣对齐脚尖"],
+      "cues": ["脚后跟贴地，膝盖朝脚尖方向前移贴墙", "记录脚跟贴地且膝能触墙时大脚趾尖到墙的距离", "缓慢、有控制，感受跟腱拉伸"],
+      "commonErrors": ["脚跟翘起", "膝盖偏离脚尖方向向内扣"],
       "contraindications": ["踝关节急性扭伤期", "疼痛加重时"],
       "videos": ["vid-ankle-dorsiflex-test"], "source": "康复训练/运动损伤分析"
     },
@@ -13,7 +13,7 @@
       "id": "ex-calf-foamroll", "name": "泡沫轴滚压小腿",
       "targetMuscles": ["腓肠肌", "比目鱼肌"],
       "category": "mobility", "difficulty": 1, "equipment": ["泡沫轴"],
-      "cues": ["小腿置于泡沫轴，缓慢滚动", "在痛点处停留 20-30 秒"],
+      "cues": ["小腿置于泡沫轴，缓慢滚动", "压力保持舒适，避开膝窝、骨点、跟腱和肿痛区域"],
       "commonErrors": ["滚压过快", "核心松塌"],
       "contraindications": ["静脉曲张", "急性拉伤"],
       "videos": [], "source": "康复训练/运动损伤分析"
@@ -22,8 +22,8 @@
       "id": "ex-dead-bug", "name": "死虫式",
       "targetMuscles": ["腹横肌", "深层核心"],
       "category": "stability", "difficulty": 2, "equipment": [],
-      "cues": ["下背贴地，核心收紧", "对侧手脚缓慢伸出再收回", "保持骨盆中立，不塌腰"],
-      "commonErrors": ["腰部离地", "动作过快"],
+      "cues": ["轻收腹，腰背保持自然稳定", "对侧手脚缓慢伸出再收回", "保持骨盆中立，不塌腰"],
+      "commonErrors": ["腰部明显拱起", "动作过快"],
       "contraindications": ["腰椎急性疼痛期间"],
       "videos": ["vid-dead-bug"], "source": "康复训练/运动损伤分析"
     },
@@ -49,7 +49,7 @@
       "id": "ex-ytw", "name": "俯卧 Y-T-W",
       "targetMuscles": ["菱形肌", "中下斜方肌", "肩胛稳定肌"],
       "category": "activate", "difficulty": 1, "equipment": [],
-      "cues": ["俯卧，拇指朝上", "依次做 Y、T、W 三个姿势，肩胛后缩下沉", "无负重孤立激活，感受肩胛骨收拢"],
+      "cues": ["俯卧，拇指朝上", "双臂斜上伸成 Y，平展成 T，屈肘向下收成 W", "每个姿势轻抬双臂再放下，换姿势时放松"],
       "commonErrors": ["耸肩", "用腰部代偿"],
       "contraindications": ["肩关节急性损伤"],
       "videos": ["vid-ytw"], "source": "康复训练/运动损伤分析"
@@ -67,7 +67,7 @@
       "id": "ex-band-face-pull", "name": "弹力带面拉",
       "targetMuscles": ["菱形肌", "中下斜方肌", "三角肌后束", "肩外旋肌群"],
       "category": "activate", "difficulty": 2, "equipment": ["弹力带"],
-      "cues": ["弹力带固定于面部高度", "肘高于腕，向面部拉动", "顶峰用力挤压肩胛骨"],
+      "cues": ["弹力带固定于面部高度", "双手分开拉向脸部两侧，手腕略高于肘", "肩胛自然后移，缓慢还原"],
       "commonErrors": ["耸肩", "用腰代偿", "只用手臂不用背部"],
       "contraindications": ["肩部急性疼痛"],
       "videos": ["vid-face-pull"], "source": "康复训练/运动损伤分析"
@@ -84,8 +84,8 @@
     {
       "id": "ex-single-leg-rdl", "name": "单腿罗马尼亚硬拉",
       "targetMuscles": ["腘绳肌", "臀大肌", "臀中肌"],
-      "category": "strength", "difficulty": 3, "equipment": ["哑铃/壶铃"],
-      "cues": ["单手持重，对侧腿向后伸直", "以髋为轴俯身，背部挺直", "保持骨盆水平不翻转，腘绳肌有拉伸感"],
+      "category": "strength", "difficulty": 3, "equipment": ["固定扶手、哑铃或壶铃（可选）"],
+      "cues": ["先徒手轻扶固定物，非支撑腿向后延伸", "以髋为轴俯身，背部挺直", "保持骨盆水平不翻转，腘绳肌有拉伸感"],
       "commonErrors": ["骨盆翻转", "弓背", "速度过快"],
       "contraindications": ["髋部不稳", "腘绳肌拉伤恢复期"],
       "videos": [], "source": "康复训练/运动损伤分析"
@@ -130,7 +130,7 @@
       "id": "ex-doorway-pec-stretch", "name": "门框胸肌拉伸",
       "targetMuscles": ["胸大肌", "胸小肌"],
       "category": "mobility", "difficulty": 1, "equipment": ["门框"],
-      "cues": ["手臂贴门框，肘 90 度", "身体前倾，感受胸部拉伸", "保持 30 秒"],
+      "cues": ["前臂贴门框，肘弯曲约 90 度", "身体前倾，感受胸部拉伸", "保持 30 秒"],
       "commonErrors": ["耸肩", "拉伸过猛"],
       "contraindications": ["肩部急性疼痛"],
       "videos": [], "source": "康复训练/运动损伤分析"
@@ -139,10 +139,10 @@
       "id": "ex-single-leg-squat", "name": "单腿深蹲",
       "targetMuscles": ["股四头肌", "臀中肌", "核心"],
       "category": "strength", "difficulty": 3, "equipment": [],
-      "cues": ["单腿站立，另一腿前伸", "缓慢下蹲，膝盖对准脚尖", "保持骨盆水平，控制稳定"],
+      "cues": ["单腿站立，另一脚悬空，可轻扶固定物", "缓慢下蹲，膝盖对准脚尖", "保持骨盆水平，控制稳定"],
       "commonErrors": ["骨盆侧倾", "膝盖内扣", "晃动幅度大"],
       "contraindications": ["膝关节急性疼痛"],
-      "videos": ["vid-single-leg-squat-test"], "source": "康复训练/运动损伤分析"
+      "videos": [], "source": "康复训练/运动损伤分析"
     },
     {
       "id": "ex-bird-dog", "name": "鸟狗式",
@@ -166,10 +166,101 @@
       "id": "ex-glute-lunge", "name": "弓步与臀中肌控制",
       "targetMuscles": ["臀中肌", "臀大肌"],
       "category": "strength", "difficulty": 2, "equipment": [],
-      "cues": ["前膝不超脚尖，重心居中", "膝盖方向与脚尖一致"],
+      "cues": ["一脚后撤，前脚全掌着地，重心平稳下降", "膝盖方向与脚尖一致"],
       "commonErrors": ["前膝内扣", "重心过度偏移"],
       "contraindications": ["膝关节急性疼痛"],
       "videos": [], "source": "HYROX 伤病预防"
+    },
+    {
+      "id": "ex-supported-balance",
+      "name": "扶稳单腿站立",
+      "targetMuscles": ["足踝稳定肌", "臀中肌"],
+      "category": "stability",
+      "difficulty": 1,
+      "equipment": ["固定扶手或台面"],
+      "cues": ["慢慢将重心移向一脚，支撑膝微屈", "另一脚离地几厘米，骨盆保持平稳", "先放下脚站稳，再换边"],
+      "commonErrors": ["突然松手", "锁死膝盖", "闭眼挑战平衡"],
+      "contraindications": ["眩晕、明显摇晃或关节打软", "不能舒适负重，或足踝出现新发肿痛"],
+      "videos": [],
+      "source": "NHS · 单腿平衡"
+    },
+    {
+      "id": "ex-sit-to-stand",
+      "name": "椅子坐站",
+      "targetMuscles": ["股四头肌", "臀大肌"],
+      "category": "strength",
+      "difficulty": 1,
+      "equipment": ["稳固无轮椅子"],
+      "cues": ["身体从髋部稍前倾，双脚平稳推地站起", "站稳后髋向后移，膝盖沿脚尖方向弯曲", "缓慢坐回椅面，坐稳后再重复"],
+      "commonErrors": ["跌坐到椅面", "只用一侧腿起身", "脚跟离地"],
+      "contraindications": ["膝盖打软、明显关节痛或头晕", "不能稳定坐下或站稳"],
+      "videos": [],
+      "source": "NHS · 坐站力量练习"
+    },
+    {
+      "id": "ex-glute-bridge",
+      "name": "双腿臀桥",
+      "targetMuscles": ["臀大肌", "腘绳肌", "躯干稳定肌"],
+      "category": "strength",
+      "difficulty": 1,
+      "equipment": ["垫子"],
+      "cues": ["轻收腹，呼气时双脚踩地抬起骨盆", "抬到臀部发力、腰部舒适的高度即可", "保持呼吸，缓慢放回垫面"],
+      "commonErrors": ["用腰过度后仰追求高度", "用头颈顶地", "双膝向内夹"],
+      "contraindications": ["腰痛向腿部放射或髋部锐痛", "后侧大腿突然拉扯或反复抽筋"],
+      "videos": [],
+      "source": "Mayo Clinic · 核心练习与臀桥"
+    },
+    {
+      "id": "ex-wrist-extension",
+      "name": "桌边主动伸腕",
+      "targetMuscles": ["腕伸肌群", "前臂"],
+      "category": "mobility",
+      "difficulty": 1,
+      "equipment": ["桌面"],
+      "cues": ["保持前臂贴桌，轻抬手背", "在舒适处停一下，慢慢回到起点"],
+      "commonErrors": ["握拳过紧", "借肘和肩抬起整条前臂", "强压到末端"],
+      "contraindications": ["近期跌倒撑地后仍痛，或局部明显肿胀", "出现麻木、放射痛、握力下降或疼痛加重"],
+      "videos": [],
+      "source": "剑桥大学医院 · 腕关节主动练习"
+    },
+    {
+      "id": "ex-seated-cable-row",
+      "name": "坐姿绳索划船（窄距对握）",
+      "targetMuscles": ["背阔肌", "菱形肌", "中斜方肌", "肱二头肌"],
+      "category": "strength",
+      "difficulty": 2,
+      "equipment": ["低位滑轮划船器", "对握把手"],
+      "cues": ["双肘沿身体两侧向后，平稳把手柄拉向腹部", "保持手腕平直，肩胛随上臂自然向后移动", "缓慢伸肘送回，避免配重撞击"],
+      "commonErrors": ["前后大幅甩动身体", "耸肩、折腕或把肩头硬往前顶"],
+      "contraindications": ["肩前、肘外侧或腰部锐痛", "手臂麻木或无法控制配重回程"],
+      "videos": [],
+      "source": "Mayo Clinic · 坐姿器械划船"
+    },
+    {
+      "id": "ex-lat-pulldown",
+      "name": "胸前高位下拉（窄距对握）",
+      "targetMuscles": ["背阔肌", "大圆肌", "肱二头肌"],
+      "category": "strength",
+      "difficulty": 2,
+      "equipment": ["高位下拉器", "对握把手"],
+      "cues": ["双肘向下靠近身体两侧，让把手从面前经过", "向上胸方向拉至舒适位置，不必碰到胸部", "平稳送回，允许肩胛随手臂上举"],
+      "commonErrors": ["耸肩缩颈", "大幅后仰借力", "低头迎向把手或快速弹回"],
+      "contraindications": ["抬臂或下拉时肩部锐痛、手臂麻木", "颈腰不适或无法控制回放"],
+      "videos": [],
+      "source": "Mayo Clinic · 高位下拉"
+    },
+    {
+      "id": "ex-leg-extension",
+      "name": "坐姿器械腿屈伸",
+      "targetMuscles": ["股四头肌", "股直肌", "股内侧肌"],
+      "category": "strength",
+      "difficulty": 2,
+      "equipment": ["腿屈伸机"],
+      "cues": ["上身与大腿贴稳，平缓伸膝抬起滚垫", "接近伸直时停稳，不猛顶锁膝", "慢慢回到舒适起点，配重轻放"],
+      "commonErrors": ["抬臀甩腿", "猛踢锁膝", "转轴与膝部明显错位"],
+      "contraindications": ["膝前刺痛、卡住、打软或新发肿胀", "术后或近期膝部损伤尚未确认适合器械负荷"],
+      "videos": [],
+      "source": "Mayo Clinic · 坐姿膝伸展"
     }
   ]
 }

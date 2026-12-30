@@ -4,6 +4,8 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import { trainingDayExerciseGroups } from '../src/data/training-core.mjs'
+import { filterConditions } from '../src/data/condition-search.mjs'
+import { collectSelectedRelationshipEdges, groupRelationshipGraph } from '../src/data/graph-core.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
@@ -22,11 +24,11 @@ const functionalPrograms = readJson('content/functional-programs.json')
 
 const ids = (items) => new Set(items.map((item) => item.id))
 
-test('all 61 exercises have complete guidance and a project-owned image', () => {
-  assert.equal(rehabilitationExercises.length, 19)
+test('all 68 exercises have complete guidance and a matching project-owned image', () => {
+  assert.equal(rehabilitationExercises.length, 26)
   assert.equal(performanceExercises.length, 22)
   assert.equal(fitnessOptions.exercises.length, 20)
-  assert.equal(exercises.length, 61)
+  assert.equal(exercises.length, 68)
   assert.equal(ids(exercises).size, exercises.length, 'exercise IDs must remain unique across all catalogs')
   assert.equal(new Set(exercises.map((item) => item.name)).size, exercises.length, 'exercise names must remain distinct across all catalogs')
   assert.equal(guidance.length, exercises.length)
@@ -38,9 +40,127 @@ test('all 61 exercises have complete guidance and a project-owned image', () => 
     for (const field of ['setup', 'stopConditions', 'references']) {
       assert.ok(Array.isArray(item[field]) && item[field].length > 0, `${item.id} is missing ${field}`)
     }
-    assert.ok(existsSync(resolve(root, 'src', item.image)), `${item.id} image is missing: ${item.image}`)
+    assert.equal(item.image.split('.')[0], 'static/exercises/' + item.id)
+    const file = resolve(root, 'src', item.image)
+    assert.ok(existsSync(file), `${item.id} image is missing: ${item.image}`)
+    const bytes = readFileSync(file)
+    if (item.image.endsWith('.webp')) {
+      assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
+      assert.equal(bytes.readUInt32LE(4) + 8, bytes.length)
+    } else {
+      assert.equal(bytes.readUInt16BE(0), 0xffd8)
+      assert.equal(bytes.readUInt16BE(bytes.length - 2), 0xffd9)
+    }
     item.references.forEach((source) => assert.doesNotThrow(() => new URL(source.url)))
   })
+})
+
+test('all body regions open at least one complete condition and all media references resolve', () => {
+  assert.equal(ids(conditions).size, 27)
+  assert.equal(ids(regions).size, 26)
+  assert.deepEqual(new Set(conditions.flatMap((c) => c.regions)), ids(regions))
+  for (const region of regions) {
+    assert.ok(region.hotspot.front || region.hotspot.back, region.id)
+    for (const point of Object.values(region.hotspot)) {
+      assert.ok(point.x > 0 && point.x < 1 && point.y > 0 && point.y < 1, region.id)
+    }
+  }
+  for (const c of conditions) {
+    assert.ok(c.selfTest?.exists && c.selfTest.steps.length, c.id)
+    for (const key of ['description', 'symptoms', 'regions', 'redFlags', 'differentialNotes', 'managementGuidance', 'references', 'rehabExercises', 'prevention']) {
+      assert.ok(c[key]?.length, c.id + ' missing ' + key)
+    }
+  }
+  const videoIds = ids(videos)
+  for (const id of [...conditions.flatMap(c => c.selfTest.video), ...exercises.flatMap(e => e.videos || [])]) {
+    assert.ok(videoIds.has(id), id)
+  }
+})
+
+test('body search handles regions, symptoms, aliases and pinyin without tones', () => {
+  const regionMap = Object.fromEntries(regions.map(r => [r.id, r]))
+  const match = term => ids(filterConditions(conditions, regionMap, term))
+  for (const term of ['鹅足', '膝内侧', 'e zu hua nang yan']) assert.ok(match(term).has('cond-pes-anserine'))
+  for (const term of ['网球肘', '右肘', 'TENNIS elbow', 'wangqiuzhou']) assert.ok(match(term).has('cond-lateral-elbow'))
+  for (const term of ['胫骨', 'MTSS', '右小腿']) assert.ok(match(term).has('cond-shin-pain'))
+  assert.ok(match('足踝').has('cond-achilles'))
+  assert.ok(match(conditions[0].symptoms).has(conditions[0].id))
+  assert.equal(match('  ').size, 0)
+})
+
+test('muscle navigation respects the named side and the posterior leg regions', () => {
+  const { muscles, count } = readJson('content/muscles.json')
+  const regionIds = ids(regions)
+  assert.equal(ids(muscles).size, count)
+  for (const m of muscles) {
+    if (/ventricle|^(Left|Right) (inferior|superior) oblique$/i.test(m.name)) assert.equal(m.regionId, null)
+    if (!m.regionId) continue
+    assert.ok(regionIds.has(m.regionId), m.name)
+    if (/\bleft\b/i.test(m.name)) assert.equal(m.side, 'L', m.name)
+    if (/\bright\b/i.test(m.name)) assert.equal(m.side, 'R', m.name)
+    if (m.regionId.endsWith('-right')) assert.equal(m.side, 'R', m.name)
+    if (m.regionId.endsWith('-left')) assert.equal(m.side, 'L', m.name)
+    if (/biceps femoris|semimembranosus|semitendinosus/i.test(m.name)) assert.match(m.regionId, /^region-thigh-/)
+    if (/gastrocnemius|soleus/i.test(m.name)) assert.match(m.regionId, /^region-calf-/)
+  }
+})
+
+test('site icons resolve relative to the Pages subdirectory and raster sizes match the declarations', () => {
+  const html = readFileSync(resolve(root, 'index.html'), 'utf8')
+  for (const [file, size] of [['favicon.png', 32], ['apple-touch-icon.png', 180], ['sportshealth.svg', 0]]) {
+    assert.ok(html.includes('href="./static/' + file + '"'))
+    const bytes = readFileSync(resolve(root, 'src/static', file))
+    if (size) {
+      assert.equal(bytes.readUInt32BE(16), size)
+      assert.equal(bytes.readUInt32BE(20), size)
+    } else assert.ok(bytes.toString().includes('<svg'))
+  }
+})
+
+test('the full graph has no duplicate or isolated entries, and each preview forms a connected subgraph', () => {
+  const selected = [...ids(conditions)]
+  const edges = collectSelectedRelationshipEdges(conditions, selected)
+  assert.equal(edges.length, 47)
+  assert.equal(edges.length, conditions.reduce((n, c) => n + c.upstreamCauses.length + c.downstreamSymptoms.length, 0))
+  assert.ok(edges.every(e => e.note && e.from !== e.to))
+  assert.deepEqual(groupRelationshipGraph(selected, edges).unlinkedIds, [])
+  const { scenarios } = readJson('content/chain-scenarios.json')
+  assert.equal(new Set(scenarios.map(s => s.name)).size, 6)
+  for (const { conditionIds, observation } of scenarios) {
+    assert.ok(observation && conditionIds.length >= 3)
+    assert.equal(new Set(conditionIds).size, conditionIds.length)
+    const subset = collectSelectedRelationshipEdges(conditions, conditionIds)
+    const { groups, unlinkedIds } = groupRelationshipGraph(conditionIds, subset)
+    assert.equal(groups.length, 1)
+    assert.deepEqual(unlinkedIds, [])
+    assert.deepEqual(groups[0].nodeIds, conditionIds)
+    assert.deepEqual(collectSelectedRelationshipEdges(conditions, [conditionIds[0]]), [])
+  }
+})
+
+test('coach reading uses existing exercise IDs and does not schedule the three new machine exercises', () => {
+  const { items } = readJson('content/strength-picks.json')
+  const exerciseIds = ids(exercises)
+  assert.equal(new Set(items.map(i => i.exerciseId)).size, 5)
+  for (const item of items) {
+    assert.ok(exerciseIds.has(item.exerciseId) && item.focus && item.reason && item.aliases.length && item.sources.length)
+    item.sources.forEach(s => assert.ok(s.name && new URL(s.url).protocol === 'https:'))
+  }
+  const autoIds = new Set([...trainingSplits.splits.flatMap(s => s.days.flatMap(day => day.supportExerciseIds || [])),
+    ...conditions.flatMap(c => [...c.rehabExercises, ...c.prevention])])
+  for (const id of ['ex-seated-cable-row', 'ex-lat-pulldown', 'ex-leg-extension']) {
+    assert.ok(items.some(i => i.exerciseId === id) && !autoIds.has(id))
+  }
+})
+
+test('an injury requiring staged return does not automatically add exercises to the day', () => {
+  const manual = conditions.filter(c => c.manualExerciseSelection).map(c => c.id)
+  assert.ok(manual.includes('cond-shin-pain') && manual.includes('cond-chest-tightness'))
+  const day = { focus: '全身', supportExerciseIds: ['ex-cat-cow'] }
+  const plan = trainingDayExerciseGroups({ conditions, selectedConditionIds: manual, day })
+  assert.deepEqual(plan.allIds, day.supportExerciseIds)
+  const selectedConditionIds = [...manual, 'cond-lateral-elbow']
+  assert.deepEqual(trainingDayExerciseGroups({ conditions, selectedConditionIds, day }).personalRehabIds, ['ex-wrist-extension'])
 })
 
 test('five split templates resolve every support action and keep chest legs back as default', () => {
@@ -146,7 +266,7 @@ test('condition, region, exercise, and relationship references resolve', () => {
     ;[...(condition.upstreamCauses || []), ...(condition.downstreamSymptoms || [])].forEach((link) => {
       assert.ok(conditionIds.has(link.conditionId), `${condition.id} references missing condition ${link.conditionId}`)
       assert.ok(['personal-observation', 'source-supported', 'needs-validation'].includes(link.status), `${condition.id} has invalid relationship status`)
-      if (link.status === 'source-supported') {
+      if (link.status === 'source-supported' || link.reference) {
         assert.ok(link.reference?.name, `${condition.id} source-supported relationship is missing a source name`)
         assert.doesNotThrow(() => new URL(link.reference.url), `${condition.id} source-supported relationship has an invalid source URL`)
       }

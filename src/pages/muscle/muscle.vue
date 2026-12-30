@@ -35,7 +35,7 @@
       <view v-for="m in group.items" :key="m.id" class="m-row" @tap="select(m)">
         <view class="m-main">
           <text class="m-name">{{ m.name }}</text>
-          <text class="m-meta">{{ m.fma }} · {{ m.side ? (m.side === 'R' ? '右侧' : '左侧') : '居中' }}</text>
+          <text class="m-meta">{{ m.fma }} · {{ m.side ? (m.side === 'R' ? '右侧' : '左侧') : '未分侧' }}</text>
         </view>
         <text class="m-arrow">›</text>
       </view>
@@ -54,12 +54,12 @@
       <view class="d-grid">
         <view class="d-cell"><text class="d-k">系统</text><text class="d-v">肌肉系统</text></view>
         <view class="d-cell"><text class="d-k">部位</text><text class="d-v">{{ sel.region }}</text></view>
-        <view class="d-cell"><text class="d-k">侧</text><text class="d-v">{{ sel.side ? (sel.side === 'R' ? '右侧' : '左侧') : '居中' }}</text></view>
+        <view class="d-cell"><text class="d-k">侧</text><text class="d-v">{{ sel.side ? (sel.side === 'R' ? '右侧' : '左侧') : '未分侧' }}</text></view>
         <view class="d-cell"><text class="d-k">FMA</text><text class="d-v">{{ sel.fma }}</text></view>
       </view>
       <view class="d-actions">
-        <view class="btn" @tap="goRegion(sel)">查看该部位伤病 →</view>
-        <view class="btn ghost" @tap="goConditionFor(sel)">关联动力链 ↗</view>
+        <view v-if="sel.regionId" class="btn" @tap="goRegion(sel)">查看该部位问题 →</view>
+        <view class="btn ghost" @tap="goChain">我的动力链 ↗</view>
       </view>
       <text class="d-src">数据：BodyParts3D 4.0 · CC BY 4.0 · Human Atlas</text>
     </view>
@@ -83,17 +83,13 @@ onLoad((options) => {
   }
 })
 
-const KEY_LABEL = {
-  shoulder: '肩', chest: '胸', abdomen: '腹', lumbar: '腰', scapula: '肩胛',
-  glute: '臀', hip: '髋', elbow: '上臂/肘', wrist: '前臂/腕', knee: '膝/小腿',
-  ankle: '踝/足', thoracic: '胸椎/上背', head: '头/颈',
-}
+const KEY_LABEL = Object.fromEntries(muscles.muscles.map(m => [m.key, m.region]))
 function label(k) { return KEY_LABEL[k] || k }
 
 const regionKeys = computed(() => {
   const seen = []
   muscles.muscles.forEach((m) => { if (!seen.includes(m.key)) seen.push(m.key) })
-  const order = ['shoulder', 'chest', 'abdomen', 'lumbar', 'scapula', 'glute', 'hip', 'elbow', 'wrist', 'knee', 'ankle', 'thoracic', 'head']
+  const order = ['neck', 'shoulder', 'chest', 'abdomen', 'lumbar', 'scapula', 'glute', 'hip', 'elbow', 'wrist', 'thigh', 'knee', 'calf', 'ankle', 'thoracic', 'head', 'pelvic', 'heart']
   return seen.sort((a, b) => order.indexOf(a) - order.indexOf(b))
 })
 
@@ -119,18 +115,7 @@ function select(m) { sel.value = m }
 function goRegion(m) {
   uni.navigateTo({ url: '/pages/region/region?id=' + m.regionId })
 }
-function goConditionFor(m) {
-  // 用肌肉部位相关关键词，跳到最匹配的伤病（含动力链）；没关键词就跳该部位页
-  const map = {
-    ankle: 'cond-ankle-dorsiflex-right', glute: 'cond-pelvic-rotation', hip: 'cond-pelvic-rotation',
-    knee: 'cond-knee-instability-right', scapula: 'cond-scapular-weakness-right',
-    shoulder: 'cond-humeral-anterior-glide', thoracic: 'cond-thoracic-shift-right',
-    lumbar: 'cond-low-back-pain', chest: 'cond-humeral-anterior-glide',
-  }
-  const cond = map[m.key]
-  if (cond) uni.navigateTo({ url: '/pages/condition/condition?id=' + cond })
-  else uni.navigateTo({ url: '/pages/region/region?id=' + m.regionId })
-}
+function goChain() { uni.reLaunch({ url: '/pages/profile/profile' }) }
 </script>
 
 <style scoped>

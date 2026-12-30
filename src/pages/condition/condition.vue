@@ -41,25 +41,24 @@
               <text>{{ index + 1 }}</text><view>{{ step }}</view>
             </view>
           </view>
+          <view v-if="condition.managementGuidance?.length" class="detail-section management surface-card">
+            <view class="self-head"><PhHeartbeat :size="21" weight="duotone" /><view><text class="detail-heading">保守处理与返回训练</text><text class="self-note">先调节负荷，再逐步恢复。持续加重时停止并评估。</text></view></view>
+            <text v-for="item in condition.managementGuidance" :key="item" class="differential-line">{{ item }}</text>
+          </view>
         </view>
 
         <view v-if="relationEdges.length" class="chain-column">
           <view class="detail-section chain-section">
             <text class="detail-heading">相关观察</text>
-            <text class="section-note">关系带有依据状态，不表示已确认因果</text>
-            <ChainMap :edges="relationEdges" :selected-ids="relationIds" />
+            <text class="section-note">点选相关问题可继续查看。方向只表示观察顺序。</text>
+            <ChainDetail :condition="condition" :active-id="condition.id" :relations="relationEdges" links-only />
           </view>
         </view>
       </view>
 
-      <view v-if="condition.managementGuidance?.length" class="detail-section management surface-card">
-        <view class="self-head"><PhHeartbeat :size="21" weight="duotone" /><view><text class="detail-heading">保守处理与返回训练</text><text class="self-note">先调节负荷，再逐步恢复；持续加重时停止并评估</text></view></view>
-        <text v-for="item in condition.managementGuidance" :key="item" class="differential-line">{{ item }}</text>
-      </view>
-
       <view class="detail-section">
         <view class="exercise-heading">
-          <view><text class="detail-heading">练习与日常维护</text><text class="section-note">重复动作已合并，并保留用途</text></view>
+          <view><text class="detail-heading">练习与日常维护</text><text class="section-note">{{ condition.manualExerciseSelection ? '先确认适合活动，再按恢复阶段选练。关注本项不会自动增加今日任务。' : '先看就医提示，再按恢复阶段选练。' }}</text></view>
           <text>{{ exerciseItems.length }} 个动作</text>
         </view>
         <ExerciseCard
@@ -92,26 +91,15 @@
 import { computed, ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { PhArrowSquareOut, PhBookOpenText, PhCheck, PhClipboardText, PhHeartbeat, PhInfo, PhPlus, PhWarning } from '@phosphor-icons/vue'
-import ChainMap from '../../components/ChainMap.vue'
+import ChainDetail from '../../components/ChainDetail.vue'
 import ExerciseCard from '../../components/ExerciseCard.vue'
-import { conditionExerciseRoles, getCondition, getExercise } from '../../data/index.js'
+import { conditionEdges, conditionExerciseRoles, getCondition, getExercise } from '../../data/index.js'
 import { useWorkspace } from '../../stores/workspace.js'
 import { openUrl } from '../../utils/url.js'
 
 const condition = ref(null)
 const { selectedSet, completedSet, toggleCondition, toggleExercise } = useWorkspace()
-const relationEdges = computed(() => {
-  if (!condition.value) return []
-  return [
-    ...(condition.value.upstreamCauses || []).map((link) => ({ from: link.conditionId, to: condition.value.id, note: link.note, status: link.status, reference: link.reference })),
-    ...(condition.value.downstreamSymptoms || []).map((link) => ({ from: condition.value.id, to: link.conditionId, note: link.note, status: link.status, reference: link.reference })),
-  ]
-})
-const relationIds = computed(() => {
-  const ids = new Set([condition.value?.id])
-  relationEdges.value.forEach((edge) => { ids.add(edge.from); ids.add(edge.to) })
-  return [...ids].filter(Boolean)
-})
+const relationEdges = computed(() => conditionEdges(condition.value?.id))
 const exerciseItems = computed(() => conditionExerciseRoles(condition.value).map((item) => ({ ...item, exercise: getExercise(item.id) })).filter((item) => item.exercise))
 
 onLoad((options) => { condition.value = getCondition(options.id) || null })
@@ -145,7 +133,7 @@ onLoad((options) => { condition.value = getCondition(options.id) || null })
 .differential-line { display: block; margin-top: 10px; padding-left: 13px; position: relative; color: var(--color-text-secondary); font-size: 12px; line-height: 1.65; }
 .differential-line::before { content: '•'; position: absolute; left: 0; color: var(--color-teal-500); }
 .exercise-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-.exercise-heading > text { color: var(--color-teal-700); font-size: 11px; font-weight: 700; }
+.exercise-heading > text { flex-shrink: 0; color: var(--color-teal-700); font-size: 11px; font-weight: 700; }
 .source-list { margin-top: 11px; display: grid; gap: 8px; }
 .source-link { min-height: 48px; padding: 0 13px; display: flex; align-items: center; gap: 8px; color: var(--color-teal-700); font-size: 11px; font-weight: 680; }
 .source-link text { min-width: 0; flex: 1; color: var(--color-text-secondary); }

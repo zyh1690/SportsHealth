@@ -7,6 +7,7 @@
         :src="assetUrl(exercise.image)"
         :alt="exercise.imageAlt"
         mode="aspectFit"
+        @tap.stop="previewImage"
         lazy-load
       />
       <view class="exercise-main">
@@ -14,7 +15,7 @@
           <text class="exercise-name">{{ exercise.name }}</text>
           <view v-if="role" class="role-badge">{{ role }}</view>
         </view>
-        <text class="exercise-purpose">{{ exercise.purpose }}</text>
+        <text class="exercise-purpose" :class="{ expanded }">{{ exercise.purpose }}</text>
         <view class="exercise-meta">
           <text>{{ categoryLabel }}</text>
           <text>{{ exercise.dosage }}</text>
@@ -35,6 +36,11 @@
     </view>
 
     <view v-if="expanded" class="exercise-detail">
+      <text v-if="exercise.imageAlt" class="image-caption">{{ exercise.imageAlt }} · 静态示意，点图放大</text>
+      <view v-if="precautions.length" class="warning-block before-start">
+        <view class="warning-title"><PhWarningCircle :size="18" weight="fill" /> 这些情况请先暂停练习</view>
+        <text class="warning-copy">{{ precautions.join('、') }}</text>
+      </view>
       <view class="detail-grid">
         <view class="detail-block">
           <text class="detail-label">开始姿势</text>
@@ -43,6 +49,10 @@
         <view class="detail-block">
           <text class="detail-label">动作提示</text>
           <text v-for="item in exercise.cues" :key="item" class="detail-line">{{ item }}</text>
+        </view>
+        <view v-if="exercise.commonErrors?.length" class="detail-block">
+          <text class="detail-label">常见错误</text>
+          <text v-for="item in exercise.commonErrors" :key="item" class="detail-line">{{ item }}</text>
         </view>
         <view class="detail-block compact-block">
           <text class="detail-label">侧别</text>
@@ -63,9 +73,14 @@
       </view>
 
       <view class="warning-block">
-        <view class="warning-title"><PhWarningCircle :size="18" weight="fill" /> 常见代偿与停止条件</view>
-        <text v-if="exercise.commonErrors?.length" class="warning-copy">避免：{{ exercise.commonErrors.join('；') }}</text>
-        <text class="warning-copy">停止：{{ exercise.stopConditions.join('；') }}</text>
+        <view class="warning-title"><PhWarningCircle :size="18" weight="fill" /> 出现以下情况请停止</view>
+        <text v-for="warning in exercise.stopConditions" :key="warning" class="warning-copy">• {{ warning }}</text>
+      </view>
+      <view v-if="reading" class="resource-row">
+        <text class="reading-label">谭成义教学选读 · 外部资料</text>
+        <view v-for="source in reading.sources" :key="source.url" class="resource-link" @tap.stop="openUrl(source.url)">
+          <PhBookOpenText :size="17" /><text>{{ source.name }}</text><PhArrowSquareOut :size="15" />
+        </view>
       </view>
 
       <view v-if="verifiedVideos.length || exercise.references?.length" class="resource-row">
@@ -95,6 +110,7 @@ import { openUrl } from '../utils/url.js'
 
 const props = defineProps({
   exercise: { type: Object, required: true },
+  reading: { type: Object, default: null },
   trackable: { type: Boolean, default: false },
   done: { type: Boolean, default: false },
   role: { type: String, default: '' },
@@ -109,9 +125,16 @@ watch(() => props.initiallyExpanded, (shouldExpand) => {
 const categories = { strength: '力量', stability: '稳定', mobility: '活动度', activate: '控制', respiratory: '呼吸', power: '爆发', carry: '负重行走' }
 const categoryLabel = computed(() => categories[props.exercise.category] || props.exercise.category)
 const equipmentLabel = computed(() => props.exercise.equipment?.length ? props.exercise.equipment.join('、') : '无需器械')
+const precautions = computed(() =>
+  (props.exercise.contraindications || []).filter((item) => !props.exercise.stopConditions?.includes(item))
+)
 const verifiedVideos = computed(() =>
   (props.exercise.videos || []).map((id) => getVideo(id)).filter((item) => item?.verified)
 )
+
+function previewImage() {
+  uni.previewImage({ urls: [assetUrl(props.exercise.image)] })
+}
 
 function toggle() {
   emit('update:done', !props.done)
@@ -129,6 +152,7 @@ function toggle() {
 }
 .exercise-card.completed { opacity: 0.72; }
 .exercise-summary {
+  cursor: pointer;
   min-height: 126px;
   padding: 12px;
   display: flex;
@@ -136,6 +160,9 @@ function toggle() {
   gap: 13px;
 }
 .exercise-thumb {
+  cursor: zoom-in;
+  align-self: center;
+  height: 100px;
   width: 108px;
   min-height: 100px;
   flex: 0 0 108px;
@@ -177,6 +204,7 @@ function toggle() {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
+.exercise-purpose.expanded { display: block; }
 .exercise-meta {
   margin-top: 8px;
   display: flex;
@@ -209,6 +237,9 @@ function toggle() {
 .caret { color: var(--color-text-muted); transition: transform 180ms ease; }
 .caret.open { transform: rotate(180deg); }
 .exercise-detail { padding: 18px; border-top: 1px solid var(--border-soft); }
+.image-caption, .reading-label { display: block; width: 100%; font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+.image-caption { margin-bottom: 14px; }
+.warning-block.before-start { margin: 0 0 14px; }
 .detail-grid { display: grid; gap: 17px; }
 .detail-block { min-width: 0; }
 .detail-label {

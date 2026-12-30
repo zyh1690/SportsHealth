@@ -15,7 +15,7 @@
       </view>
 
       <view v-if="!selectedConditions.length" class="empty-state onboarding">
-        <view class="onboarding-icon"><PhPersonArmsSpread :size="34" weight="duotone" /></view>
+        <image class="onboarding-icon" src="../../static/sportshealth.svg" alt="SportsHealth" />
         <text class="empty-state-title">先建立你的关注清单</text>
         <text class="empty-state-copy">选择想跟踪的身体问题后，这里会整理下一步动作、训练进度和可能的动力链关联。</text>
         <view class="empty-actions">
@@ -26,13 +26,15 @@
       </view>
 
       <template v-else>
+        <view v-if="needsSafetyCheck" class="safety-note">
+          部分关注项需要按恢复阶段选练。请先查看相应问题的就医提示，再决定是否进行今天的训练。
+        </view>
         <view v-if="!isRecoveryDay && nextExercise" class="next-card surface-card">
           <view class="next-media">
-            <image :src="assetUrl(nextExercise.image)" :alt="nextExercise.imageAlt" mode="aspectFill" />
-            <view class="next-badge">下一步 · 约 {{ estimatedMinutes }} 分钟</view>
+            <image :src="assetUrl(nextExercise.image)" :alt="nextExercise.imageAlt" mode="aspectFit" />
           </view>
           <view class="next-content">
-            <text class="next-kicker">从一个动作开始</text>
+            <text class="next-kicker">下一步 · 约 {{ estimatedMinutes }} 分钟</text>
             <text class="next-name">{{ nextExercise.name }}</text>
             <text class="next-purpose">{{ nextExercise.purpose }}</text>
             <view class="next-dose"><PhTimer :size="17" /> {{ nextExercise.dosage }}</view>
@@ -139,7 +141,6 @@ import {
   PhCheckCircle,
   PhLockKey,
   PhMoonStars,
-  PhPersonArmsSpread,
   PhPlus,
   PhTimer,
 } from '@phosphor-icons/vue'
@@ -170,6 +171,7 @@ const {
   loadExample,
 } = useWorkspace()
 const selectedConditions = computed(() => selectedConditionIds.value.map(getCondition).filter(Boolean))
+const needsSafetyCheck = computed(() => selectedConditions.value.some(item => item.manualExerciseSelection))
 const focusPreview = computed(() => selectedConditions.value.slice(0, 3))
 
 const currentDate = computed(() => {
@@ -236,13 +238,13 @@ function goCondition(id) { uni.navigateTo({ url: `/pages/condition/condition?id=
 .day-progress-copy { display: block; margin-top: 7px; color: var(--color-text-secondary); font-size: 13px; font-weight: 680; }
 .recovery-pill { min-height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; color: var(--color-teal-700); background: var(--color-teal-050); border-radius: 14px; font-size: 13px; font-weight: 720; }
 .onboarding { margin-top: 28px; }
-.onboarding-icon { width: 62px; height: 62px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; color: var(--color-teal-700); background: var(--color-teal-050); border-radius: 20px; }
+.onboarding-icon { display: block; width: 58px; height: 58px; margin: 0 auto 14px; }
 .empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
 .example-note { display: block; margin-top: 12px; color: var(--color-text-muted); font-size: 10px; line-height: 1.5; }
 .next-card { overflow: hidden; }
-.next-media { position: relative; height: 220px; }
+.safety-note { margin-bottom: 14px; }
+.next-media { height: 220px; background: var(--color-surface-soft); }
 .next-media image { width: 100%; height: 100%; display: block; }
-.next-badge { position: absolute; left: 14px; top: 14px; padding: 7px 10px; color: #fff; background: rgba(18, 63, 62, 0.88); border-radius: 999px; backdrop-filter: blur(8px); font-size: 11px; font-weight: 700; }
 .next-content { padding: 18px; }
 .next-kicker { display: block; color: var(--color-teal-700); font-size: 11px; font-weight: 750; }
 .next-name { display: block; margin-top: 4px; color: var(--color-text); font-size: 25px; line-height: 1.25; font-weight: 800; letter-spacing: -0.025em; }

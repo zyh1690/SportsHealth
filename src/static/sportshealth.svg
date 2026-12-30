@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>SportsHealth</title>
+  <rect width="64" height="64" rx="15" fill="#123f3e"/>
+  <circle cx="40.5" cy="13.5" r="5.7" fill="#ffca74"/>
+  <g stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 35 19 48H9M34 23l9 9 11-5" stroke="#83d7c5"/>
+    <path d="m13 29 10-9 12 3-8 13 13 5 5 13" stroke="#fffdf6"/>
+  </g>
+</svg>

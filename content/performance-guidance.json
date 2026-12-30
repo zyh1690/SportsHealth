@@ -1,17 +1,17 @@
 {
   "guidance": [
     {
-      "id": "ex-calf-raise", "image": "static/exercises/ex-calf-raise.webp", "imageAlt": "站姿扶墙并用双脚前掌稳定抬起脚跟的提踵示范",
+      "id": "ex-calf-raise", "image": "static/exercises/ex-calf-raise.webp", "imageAlt": "站姿扶栏杆并用双脚前掌稳定抬起脚跟的提踵示范",
       "purpose": "提高直膝支撑时的小腿力量与足踝刚度，为跑步蹬地提供基础。", "dosage": "建议起点：2–3 组 × 10–15 次，组间休息 45–60 秒。", "side": "先双脚；动作稳定后再双侧分别练习。",
-      "setup": ["面向墙或扶手站立，双脚与髋同宽", "前脚掌三点均匀压地，膝盖自然伸直但不锁死"],
-      "regression": "双脚同时完成并用双手扶墙。", "progression": "单脚完成、台阶上增加下降幅度，或手持轻负重。",
+      "setup": ["面向墙或扶手站立，双脚与髋同宽", "前脚掌均匀压地，膝盖自然伸直但不锁死"],
+      "regression": "双脚同时完成并用双手扶墙。", "progression": "平地双脚提踵稳定且次日舒适后，尝试单脚或轻负重。跟腱止点不适时不要在台阶边下沉脚跟。",
       "stopConditions": ["跟腱、足底或踝关节出现锐痛", "无法控制下降或脚踝持续外翻"],
       "references": [{"name": "AAOS 足踝训练计划", "url": "https://orthoinfo.aaos.org/globalassets/pdfs/foot-and-ankle-conditioning-program---2025.pdf"}]
     },
     {
-      "id": "ex-soleus-raise", "image": "static/exercises/ex-soleus-raise.webp", "imageAlt": "扶墙保持膝盖轻屈并抬起双脚脚跟的比目鱼肌提踵示范",
+      "id": "ex-soleus-raise", "image": "static/exercises/ex-soleus-raise.webp", "imageAlt": "扶栏杆保持膝盖轻屈并抬起双脚脚跟的比目鱼肌提踵示范",
       "purpose": "在屈膝位强化比目鱼肌，补充跑步支撑期的踝部耐力。", "dosage": "建议起点：2–3 组 × 12–15 次，顶端停 1 秒。", "side": "先双脚；需要时两侧分别完成。",
-      "setup": ["双手轻扶墙，双脚平行", "髋膝轻屈并保持高度，重心落在前脚掌与脚跟之间"],
+      "setup": ["双手轻扶墙或固定栏杆，双脚平行", "髋膝轻屈并保持高度，重心落在前脚掌与脚跟之间"],
       "regression": "减小屈膝角度并缩小提踵幅度。", "progression": "单脚完成，或在膝上放置可控轻负重的坐姿版本。",
       "stopConditions": ["跟腱或小腿深部锐痛", "膝盖无法保持稳定或足弓明显塌陷"],
       "references": [{"name": "AAOS 足踝训练计划", "url": "https://orthoinfo.aaos.org/globalassets/pdfs/foot-and-ankle-conditioning-program---2025.pdf"}]
@@ -169,7 +169,7 @@
       "references": [{"name": "NSCA 负重行走训练示例", "url": "https://www.nsca.com/contentassets/d517d8be9a724670810caf7050f652c9/ptq5.1.1-strength-training-for-the-older-client-a-blueprint-for-program-design.pdf"}]
     },
     {
-      "id": "ex-copenhagen-plank", "image": "static/exercises/ex-copenhagen-plank.webp", "imageAlt": "侧桥姿势将上侧膝放在长凳上并保持身体成直线的短杠杆哥本哈根侧桥示范",
+      "id": "ex-copenhagen-plank", "image": "static/exercises/ex-copenhagen-plank.webp", "imageAlt": "侧桥姿势将上侧膝与小腿放在凳面、下侧腿屈膝离地的短杠杆哥本哈根侧桥示范",
       "purpose": "高效训练髋内收肌和侧向躯干稳定，补充常规矢状面力量训练。", "dosage": "建议起点：每侧 2–3 组 × 10–20 秒。", "side": "左右分别完成，从较短保持时间开始。",
       "setup": ["侧卧在稳固长凳旁，前臂在肩下支撑", "先将上侧膝而非脚踝放在凳面，形成短杠杆"],
       "regression": "上侧膝支撑并让下侧脚轻触地面辅助。", "progression": "下侧腿离地，随后把支撑点逐步移向上侧脚踝。",

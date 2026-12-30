@@ -3,28 +3,40 @@
     {
       "id": "cond-ankle-dorsiflex-right",
       "name": "右脚踝背屈受限",
-      "aliases": ["踝背屈受限", "脚踝活动度不足", "右脚踝旧伤后遗症", "jiǎobèiqū"],
+      "aliases": ["踝背屈受限", "脚踝活动度不足", "右脚踝旧伤后遗症", "jiǎobèiqū", "蹲下脚跟抬起", "huaibeiqu"],
       "regions": ["region-ankle-right"],
       "system": "musculoskeletal",
       "symptoms": "深蹲时右脚后跟容易翘起；跑步后感觉右侧发力更费力；久站或上下楼时右小腿前侧紧张、右踝有卡顿感。",
       "description": "踝背屈是脚背向小腿靠拢的活动能力，会参与走、跑、蹲等承重动作。扭伤后可能出现活动度或控制变化，但是否与其它部位表现有关，需要结合动作观察与专业评估。",
       "selfTest": {
         "exists": true,
-        "steps": ["脚后跟贴地，膝盖朝脚尖方向前移去触墙（膝触墙测试）", "记录膝盖到墙的距离：若一侧明显更近或脚跟翘起，说明本次活动表现有差异", "把双侧差异作为后续观察线索；单次结果不能确认诊断"],
+        "steps": ["赤脚面向墙，前脚全掌贴地。膝盖沿第二脚趾方向轻轻触墙。", "从靠墙处开始，逐次把脚后移一点。记录脚跟不抬、膝能轻触墙时大脚趾尖到墙的距离。", "左右用相同站距和姿势比较。若踝前夹痛、卡住或有新伤，停止测试。"],
         "video": ["vid-ankle-dorsiflex-test"]
       },
       "redFlags": ["踝关节急性肿胀、瘀青", "完全无法负重行走", "夜间静息痛 —— 需就医排除骨折/韧带撕裂"],
       "rehabExercises": ["ex-knee-to-wall", "ex-calf-foamroll"],
-      "prevention": ["ex-calf-foamroll", "ex-knee-to-wall"],
+      "prevention": ["ex-calf-raise", "ex-supported-balance"],
       "upstreamCauses": [],
       "downstreamSymptoms": [
-        { "conditionId": "cond-pelvic-rotation", "note": "踝背屈差异可能伴随足部或骨盆策略改变，当前关联需在动作中验证", "status": "needs-validation" },
-        { "conditionId": "cond-knee-instability-right", "note": "系统综述发现，较少的踝背屈与动态膝外翻存在相关性；个体情况仍需在具体动作中判断", "status": "source-supported", "reference": { "name": "PubMed · 踝背屈与动态膝外翻系统综述", "url": "https://pubmed.ncbi.nlm.nih.gov/28974358/" } },
-        { "conditionId": "cond-snapping-hip-left", "note": "左右侧活动差异与髋部弹响是否相关，仍需分别观察", "status": "needs-validation" }
+        {"conditionId": "cond-pelvic-rotation", "note": "扶稳浅蹲时观察右脚跟和腰带。缩小蹲幅后，两处偏移是否一起减少？", "status": "needs-validation"},
+        {"conditionId": "cond-knee-instability-right", "note": "较小的踝背屈范围与动态膝外翻有关。这里只对照下蹲时膝向内的表现，不能据此解释关节打软。", "status": "source-supported", "reference": {"name": "PubMed · 踝背屈与动态膝外翻系统综述", "url": "https://pubmed.ncbi.nlm.nih.gov/28974358/"}},
+        {"conditionId": "cond-snapping-hip-left", "note": "跨侧关系来自原有记录。分别记下右踝活动与左髋弹响的时间，不为验证关联反复诱发弹响。", "status": "needs-validation"},
+        {"conditionId": "cond-runner-knee", "note": "同样的楼梯高度下，记录脚跟抬起与膝前不适是否同现。踝活动与膝内扣的研究不能直接解释膝痛。", "status": "needs-validation"},
+        {"conditionId": "cond-patellar-tendon", "note": "一项青年精英篮球运动员随访发现，背屈较少与后续髌腱病有关。结论适用人群有限，不能推算个人风险。", "status": "source-supported", "reference": {"name": "PubMed · 青少年篮球运动员一年随访", "url": "https://pubmed.ncbi.nlm.nih.gov/21917610/"}},
+        {"conditionId": "cond-plantar-fasciitis", "note": "关于踝背屈和足底痛的研究结果不一致。可分别记录活动距离和晨起第一步感受，先对照久站时间。", "status": "needs-validation"},
+        {"conditionId": "cond-achilles", "note": "记录上坡量与次晨脚跟后方僵硬程度。踝前卡顿和跟腱不适可能不同步，不用压踝试痛。", "status": "needs-validation"}
       ],
       "source": "09-康复训练/运动损伤分析及训练计划",
-      "tags": ["踝", "活动度", "个人观察"],
-      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。"
+      "tags": ["足踝", "活动度", "个人观察"],
+      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。",
+      "differentialNotes": ["小腿后侧牵拉和踝前方夹痛是不同感受。脚跟提前抬起也可能与站距或平衡有关。", "旧伤后反复崴脚、关节打软时，还需评估稳定性。"],
+      "managementGuidance": ["先缩小蹲幅，采用能保持全脚掌接触的站姿。不要反复顶压踝前方。", "舒适行走后再做轻柔前移和扶稳提踵。隔天肿痛增加就退回上一步。"],
+      "references": [
+        {"name": "AAOS · 踝关节扭伤与恢复", "url": "https://orthoinfo.aaos.org/en/diseases--conditions/sprained-ankle/"},
+        {"name": "PubMed · 负重弓步测量踝背屈", "url": "https://pubmed.ncbi.nlm.nih.gov/11676731/"},
+        {"name": "PubMed · 足跟痛病例对照研究（2003）", "url": "https://pubmed.ncbi.nlm.nih.gov/12728038/"},
+        {"name": "PubMed · 足跟痛病例对照研究（2024）", "url": "https://pubmed.ncbi.nlm.nih.gov/39422991/"}
+      ]
     },
     {
       "id": "cond-pelvic-rotation",
@@ -32,27 +44,33 @@
       "aliases": ["骨盆旋倾", "骨盆扭转", "骨盆不平衡", "gǔpénxuánzhuǎn"],
       "regions": ["region-pelvis"],
       "system": "musculoskeletal",
-      "symptoms": "骨盆左前旋、右后倾；站立时一侧髋高、一侧髋低；单腿支撑时骨盆下沉（特伦德伦伯格）；久坐后腰部不对称酸胀。",
+      "symptoms": "站立时两边髋部看起来高低不同。走路或单腿支撑时，腰带一侧下沉，久坐后腰背一侧易疲劳。",
       "description": "站姿外观或单腿动作中的骨盆偏移，可能与下肢活动度、髋部控制、疲劳和习惯有关。它不是单靠照片或一次自测就能确定的诊断，也不能直接指定唯一原因。",
       "selfTest": {
         "exists": true,
-        "steps": ["自然站立，双手放骨盆两侧，观察两侧髂嵴是否一高一低", "单腿站立，观察对侧骨盆是否明显下沉", "仰卧做死虫式，观感骨盆是否保持稳定"],
+        "steps": ["扶固定台面站立，双脚同宽，观察重心是否常偏向一侧。", "在无痛范围短暂抬起一脚，观察腰带是否明显倾斜，换边比较。", "记录疲劳前后的变化，不凭髂骨高低推断骨盆错位。"],
         "video": []
       },
       "redFlags": ["伴下肢麻木/无力", "腰痛放射到腿 —— 需就医排查腰椎/神经"],
       "rehabExercises": ["ex-dead-bug", "ex-clamshell", "ex-pallof-press", "ex-bird-dog"],
       "prevention": ["ex-clamshell", "ex-side-lying-abduction"],
-      "upstreamCauses": [
-        { "conditionId": "cond-ankle-dorsiflex-right", "note": "右踝活动差异与骨盆控制是否同步出现，需要在同一动作中验证", "status": "needs-validation" }
-      ],
+      "upstreamCauses": [],
       "downstreamSymptoms": [
-        { "conditionId": "cond-snapping-hip-left", "note": "骨盆位置变化可能与髋前侧张力及弹响同时出现", "status": "needs-validation" },
-        { "conditionId": "cond-knee-instability-right", "note": "单腿任务中可共同观察骨盆与膝部控制", "status": "personal-observation" },
-        { "conditionId": "cond-thoracic-shift-right", "note": "骨盆与胸廓的相对旋转可能是同一动作策略的不同表现", "status": "needs-validation" }
+        {"conditionId": "cond-snapping-hip-left", "note": "比较缩小屈髋范围后，腰带转动和髋前弹响是否一起改变。", "status": "needs-validation"},
+        {"conditionId": "cond-knee-instability-right", "note": "原示例把单腿动作中的腰带倾斜和右膝晃动放在一起记录。可比较扶稳前后的表现。", "status": "personal-observation"},
+        {"conditionId": "cond-thoracic-shift-right", "note": "坐稳和站立时分别转身，观察腰带方向与胸廓偏移是否总在同侧。", "status": "needs-validation"},
+        {"conditionId": "cond-scapular-weakness-right", "note": "原示例包含右肩胛与骨盆两项。比较坐姿和站姿空手拉动的感受，先排除疲劳和负重变化。", "status": "needs-validation"},
+        {"conditionId": "cond-low-back-pain", "note": "比较双脚均匀承重与偏向一侧站立时腰部的感受。无痛的骨盆高低差无需强行纠正。", "status": "needs-validation"}
       ],
       "source": "09-康复训练/运动损伤分析及训练计划",
       "tags": ["骨盆", "动作控制", "需验证"],
-      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。"
+      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。",
+      "differentialNotes": ["静态高低、单腿时骨盆下沉和转身时的旋转是不同表现。靠一次镜前观察无法判断骨骼位置。"],
+      "managementGuidance": ["先用双腿臀桥或有支撑的平衡练习。能平稳呼吸后再延长单腿支撑。", "不用强行扳正两侧。若合并持续腰、髋痛或跛行，先评估疼痛。"],
+      "references": [
+        {"name": "AAOS · 髋部训练", "url": "https://orthoinfo.aaos.org/en/recovery/hip-conditioning-program/"},
+        {"name": "AAOS · 脊柱训练", "url": "https://orthoinfo.aaos.org/en/recovery/spine-conditioning-program/"}
+      ]
     },
     {
       "id": "cond-snapping-hip-left",
@@ -64,20 +82,25 @@
       "description": "髋部弹响可来自不同软组织或关节结构，很多无痛弹响并不代表损伤。若弹响反复伴痛、卡锁或无力，应由专业人员判断来源；不能仅凭声音推断动力链原因。",
       "selfTest": {
         "exists": true,
-        "steps": ["仰卧屈髋做死虫式，感受弹响位置", "侧卧做髋外展，感受是否仍弹响", "触诊大转子附近，感受肌腱滑过的『咯噔』"],
+        "steps": ["记下弹响出现在起身、屈髋还是伸腿，位置在腹股沟、髋外侧还是深处。", "比较缩小屈髋幅度后是否更舒适，无需反复追求响声或用手按压。"],
         "video": []
       },
       "redFlags": ["弹响伴明显疼痛或红肿", "有卡锁、无法负重", "弹响伴大腿无力 —— 需就医"],
-      "rehabExercises": ["ex-hip-flexor-stretch", "ex-clamshell", "ex-single-leg-rdl"],
-      "prevention": ["ex-clamshell", "ex-side-lying-abduction"],
-      "upstreamCauses": [
-        { "conditionId": "cond-pelvic-rotation", "note": "骨盆位置与髋前侧张力可能同时影响动作感受", "status": "needs-validation" },
-        { "conditionId": "cond-ankle-dorsiflex-right", "note": "跨侧关联是当前个人假设，需要通过分步动作测试验证", "status": "needs-validation" }
+      "rehabExercises": ["ex-glute-bridge", "ex-clamshell"],
+      "prevention": ["ex-hip-flexor-stretch", "ex-single-leg-rdl"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-lateral-hip", "note": "观察左髋弹响的位置和侧卧压痛是否重合。无痛响声与外侧疼痛可独立出现。", "status": "needs-validation"}
       ],
-      "downstreamSymptoms": [],
       "source": "09-康复训练/运动损伤分析及训练计划",
       "tags": ["弹响髋", "髋", "需验证"],
-      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。"
+      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。",
+      "differentialNotes": ["髋前和髋外侧的弹响可涉及不同肌腱。关节深处痛、绞锁或受伤后弹响需评估。"],
+      "managementGuidance": ["偶发无痛弹响可先观察。若屈髋时不适，缩短抬腿行程，暂停反复诱发的动作。", "先恢复舒适走路和双腿支撑，再尝试单腿髋铰链。"],
+      "references": [
+        {"name": "AAOS · 弹响髋", "url": "https://orthoinfo.aaos.org/en/diseases--conditions/snapping-hip/"},
+        {"name": "AAOS · 髋部训练", "url": "https://orthoinfo.aaos.org/en/recovery/hip-conditioning-program/"}
+      ]
     },
     {
       "id": "cond-knee-instability-right",
@@ -89,20 +112,26 @@
       "description": "单腿支撑或下蹲不稳可能受力量、平衡、疲劳、踝活动度和动作经验等多种因素影响。臀部控制是可训练的一环，但不能据此认定唯一原因。",
       "selfTest": {
         "exists": true,
-        "steps": ["单腿站立，观察对侧骨盆是否下沉", "缓慢做浅幅单腿蹲，观察膝盖方向和晃动", "记录双侧差异与疼痛反应；明显差异提示值得进一步评估，而不是确认诊断"],
-        "video": ["vid-single-leg-squat-test"]
+        "steps": ["仅在日常行走稳定时扶台面，比较左右站立。", "从较高椅子缓慢站起，记录膝盖方向、疼痛位置及是否需要手撑。反复打软时不要做单腿测试。"],
+        "video": []
       },
-      "redFlags": ["伴明显肿胀积液", "有卡锁/屈伸受限", "外伤后无法负重 —— 需就医排查半月板/韧带/ACL"],
-      "rehabExercises": ["ex-single-leg-squat", "ex-bulgarian-split-squat", "ex-single-leg-rdl", "ex-clamshell"],
-      "prevention": ["ex-single-leg-rdl", "ex-clamshell"],
-      "upstreamCauses": [
-        { "conditionId": "cond-pelvic-rotation", "note": "单腿任务中骨盆与膝部控制可同步观察", "status": "personal-observation" },
-        { "conditionId": "cond-ankle-dorsiflex-right", "note": "系统综述发现，较少的踝背屈与动态膝外翻存在相关性；个体情况仍需在具体动作中判断", "status": "source-supported", "reference": { "name": "PubMed · 踝背屈与动态膝外翻系统综述", "url": "https://pubmed.ncbi.nlm.nih.gov/28974358/" } }
+      "redFlags": ["扭伤后快速肿起、不能负重或关节锁住，尽快就医", "反复打软、膝关节红热伴发热，及时就医"],
+      "rehabExercises": ["ex-sit-to-stand", "ex-supported-balance", "ex-clamshell"],
+      "prevention": ["ex-step-down", "ex-single-leg-rdl"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-pes-anserine", "note": "下楼时分开记录膝晃动和关节内侧下方疼痛。突然打软、卡住或外伤后肿胀应先就医。", "status": "needs-validation"},
+        {"conditionId": "cond-runner-knee", "note": "对比高椅坐站和低台阶时的膝前感觉，记录晃动是在疲劳前还是之后出现。", "status": "needs-validation"}
       ],
-      "downstreamSymptoms": [],
       "source": "09-康复训练/运动损伤分析及训练计划",
       "tags": ["膝", "稳定", "动作观察"],
-      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。"
+      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。",
+      "differentialNotes": ["下蹲时膝向内、站立时摇晃和关节突然失去支撑感并不相同。外伤后的打软需优先排查关节损伤。"],
+      "managementGuidance": ["先用扶持站立和高椅坐站练习。若仍有打软感，暂停单腿训练并评估。", "稳定后再尝试低台阶下放。先提高控制，再增加台阶高度或负重。"],
+      "references": [
+        {"name": "NHS · 膝痛与就医信号", "url": "https://www.nhs.uk/symptoms/knee-pain/"},
+        {"name": "NHS · 扶持平衡练习", "url": "https://www.nhs.uk/live-well/exercise/balance-exercises/"}
+      ]
     },
     {
       "id": "cond-thoracic-shift-right",
@@ -117,18 +146,25 @@
         "steps": ["自然站立对镜，观察两侧肩峰是否一高一低/胸廓是否偏向一侧", "坐姿做胸椎旋转，比较两侧活动度是否不对称"],
         "video": []
       },
-      "redFlags": ["伴脊柱侧弯明显加重", "伴下肢麻木无力 —— 需就医"],
+      "redFlags": ["突发胸背痛伴胸闷、气短或冷汗，立即呼叫急救", "重大外伤后疼痛、进行性麻木无力或外观明显变化，及时就医"],
       "rehabExercises": ["ex-thoracic-rotation", "ex-cat-cow", "ex-ytw"],
       "prevention": ["ex-thoracic-rotation", "ex-cat-cow"],
-      "upstreamCauses": [
-        { "conditionId": "cond-pelvic-rotation", "note": "骨盆与胸廓的相对旋转可能是同一动作策略的不同表现", "status": "needs-validation" }
-      ],
+      "upstreamCauses": [],
       "downstreamSymptoms": [
-        { "conditionId": "cond-scapular-weakness-right", "note": "胸廓位置可能影响肩胛动作与发力感，需要在上举和拉动中验证", "status": "needs-validation" }
+        {"conditionId": "cond-scapular-weakness-right", "note": "空手划船时观察胸廓是否先转动，再比较两侧肩胛的发力感。", "status": "needs-validation"},
+        {"conditionId": "cond-humeral-anterior-glide", "note": "换坐姿后再看肩头外观，区分胸廓朝向变化和活动时真正的不适。", "status": "needs-validation"},
+        {"conditionId": "cond-scapular-control", "note": "比较坐稳和站立时空手伸手取物的范围。注意胸廓转动或耸肩出现的时点。", "status": "needs-validation"}
       ],
       "source": "09-康复训练/运动损伤分析及训练计划",
       "tags": ["胸椎", "活动度", "需验证"],
-      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。"
+      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。",
+      "differentialNotes": ["胸廓外观偏移与转动时受限要分开记。肩线不齐也可能与上肢姿势有关，不能据此判断脊柱侧弯。"],
+      "managementGuidance": ["久坐期间安排起身和换姿势。先以坐姿小幅转身，左右分别在舒适范围内停下。", "若无不适再尝试四足跪姿转动。伴胸痛、气短或外伤后明显疼痛应先就医。"],
+      "references": [
+        {"name": "Berkshire Healthcare NHS · 上背部活动", "url": "https://www.berkshirehealthcare.nhs.uk/media/i3zle0z3/upper-thoracic-pain-physio-leaflet-2024-update.pdf"},
+        {"name": "NHS · 下背痛与紧急信号", "url": "https://www.nhs.uk/conditions/back-pain/"},
+        {"name": "NHS · 胸痛与急救信号", "url": "https://www.nhs.uk/symptoms/chest-pain/"}
+      ]
     },
     {
       "id": "cond-scapular-weakness-right",
@@ -146,16 +182,19 @@
       "redFlags": ["伴肩部明显疼痛或上举受限", "伴手臂麻木 —— 需就医"],
       "rehabExercises": ["ex-ytw", "ex-band-face-pull", "ex-band-external-rotation", "ex-pallof-press"],
       "prevention": ["ex-band-face-pull", "ex-band-external-rotation", "ex-ytw"],
-      "upstreamCauses": [
-        { "conditionId": "cond-thoracic-shift-right", "note": "胸廓位置可能改变肩胛动作和发力感", "status": "needs-validation" },
-        { "conditionId": "cond-pelvic-rotation", "note": "上下肢同侧表现是否存在稳定关联，当前仍需验证", "status": "needs-validation" }
-      ],
+      "upstreamCauses": [],
       "downstreamSymptoms": [
-        { "conditionId": "cond-humeral-anterior-glide", "note": "肩胛动作与上臂位置是否存在稳定关联，需要结合动态观察和专业检查", "status": "needs-validation" }
+        {"conditionId": "cond-humeral-anterior-glide", "note": "记录抬手时肩胛晃动与肩前紧张是否同时出现。发力感不能确定关节内位置。", "status": "needs-validation"}
       ],
       "source": "09-康复训练/运动损伤分析及训练计划",
       "tags": ["肩胛", "动作控制", "个人观察"],
-      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。"
+      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。",
+      "differentialNotes": ["两侧酸胀程度不能测出菱形肌或下斜方肌力量。新发肩胛突出、抬臂困难需要面诊。"],
+      "managementGuidance": ["先用空手和小范围抬臂比较肩颈是否放松，减少划船重量和力竭组。", "面拉时让肩胛随手臂自然移动。能稳定回放后再增加阻力。"],
+      "references": [
+        {"name": "AAOS · 肩胛运动异常", "url": "https://orthoinfo.aaos.org/en/diseases--conditions/scapular-shoulder-blade-disorders/"},
+        {"name": "NHS · 肩痛", "url": "https://www.nhs.uk/symptoms/shoulder-pain/"}
+      ]
     },
     {
       "id": "cond-humeral-anterior-glide",
@@ -167,39 +206,55 @@
       "description": "上臂和肩膀看起来偏前，可能与姿势、胸廓位置、肩胛动作和训练负荷共同有关。外观或靠墙测试不能判断肱骨在关节内的位置，也不能单独解释疼痛。",
       "selfTest": {
         "exists": true,
-        "steps": ["靠墙自然站立，观察上臂是否贴墙（前移则远离墙）", "仰卧，肩峰是否明显前移、肩关节前方是否鼓起"],
+        "steps": ["自然站立，观察双臂放松和伸手取物时肩前的感受。", "比较较低和较高取物位置，记录哪一段不舒服。不要用手把肩头往后压。"],
         "video": []
       },
-      "redFlags": ["伴肩部锐痛、夜间痛加重", "上举/外展明显受限或无力 --- 需就医排除肩袖/撞击"],
+      "redFlags": ["外伤后肩膀变形、活动不了或突然无力，尽快就医", "夜间痛持续加重或出现麻木，及时评估"],
       "rehabExercises": ["ex-band-external-rotation", "ex-band-face-pull", "ex-doorway-pec-stretch", "ex-ytw"],
       "prevention": ["ex-band-external-rotation", "ex-band-face-pull"],
-      "upstreamCauses": [
-        { "conditionId": "cond-scapular-weakness-right", "note": "肩胛动作与上臂位置是否存在稳定关联，需要结合动态观察和专业检查", "status": "needs-validation" },
-        { "conditionId": "cond-thoracic-shift-right", "note": "胸廓位置可能改变肩胛与上臂的静态外观", "status": "needs-validation" }
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-shoulder-impingement", "note": "比较取物高度与肩痛的关系。仅凭肩头看起来靠前，无法推断上举痛的来源。", "status": "needs-validation"}
       ],
-      "downstreamSymptoms": [],
       "source": "09-康复训练/运动损伤分析及训练计划",
       "tags": ["肩", "姿势观察", "需验证"],
-      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。"
+      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。",
+      "differentialNotes": ["肩头外观靠前、肩前疼痛和真实的脱位感需要分别看待。靠墙间隙不能判断关节内滑动。"],
+      "managementGuidance": ["推举或卧推时先减重、缩小肩部后伸范围。避免强压肩头或把肩胛始终夹紧。", "在舒适范围练轻阻力外旋，日常穿衣和取物稳定后再加回推举。"],
+      "references": [
+        {"name": "AAOS · 肩胛运动异常", "url": "https://orthoinfo.aaos.org/en/diseases--conditions/scapular-shoulder-blade-disorders/"},
+        {"name": "NHS · 肩痛", "url": "https://www.nhs.uk/symptoms/shoulder-pain/"}
+      ]
     },
     {
       "id": "cond-runner-knee",
       "name": "跑步膝（髌股关节疼痛）",
-      "aliases": ["髌股关节疼痛综合征", "PFPS", "膝前痛", "runner's knee", "pǎobùxī"],
+      "aliases": ["髌股关节疼痛综合征", "PFPS", "膝前痛", "runner's knee", "pǎobùxī", "髌骨痛", "髌骨周围痛", "PFP"],
       "regions": ["region-knee-right", "region-knee-left"],
       "system": "musculoskeletal",
       "symptoms": "上下楼、久坐屈膝、跑步后膝前侧或髌骨周围疼痛；蹲起时膝前发酸。",
       "description": "髌股疼痛常见于跑步和反复屈膝人群，训练负荷、肌力与动作方式都可能参与。膝前痛有多种来源，持续症状需要评估。",
-      "redFlags": ["明显肿胀积液", "无法负重", "卡锁/不稳 --- 需就医"],
-      "rehabExercises": ["ex-glute-lunge", "ex-single-leg-squat", "ex-bulgarian-split-squat"],
-      "prevention": ["ex-single-leg-rdl", "ex-clamshell"],
-      "upstreamCauses": [
-        { "conditionId": "cond-ankle-dorsiflex-right", "note": "系统综述发现，较少的踝背屈与动态膝外翻存在相关性；跑步疼痛仍不能由此单独解释", "status": "source-supported", "reference": { "name": "PubMed · 踝背屈与动态膝外翻系统综述", "url": "https://pubmed.ncbi.nlm.nih.gov/28974358/" } }
+      "redFlags": ["膝部明显肿胀、无法负重或卡锁，尽快就医", "发热伴膝部红热，或反复打软，及时就医"],
+      "rehabExercises": ["ex-sit-to-stand", "ex-side-lying-abduction", "ex-glute-bridge"],
+      "prevention": ["ex-step-down", "ex-glute-lunge"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-patellar-tendon", "note": "跳跃后记录髌骨下缘的局部痛，久坐后记录髌骨周围的酸痛。两种感受可能重叠，不能互相确诊。", "status": "needs-validation"}
       ],
-      "downstreamSymptoms": [],
       "source": "12-HYROX训练/HYROX 常见伤病预防",
       "tags": ["膝", "跑步"],
-      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。"
+      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["在平时走路、坐起或上下楼时留意痛在髌骨周围、正下方还是膝内外侧。", "记下近期跑量、坡度和久坐时间。用次日正常上下楼的感受比较，不做反复深蹲测试。"],
+        "video": []
+      },
+      "differentialNotes": ["髌腱不适多集中在髌骨下缘，髂胫束不适常在膝外侧，鹅足区则偏内侧下方。症状可重叠。", "膝盖突然卡住、肿胀或打软需要单独评估。"],
+      "managementGuidance": ["先暂停引起疼痛的下坡跑和深蹲，保留舒适的平地活动。", "从高椅坐站和髋部力量开始。日常楼梯稳定后恢复短距离平路跑，再逐项增加时长或坡度。"],
+      "references": [
+        {"name": "AAOS · 髌股疼痛", "url": "https://orthoinfo.aaos.org/en/diseases--conditions/patellofemoral-pain-syndrome/"},
+        {"name": "NHS · 膝痛与就医信号", "url": "https://www.nhs.uk/symptoms/knee-pain/"}
+      ]
     },
     {
       "id": "cond-pes-anserine",
@@ -233,38 +288,58 @@
     {
       "id": "cond-itb",
       "name": "髂胫束综合征",
-      "aliases": ["ITBS", "髂胫束摩擦综合征", "膝外侧痛", "qiàjìngshù"],
-      "regions": ["region-knee-left", "region-hip-left"],
+      "aliases": ["ITBS", "髂胫束摩擦综合征", "膝外侧痛", "qiàjìngshù", "髂胫束疼痛", "IT band"],
+      "regions": ["region-knee-right", "region-knee-left", "region-hip-right", "region-hip-left"],
       "system": "musculoskeletal",
       "symptoms": "跑步后膝外侧疼痛；下坡、长距离后加重；外侧大腿紧张。",
       "description": "髂胫束相关疼痛通常表现为活动中的膝外侧不适，常与跑量变化和局部负荷有关。仅凭疼痛位置不能自行确认诊断。",
-      "redFlags": ["明显肿胀", "无法跑步或负重 --- 需就医"],
-      "rehabExercises": ["ex-calf-foamroll", "ex-cat-cow", "ex-side-lying-abduction"],
-      "prevention": ["ex-side-lying-abduction", "ex-single-leg-rdl"],
+      "redFlags": ["扭转后明显肿胀或卡锁、无法负重，尽快就医", "休息后仍持续痛或逐渐加重，及时评估"],
+      "rehabExercises": ["ex-glute-bridge", "ex-side-lying-abduction"],
+      "prevention": ["ex-step-down", "ex-single-leg-rdl"],
       "upstreamCauses": [],
       "downstreamSymptoms": [],
       "source": "训练术语/髂胫束综合征",
       "tags": ["膝外侧", "跑步"],
-      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。"
+      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["记录膝外侧痛首次出现的大概距离，留意长下坡和近期跑量变化。", "休息后比较平地走路与楼梯的反应，不必跑到疼痛出现。"],
+        "video": []
+      },
+      "differentialNotes": ["膝外侧关节线痛若紧接扭转受伤，并伴肿胀、卡顿，应检查关节。侧卧压在髋外侧才痛时也要考虑局部髋部问题。"],
+      "managementGuidance": ["先减去下坡路段和诱痛的长距离，避免在膝外侧痛点用力滚压。", "从舒适范围的髋部力量练习开始。平地快走稳定后再短时间跑走交替。"],
+      "references": [
+        {"name": "Cleveland Clinic · 髂胫束综合征", "url": "https://my.clevelandclinic.org/health/diseases/21967-iliotibial-band-syndrome"},
+        {"name": "NHS · 膝痛与就医信号", "url": "https://www.nhs.uk/symptoms/knee-pain/"}
+      ]
     },
     {
       "id": "cond-shoulder-impingement",
-      "name": "肩峰撞击综合征",
-      "aliases": ["肩峰撞击", "肩部撞击", "jiānfēngzhuàngjī"],
+      "name": "抬臂肩痛（肩袖相关疼痛）",
+      "aliases": ["肩峰撞击综合征", "肩峰撞击", "肩袖疼痛", "肩痛", "过头推举痛", "肩部撞击", "jiānfēngzhuàngjī"],
       "regions": ["region-shoulder-right", "region-shoulder-left"],
       "system": "musculoskeletal",
-      "symptoms": "上举、推举、过头动作时肩前侧疼痛；夜间侧卧压到患侧疼痛；手臂外展上抬到一定角度『卡痛』。",
-      "description": "上举时的肩部疼痛可能被称为肩峰下疼痛或撞击样症状，但成因并不只由“间隙变窄”解释。训练负荷、肩袖能力与动作耐受都应一起考虑。",
-      "redFlags": ["外伤后剧痛、畸形", "明显无力、活动受限 --- 需就医排查肩袖撕裂"],
-      "rehabExercises": ["ex-band-external-rotation", "ex-band-face-pull", "ex-doorway-pec-stretch", "ex-ytw"],
-      "prevention": ["ex-band-external-rotation", "ex-band-face-pull"],
-      "upstreamCauses": [
-        { "conditionId": "cond-humeral-anterior-glide", "note": "上臂与肩胛控制可能影响过头动作耐受，但不能单独确认疼痛来源", "status": "needs-validation" }
-      ],
+      "symptoms": "抬手取高处物品、穿外套或推举时肩外侧至上臂酸痛，侧卧压肩时也可能不舒服。",
+      "description": "抬臂疼痛可能涉及肩袖、滑囊或其他结构。疼痛弧度不足以证明有组织被夹住，也不能据此确定有撕裂。",
+      "redFlags": ["外伤后畸形、突然不能抬臂或明显无力，立即就医", "肩部发红发热伴发烧，或感觉持续异常，及时就医"],
+      "rehabExercises": ["ex-band-external-rotation"],
+      "prevention": ["ex-band-face-pull", "ex-ytw"],
+      "upstreamCauses": [],
       "downstreamSymptoms": [],
       "source": "训练术语/肩峰撞击",
       "tags": ["肩", "过头动作"],
-      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。"
+      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["回想日常取物的高度和手臂方向，记录抬起或放下时何处不适。", "试着把物品放低，比较空手和轻物的反应。无需重复抬到痛点。"],
+        "video": []
+      },
+      "differentialNotes": ["伴颈部活动受限、麻木延伸到手时，需要评估颈部和神经。跌倒后突然抬不起手尤其需要及时检查。"],
+      "managementGuidance": ["暂时减少诱痛的过头负重，保留舒适范围的日常活动。", "先练贴肘轻阻力外旋，能平稳完成后逐步增加取物高度，最后才恢复过头负重。"],
+      "references": [
+        {"name": "AAOS · 肩袖相关疼痛", "url": "https://orthoinfo.aaos.org/en/diseases--conditions/shoulder-impingementrotator-cuff-tendinitis/"},
+        {"name": "NHS · 肩痛", "url": "https://www.nhs.uk/symptoms/shoulder-pain/"}
+      ]
     },
     {
       "id": "cond-plantar-fasciitis",
@@ -274,33 +349,497 @@
       "system": "musculoskeletal",
       "symptoms": "晨起第一步足底/足跟刺痛；久站久走后加重；休息后缓解。",
       "description": "足跟或足底疼痛常与近期负荷、足部耐受和小腿能力有关，不一定代表持续“炎症”。晨起第一步痛是常见表现，但仍需排除其它原因。",
-      "redFlags": ["红肿热痛", "外伤后畸形", "夜间持续痛 --- 需就医"],
-      "rehabExercises": ["ex-calf-foamroll", "ex-knee-to-wall"],
-      "prevention": ["ex-calf-foamroll", "ex-knee-to-wall"],
+      "redFlags": ["外伤后畸形或不能踩地，尽快就医", "红肿发热、感觉减退或夜间持续痛，及时评估"],
+      "rehabExercises": ["ex-knee-to-wall", "ex-calf-raise"],
+      "prevention": ["ex-soleus-raise"],
       "upstreamCauses": [],
       "downstreamSymptoms": [],
-      "source": "训练术语/足底筋膜炎（待补）",
-      "tags": ["足底", "跑步"],
-      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。"
+      "source": "AAOS · 足底筋膜与足跟痛",
+      "tags": ["足底", "足踝", "跑步"],
+      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["记录早晨下床前几步和久坐后起身时最不适的位置。", "对比足跟下方与脚跟后方，记下久站时间、鞋和近期跑跳变化。"],
+        "video": []
+      },
+      "differentialNotes": ["脚跟后方、鞋帮摩擦处的不适可能涉及跟腱。明显灼热、麻木或休息时也持续疼痛应评估。"],
+      "managementGuidance": ["先减少长时间站立与跑跳，穿支撑舒适的鞋。起身前坐着轻轻将脚趾朝小腿方向带，避免刺痛。", "平地走路舒适后再扶稳做双脚提踵。若次日第一步更痛，减少前一天的步数或练习量。"],
+      "references": [
+        {"name": "AAOS · 足底筋膜与足跟痛", "url": "https://orthoinfo.aaos.org/en/diseases--conditions/plantar-fasciitis-and-bone-spurs/"},
+        {"name": "AAOS · 跟腱疼痛与负荷", "url": "https://orthoinfo.aaos.org/en/diseases--conditions/achilles-tendinitis/"}
+      ]
     },
     {
       "id": "cond-low-back-pain",
-      "name": "下背痛（腰肌劳损）",
-      "aliases": ["腰痛", "腰椎劳损", "腰肌劳损", "yāotòng"],
+      "name": "下背痛（腰部不适）",
+      "aliases": ["腰痛", "腰椎劳损", "腰肌劳损", "yāotòng", "下背痛（腰肌劳损）", "腰酸", "low back pain"],
       "regions": ["region-lumbar"],
       "system": "musculoskeletal",
       "symptoms": "久坐后腰部酸胀；硬拉、深蹲、推雪橇（Sled）等负重后腰痛；弯腰受限。",
       "description": "下背痛很常见，可能与近期负荷、睡眠、压力、活动习惯等多种因素有关。温和活动和逐步恢复通常有帮助，但“核心不稳”不是唯一解释。",
-      "redFlags": ["腰痛伴下肢麻木/无力", "大小便异常", "夜间静息痛 --- 需立即就医"],
+      "redFlags": ["新发会阴麻木、排尿困难、大小便失控或双腿麻木无力，立即急诊", "重大外伤后腰痛应急诊。发热、突然剧痛或迅速加重应尽快就医", "持续夜间痛或不明原因体重下降，及时就医"],
       "rehabExercises": ["ex-dead-bug", "ex-bird-dog", "ex-pallof-press", "ex-cat-cow"],
       "prevention": ["ex-bird-dog", "ex-dead-bug"],
-      "upstreamCauses": [
-        { "conditionId": "cond-pelvic-rotation", "note": "骨盆与躯干控制可能共同影响负重动作感受", "status": "needs-validation" }
-      ],
+      "upstreamCauses": [],
       "downstreamSymptoms": [],
       "source": "12-HYROX训练/HYROX 常见伤病预防",
       "tags": ["腰椎", "负重"],
-      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。"
+      "disclaimer": "本内容仅供自我健康管理参考，不构成医疗诊断；如有不适请就医。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["记录坐多久、什么负重和哪种动作后出现不适，是否向腿部放射。", "比较改变坐姿、短时间慢走后的反应，不用负重弯腰测试痛点。"],
+        "video": []
+      },
+      "differentialNotes": ["腰痛不一定是腰肌劳损。向腿部放射并伴麻木、无力的情况需评估神经功能。"],
+      "managementGuidance": ["避免长时间卧床。在舒适范围内换姿势、短距离走动，暂时降低硬拉和深蹲重量。", "先恢复轻松坐站和日常弯腰，再练空手髋铰链。若症状向腿部扩散，停止练习并评估。"],
+      "references": [
+        {"name": "NHS · 下背痛与紧急信号", "url": "https://www.nhs.uk/conditions/back-pain/"},
+        {"name": "AAOS · 脊柱训练", "url": "https://orthoinfo.aaos.org/en/recovery/spine-conditioning-program/"}
+      ]
+    },
+    {
+      "id": "cond-neck-pain",
+      "name": "颈部酸痛与僵硬",
+      "aliases": ["脖子疼", "颈肩痛", "落枕", "颈痛", "低头酸", "neck pain", "jingbu", "jing tong", "bozi teng"],
+      "regions": ["region-neck"],
+      "system": "musculoskeletal",
+      "symptoms": "看屏幕一段时间后脖子发紧，回头看侧后方时一边转得少，肩颈易疲劳。",
+      "description": "持续同一姿势或一段不熟悉的训练后，颈部可能更敏感。头的位置无法单独判断疼痛来源。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["记录坐多久开始不适，离开座位轻走后是否减轻。", "坐稳，小幅向两侧转头，留意是否有手臂放射痛或麻木。出现时停止。"],
+        "video": []
+      },
+      "differentialNotes": ["如果手臂也麻、握力变化或走路不稳，需要排查神经受累。不要靠强行扳颈辨别。"],
+      "managementGuidance": ["把屏幕移到方便平视的位置，分次变换姿势，轻柔转头。", "从小幅下巴回收开始，恢复转头后再增加背部训练量。"],
+      "redFlags": ["重大外伤后颈痛、突然剧烈头痛或走路不稳，立即就医", "新发或加重的手脚无力、持续麻木，尽快就医"],
+      "rehabExercises": ["ex-chin-tuck"],
+      "prevention": ["ex-thoracic-rotation"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-scapular-control", "note": "慢性颈痛与肩胛运动差异可能共存。综述指出证据质量较低，尚不能说明谁先发生。", "status": "source-supported", "reference": {"name": "PubMed · 慢性颈痛与肩胛运动系统综述", "url": "https://pubmed.ncbi.nlm.nih.gov/40604589/"}},
+        {"conditionId": "cond-thoracic-shift-right", "note": "久坐后分别记录转头和转动上背的舒适程度，换姿势后再比较。", "status": "needs-validation"}
+      ],
+      "source": "NHS · 颈痛与颈部僵硬",
+      "references": [
+        {"name": "NHS · 颈痛与颈部僵硬", "url": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/"},
+        {"name": "Berkshire Healthcare NHS · 上背部活动", "url": "https://www.berkshirehealthcare.nhs.uk/media/i3zle0z3/upper-thoracic-pain-physio-leaflet-2024-update.pdf"},
+        {"name": "East Kent Hospitals NHS · 颈部损伤警讯", "url": "https://leaflets.ekhuft.nhs.uk/neck-pain-injury-aftercare-advice/html/"}
+      ],
+      "tags": ["颈", "久坐", "转头"],
+      "disclaimer": "用于整理日常表现和训练反应。持续或加重的不适请就医评估。"
+    },
+    {
+      "id": "cond-scapular-control",
+      "name": "抬臂时肩胛活动不协调",
+      "aliases": ["肩胛运动障碍", "翼状肩胛", "肩胛骨突出", "耸肩", "scapular dyskinesis", "jianjia yundong"],
+      "regions": ["region-scapula-right", "region-scapula-left", "region-shoulder-right", "region-shoulder-left"],
+      "system": "musculoskeletal",
+      "symptoms": "伸手够高处时一侧较早耸肩，缓慢放下手臂时肩胛内缘突出，上背很快疲劳。",
+      "description": "抬起和放下手臂时，肩胛会沿胸廓移动。左右轨迹存在差异很常见，需要结合疼痛、力量和活动受限一起看。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["在舒适范围内空手前举再放下，记录哪一段出现耸肩或不适。", "改成较低高度再比较一次。记录左右及疲劳差异，不用追求轨迹完全相同。"],
+        "video": []
+      },
+      "differentialNotes": ["手臂抬得高时肩胛本就需要向上转动。明显新发的单侧突出伴无力需排查神经或肌肉损伤。"],
+      "managementGuidance": ["先减小重量和举臂高度，允许肩胛自然移动。", "从贴肘外旋或轻量面拉开始，控制回程。日常取物舒适后再逐步练上举。"],
+      "redFlags": ["外伤后肩胛形状改变、突然无法抬臂，尽快就医", "肩胛突出持续加重或伴手臂麻木、无力，及时评估"],
+      "rehabExercises": ["ex-band-external-rotation", "ex-band-face-pull"],
+      "prevention": ["ex-ytw"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-shoulder-impingement", "note": "部分运动员随访观察到肩胛活动差异与后续肩痛相关。其他综述未发现它能单独预测肩伤，不能据此确诊肩袖损伤。", "status": "source-supported", "reference": {"name": "PubMed · 运动员肩胛活动与肩痛随访综述", "url": "https://pubmed.ncbi.nlm.nih.gov/28735288/"}}
+      ],
+      "source": "AAOS · 肩胛运动异常",
+      "references": [
+        {"name": "AAOS · 肩胛运动异常", "url": "https://orthoinfo.aaos.org/en/diseases--conditions/scapular-shoulder-blade-disorders/"},
+        {"name": "NHS · 肩痛", "url": "https://www.nhs.uk/symptoms/shoulder-pain/"},
+        {"name": "PubMed · 运动员肩痛随访综述", "url": "https://pubmed.ncbi.nlm.nih.gov/28735288/"},
+        {"name": "PubMed · 运动员肩部损伤综述", "url": "https://pubmed.ncbi.nlm.nih.gov/33211975/"}
+      ],
+      "tags": ["肩胛", "抬臂", "上背"],
+      "disclaimer": "用于整理日常表现和训练反应。持续或加重的不适请就医评估。"
+    },
+    {
+      "id": "cond-chest-tightness",
+      "manualExerciseSelection": true,
+      "name": "推举后胸前肌肉牵拉感",
+      "aliases": ["胸肌紧张", "卧推后胸前紧", "胸壁不适", "胸大肌", "胸小肌", "xiongji jinzhang"],
+      "regions": ["region-chest"],
+      "system": "musculoskeletal",
+      "symptoms": "推胸训练后肩前到胸外侧有局部牵拉感，手臂向后伸时明显，休息后逐渐缓解。",
+      "description": "这里只记录已排除严重病因后、与特定手臂动作有关的轻微牵拉感。不明原因胸痛或运动中胸闷要先停止活动并就医。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["记录不适与推举次数、下放深度和休息的关系。", "若是新发胸痛、胸闷或呼吸不适，不做拉伸自测。"],
+        "video": []
+      },
+      "differentialNotes": ["心肺问题也能表现为胸前不适。即使按压或伸展可改变感受，也不能排除严重病因。", "推举中突然撕裂感、瘀青或胸肌轮廓改变需要排查损伤。"],
+      "managementGuidance": ["仅在经评估适合活动且日常无痛时，先尝试小幅转身或温和开胸。", "重新推举时先减重、缩短下放行程，若有胸痛立刻停止。"],
+      "redFlags": ["突发持续胸痛、压榨感、痛向手臂或下颌放射，或伴气短、冷汗、恶心，立即呼叫急救", "运动时新发或反复胸痛，即使休息缓解也应尽快就医", "胸前突然瘀青、变形或推力骤降，及时评估"],
+      "rehabExercises": ["ex-doorway-pec-stretch"],
+      "prevention": ["ex-thoracic-rotation"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-humeral-anterior-glide", "note": "仅在已排除胸痛风险后，观察推举下放幅度与肩前牵拉感。无需强行把肩头往后推。", "status": "needs-validation"},
+        {"conditionId": "cond-shoulder-impingement", "note": "分别记录推胸后局部牵拉与取高处物品时肩外侧痛。新发胸痛应先就医。", "status": "needs-validation"}
+      ],
+      "source": "NHS · 胸痛与急救信号",
+      "references": [
+        {"name": "NHS · 胸痛与急救信号", "url": "https://www.nhs.uk/symptoms/chest-pain/"},
+        {"name": "剑桥大学医院 · 肌肉骨骼性胸壁不适", "url": "https://www.cuh.nhs.uk/patient-information/musculoskeletal-chest-wall-pain/"}
+      ],
+      "tags": ["胸部", "推举", "卧推"],
+      "disclaimer": "用于整理日常表现和训练反应。持续或加重的不适请就医评估。"
+    },
+    {
+      "id": "cond-lateral-elbow",
+      "name": "肘外侧疼痛（网球肘）",
+      "aliases": ["网球肘", "肱骨外上髁炎", "握力痛", "前臂酸痛", "tennis elbow", "wangqiu zhou", "zhou waice tong"],
+      "regions": ["region-elbow-right", "region-elbow-left"],
+      "system": "musculoskeletal",
+      "symptoms": "提水壶、拧毛巾、握拍或划船后肘外侧酸痛，可能向前臂延伸。",
+      "description": "伸腕肌群从肘外侧附近延伸到手腕。反复握紧、提物和伸腕都可能让这个区域不适，并不局限于网球运动。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["记录最常诱发的日常动作，以及近期握拍、提拉或鼠标使用量。", "留意手腕放松、物品靠近身体时提拿是否更轻松。无需用力对抗测试。"],
+        "video": []
+      },
+      "differentialNotes": ["若主要是手指麻木、颈部活动时放射痛或肘关节锁住，需要检查其他原因。"],
+      "managementGuidance": ["分散抓握任务，先降低重量和连续握持时间，避免反复用力拧转。", "前臂有支撑时练轻柔伸腕。隔天反应稳定后再逐步加微小阻力，最后恢复高量划船或挥拍。"],
+      "redFlags": ["跌倒后肘部变形、不能伸屈或关节红热伴发烧，立即就医", "手部进行性无力、麻木或持续掉东西，尽快就医"],
+      "rehabExercises": ["ex-wrist-extension"],
+      "prevention": ["ex-wrist-extension"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-scapular-control", "note": "在肘外侧肌腱痛人群中，研究也观察到部分肩胛肌群力量差异。力量和肉眼所见的肩胛轨迹应分开判断。", "status": "needs-validation", "reference": {"name": "相关背景 · 肘外侧肌腱痛与上肢力量综述", "url": "https://pubmed.ncbi.nlm.nih.gov/34636922/"}}
+      ],
+      "source": "AAOS · 肘外侧肌腱与抓握",
+      "references": [
+        {"name": "AAOS · 肘外侧肌腱与抓握", "url": "https://orthoinfo.aaos.org/en/diseases--conditions/tennis-elbow-lateral-epicondylitis/"},
+        {"name": "剑桥大学医院 · 手腕主动活动", "url": "https://www.cuh.nhs.uk/patient-information/hand-therapy-active-wrist-exercises/"},
+        {"name": "Northern Lincolnshire NHS · 肘外侧疼痛练习", "url": "https://www.nlg.nhs.uk/resources/physiotherapy-tennis-elbow/"}
+      ],
+      "tags": ["肘", "抓握", "前臂"],
+      "disclaimer": "用于整理日常表现和训练反应。持续或加重的不适请就医评估。"
+    },
+    {
+      "id": "cond-wrist-load",
+      "name": "手腕支撑或握持不适",
+      "aliases": ["腕痛", "手腕疼", "撑地痛", "俯卧撑手腕痛", "腕背伸", "wrist pain", "shouwan tong"],
+      "regions": ["region-wrist-right", "region-wrist-left"],
+      "system": "musculoskeletal",
+      "symptoms": "俯卧撑时手腕背侧紧，或握杠、提包后腕部酸胀，卸掉重量后缓解。",
+      "description": "支撑时腕部需要承重，握持时则要维持稳定。把两类任务分开记录，比笼统记为腕关节受伤更便于调整训练。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["先记录有无摔倒撑地史、肿胀和麻木。受伤后不要靠俯卧撑测试。", "无外伤且日常活动舒适时，把前臂放桌上，轻抬手背，记录不适在拇指侧、小指侧还是手背。"],
+        "video": []
+      },
+      "differentialNotes": ["外伤后拇指侧痛即使还能活动也可能有骨伤。手指夜间麻木、精细操作困难需要评估。"],
+      "managementGuidance": ["暂停诱痛的撑地与大重量抓握，维持舒适范围内的手腕活动。", "先尝试短时间低负荷靠墙支撑，次日症状稳定后逐渐降低支撑高度。"],
+      "redFlags": ["摔倒后明显疼痛、变形、手部变色、失去感觉或不能握物，尽快急诊", "红肿发热或持续麻木、握力下降，及时就医"],
+      "rehabExercises": ["ex-wrist-extension"],
+      "prevention": ["ex-wrist-extension"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-lateral-elbow", "note": "肘外侧肌腱痛人群可伴伸腕与握力下降。只对照抓握和伸腕任务，研究没有证明手腕痛导致网球肘。", "status": "needs-validation", "reference": {"name": "相关背景 · 肘外侧肌腱痛与上肢力量综述", "url": "https://pubmed.ncbi.nlm.nih.gov/34636922/"}},
+        {"conditionId": "cond-shoulder-impingement", "note": "若推举时手腕和肩都不适，记下握距、重量和先出现症状的部位。不要带痛重试。", "status": "needs-validation"}
+      ],
+      "source": "NHS · 腕部疼痛",
+      "references": [
+        {"name": "NHS · 腕部疼痛", "url": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/"},
+        {"name": "剑桥大学医院 · 手腕主动活动", "url": "https://www.cuh.nhs.uk/patient-information/hand-therapy-active-wrist-exercises/"}
+      ],
+      "tags": ["手腕", "支撑", "抓握"],
+      "disclaimer": "用于整理日常表现和训练反应。持续或加重的不适请就医评估。"
+    },
+    {
+      "id": "cond-trunk-bracing",
+      "name": "负重时躯干控制困难",
+      "aliases": ["核心不稳", "腰部代偿", "肋骨外翻", "憋气", "核心控制", "腹部发力", "hexin buwen"],
+      "regions": ["region-abdomen"],
+      "system": "musculoskeletal",
+      "symptoms": "伸腿时腰背突然拱起，提物时身体偏向一侧，轻重量训练中也容易屏气。",
+      "description": "搬物和四肢伸展时，胸廓、骨盆与呼吸需要协调。用轻负荷下的动作表现判断当前难度，无法凭腰背弧度判断某块肌肉是否无力。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["仰卧屈膝，保持轻松呼吸，试着将一只脚跟沿地面向前滑一小段。", "观察从多远开始需要憋气或明显拱腰。缩短距离再比较，不用挑战极限。"],
+        "video": []
+      },
+      "differentialNotes": ["腹部局部突起、持续腹痛或咳嗽时疼痛需要先就医。这里讨论无痛的动作控制。"],
+      "managementGuidance": ["先在可以连续呼吸的范围练习，优先缩短手脚伸展距离。", "能自然呼吸且腰背舒适后再练抗旋转，先增加控制时间再加负重。"],
+      "redFlags": ["突发剧烈腹痛、腹部一触即痛或晕厥，立即急诊", "腹部新发包块、持续疼痛或咳嗽时明显加重，暂停并就医"],
+      "rehabExercises": ["ex-dead-bug", "ex-glute-bridge"],
+      "prevention": ["ex-bird-dog", "ex-pallof-press"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-low-back-pain", "note": "负重减轻后，记录能否持续呼吸以及腰部感受是否改变。腰痛不等于核心无力。", "status": "needs-validation"},
+        {"conditionId": "cond-pelvic-rotation", "note": "仰卧短距离滑动脚跟时，观察呼吸中断与骨盆转动是否同时出现。", "status": "needs-validation"},
+        {"conditionId": "cond-thoracic-shift-right", "note": "站姿轻松转身时比较两侧范围，看看缩小幅度后是否仍会屏气。", "status": "needs-validation"}
+      ],
+      "source": "Mayo Clinic · 核心控制与呼吸",
+      "references": [
+        {"name": "Mayo Clinic · 核心控制与呼吸", "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851"},
+        {"name": "NHS · 腹痛就医提示", "url": "https://www.nhs.uk/symptoms/stomach-ache/"}
+      ],
+      "tags": ["腹部", "核心", "呼吸"],
+      "disclaimer": "用于整理日常表现和训练反应。持续或加重的不适请就医评估。"
+    },
+    {
+      "id": "cond-lateral-hip",
+      "name": "髋外侧疼痛（大转子区）",
+      "aliases": ["臀肌腱病", "侧卧髋痛", "大转子疼痛综合征", "臀外侧痛", "GTPS", "kuan waice tong"],
+      "regions": ["region-hip-right", "region-hip-left", "region-glute-right", "region-glute-left"],
+      "system": "musculoskeletal",
+      "symptoms": "侧卧压在一边髋部时疼，爬楼、上坡或长时间单腿支撑后臀外侧酸，有时沿大腿外侧延伸。",
+      "description": "大腿根外侧的骨性突起周围有多条肌腱和滑囊。侧向挤压和负荷增加均可能使局部敏感，疼痛位置无法区分具体组织。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["记录侧卧、翘腿、单侧站立和上坡后的反应。", "换到仰卧或在两膝间垫枕后，比较夜间舒适度，不用按压痛点。"],
+        "video": []
+      },
+      "differentialNotes": ["深部腹股沟痛伴卡顿，或从腰向小腿放射的麻痛，需要分别评估髋关节或神经。"],
+      "managementGuidance": ["减少交叉腿站立和侧卧压痛侧，暂时避免把大腿用力拉过身体中线。", "从双腿臀桥、高椅坐站开始，夜间和次日反应稳定后再练台阶。"],
+      "redFlags": ["摔倒后无法负重或髋部红热伴发烧，立即就医", "疼痛持续影响睡眠、走路明显跛行，及时评估"],
+      "rehabExercises": ["ex-glute-bridge", "ex-sit-to-stand"],
+      "prevention": ["ex-supported-balance", "ex-step-down"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-hip-abduction", "note": "侧卧压痛时，抬腿发力感可能受疼痛影响。先比较不压痛侧的双脚坐站。", "status": "needs-validation"},
+        {"conditionId": "cond-itb", "note": "区分侧卧时髋外侧的压痛与跑到一定距离才出现的膝外侧痛。沿大腿外侧不适并不表示同一种损伤。", "status": "needs-validation"}
+      ],
+      "source": "剑桥大学医院 · 臀肌腱与外侧髋痛",
+      "references": [
+        {"name": "剑桥大学医院 · 臀肌腱与外侧髋痛", "url": "https://www.cuh.nhs.uk/patient-information/gluteal-tendinopathy/"},
+        {"name": "AAOS · 髋部训练", "url": "https://orthoinfo.aaos.org/en/recovery/hip-conditioning-program/"}
+      ],
+      "tags": ["髋外侧", "臀", "侧卧"],
+      "disclaimer": "用于整理日常表现和训练反应。持续或加重的不适请就医评估。"
+    },
+    {
+      "id": "cond-hip-abduction",
+      "name": "髋外展发力与单腿支撑困难",
+      "aliases": ["臀中肌无力", "髋外展无力", "臀肌疲劳", "单腿站不稳", "hip abduction", "kuan waizhan", "tunzhongji"],
+      "regions": ["region-glute-right", "region-glute-left", "region-hip-right", "region-hip-left"],
+      "system": "musculoskeletal",
+      "symptoms": "走久后臀外侧疲劳，单脚穿鞋时身体常歪向一侧，下台阶时骨盆容易晃动。",
+      "description": "支撑腿的髋外展肌参与控制骨盆。疼痛、疲劳和平衡经验也会影响单腿任务，不能用一次站立判断肌力。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["扶稳桌面，重心交替移到左右脚，观察哪一侧更依赖手扶。", "比较休息前后的支撑感。若侧卧压痛或走路痛，先记录疼痛。"],
+        "video": []
+      },
+      "differentialNotes": ["侧卧压痛更突出时留意髋外侧痛。站不稳也可能与足踝旧伤或平衡有关，真正的肌力差异要靠专业测量。"],
+      "managementGuidance": ["先做扶持站立或短行程侧卧抬腿。髋外侧压痛时改用舒适的双腿支撑。", "站稳且不需明显歪身后，再尝试低台阶下放。"],
+      "redFlags": ["突然不能负重或外伤后髋部剧痛，尽快就医", "持续跛行、麻木或进行性无力，及时评估"],
+      "rehabExercises": ["ex-supported-balance", "ex-side-lying-abduction"],
+      "prevention": ["ex-clamshell", "ex-step-down"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-pelvic-rotation", "note": "扶稳单腿支撑时，比较两侧臀外侧疲劳和腰带下沉是否同时出现。", "status": "needs-validation"},
+        {"conditionId": "cond-runner-knee", "note": "成人髌股痛人群在部分研究中髋部肌力较低。前瞻性研究未证实这一定先于疼痛，单腿表现也不能替代肌力测量。", "status": "source-supported", "reference": {"name": "PubMed · 髋部肌力与髌股痛系统综述", "url": "https://pubmed.ncbi.nlm.nih.gov/24687010/"}},
+        {"conditionId": "cond-itb", "note": "横断面研究中，有髂胫束症状的女性跑者髋外展等长力量较低。不能据此认定肌力差就是膝外侧痛的原因。", "status": "source-supported", "reference": {"name": "PubMed · 跑者髋外展与髂胫束症状综述", "url": "https://pubmed.ncbi.nlm.nih.gov/36758425/"}},
+        {"conditionId": "cond-low-back-pain", "note": "部分腰痛人群的臀中肌力量较低，研究间差异较大。可以并列记录，无法确定发生顺序。", "status": "source-supported", "reference": {"name": "PubMed · 臀中肌功能与下背痛综述", "url": "https://pubmed.ncbi.nlm.nih.gov/31638962/"}}
+      ],
+      "source": "AAOS · 髋部训练",
+      "references": [
+        {"name": "AAOS · 髋部训练", "url": "https://orthoinfo.aaos.org/en/recovery/hip-conditioning-program/"},
+        {"name": "NHS · 扶持平衡练习", "url": "https://www.nhs.uk/live-well/exercise/balance-exercises/"},
+        {"name": "PubMed · 髋部肌力与髌股痛", "url": "https://pubmed.ncbi.nlm.nih.gov/24687010/"},
+        {"name": "PubMed · 跑者髋外展肌力与髂胫束症状", "url": "https://pubmed.ncbi.nlm.nih.gov/36758425/"}
+      ],
+      "tags": ["臀中肌", "单腿", "髋"],
+      "disclaimer": "用于整理日常表现和训练反应。持续或加重的不适请就医评估。"
+    },
+    {
+      "id": "cond-hamstring",
+      "manualExerciseSelection": true,
+      "name": "大腿后侧拉伤后不适",
+      "aliases": ["腘绳肌拉伤", "腿后侧痛", "大腿后侧疼", "冲刺拉伤", "hamstring", "guo sheng ji"],
+      "regions": ["region-thigh-right", "region-thigh-left"],
+      "system": "musculoskeletal",
+      "symptoms": "加速跑、跨大步或硬拉时大腿后侧突然拉扯，之后快走、弯膝或前倾时不舒服。",
+      "description": "腘绳肌参与屈膝和伸髋，冲刺和快速伸腿时负荷较大。以下练习仅用于急性期过后、能正常无痛走路的恢复阶段。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["记录是冲刺中突然发生，还是训练隔天两侧弥漫性酸胀。", "观察日常步幅和瘀青变化，不用冲刺、直腿前屈或大力拉伸测试。"],
+        "video": []
+      },
+      "differentialNotes": ["若伴腰痛、麻木或电击样感受延伸到小腿，需要评估神经。靠近坐骨剧痛或大片瘀青需排查较重损伤。"],
+      "managementGuidance": ["新伤先停跑，避免强拉和滚压伤处。可无痛行走后从小幅双腿臀桥开始。", "快走稳定后逐步恢复慢跑，再恢复加速和长步幅。冲刺前应评估力量和功能。"],
+      "redFlags": ["受伤时有撕裂声、快速大片瘀青、剧痛或无法站立行走，尽快就医", "肿痛持续加重或伴发热，及时就医"],
+      "rehabExercises": ["ex-glute-bridge"],
+      "prevention": ["ex-sit-to-stand", "ex-single-leg-rdl"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-low-back-pain", "note": "记录后侧拉扯是否仅在加速时出现。若从腰向小腿放射并伴麻木，先评估神经，不做强拉伸。", "status": "needs-validation"},
+        {"conditionId": "cond-pelvic-rotation", "note": "恢复髋铰链时观察骨盆是否偏向一边，比较缩短动作幅度前后的变化。", "status": "needs-validation"}
+      ],
+      "source": "NHS · 大腿后侧肌肉损伤",
+      "references": [
+        {"name": "NHS · 大腿后侧肌肉损伤", "url": "https://www.nhs.uk/conditions/hamstring-injury/"},
+        {"name": "AAOS · 髋部训练", "url": "https://orthoinfo.aaos.org/en/recovery/hip-conditioning-program/"}
+      ],
+      "tags": ["腘绳肌", "冲刺", "跑步"],
+      "disclaimer": "用于整理日常表现和训练反应。持续或加重的不适请就医评估。"
+    },
+    {
+      "id": "cond-patellar-tendon",
+      "name": "髌腱区疼痛（跳跃膝）",
+      "aliases": ["髌腱炎", "髌腱病", "髌骨下缘痛", "跳跃膝", "jumper’s knee", "patellar tendinopathy", "binjian yan"],
+      "regions": ["region-knee-right", "region-knee-left"],
+      "system": "musculoskeletal",
+      "symptoms": "跳起、落地或跑动加速时，髌骨下缘到小腿上端之间有较集中的疼痛，训练后可能加重。",
+      "description": "髌腱连接髌骨和胫骨，参与伸膝。起跳、急停和下落时负荷较大，不能只凭痛点确定肌腱损伤。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["记录最近每周跳跃次数、场地变化和第二天楼梯反应。", "用手指示意不适范围即可，不靠连续跳跃或反复按压判断。"],
+        "video": []
+      },
+      "differentialNotes": ["髌骨周围弥散酸痛更常见于髌股疼痛。突然受伤后无法主动伸膝要先排查伸膝结构损伤。"],
+      "managementGuidance": ["先降低跳跃和急停频率。能舒适坐站后，再从较高座面的缓慢坐站恢复伸膝负荷。", "下台阶稳定且次日症状没有加重，再逐渐增加起跳次数和高度，每次只调一项。"],
+      "redFlags": ["突然弹响后无法主动伸膝、快速肿胀或不能负重，立即就医", "膝部红热伴发烧，或疼痛持续加重，应及时评估"],
+      "rehabExercises": ["ex-sit-to-stand"],
+      "prevention": ["ex-step-down", "ex-glute-lunge"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [],
+      "source": "Cleveland Clinic · 跳跃膝",
+      "references": [
+        {"name": "Cleveland Clinic · 跳跃膝", "url": "https://my.clevelandclinic.org/health/diseases/patellar-tendonitis-jumpers-knee"},
+        {"name": "King’s College Hospital · 髌腱负荷练习", "url": "https://www.kch.nhs.uk/wp-content/uploads/2023/01/pl-945.1-patellar-tendinopathy.pdf"},
+        {"name": "NHS · 膝痛与就医信号", "url": "https://www.nhs.uk/symptoms/knee-pain/"}
+      ],
+      "tags": ["膝前", "跳跃", "落地"],
+      "disclaimer": "用于整理日常表现和训练反应。持续或加重的不适请就医评估。"
+    },
+    {
+      "id": "cond-shin-pain",
+      "manualExerciseSelection": true,
+      "name": "跑步后胫骨内侧痛",
+      "aliases": ["胫骨内侧应力综合征", "胫骨疼", "小腿内侧痛", "胫骨骨膜炎", "shin splints", "MTSS", "jinggu tong"],
+      "regions": ["region-calf-right", "region-calf-left"],
+      "system": "musculoskeletal",
+      "symptoms": "跑步中或跑后小腿内侧沿胫骨一段酸疼，增加跑量或连续跳跃后更明显。",
+      "description": "跑量、跑速或路面变化后，胫骨周围组织可能暂时无法适应。骨应力损伤与常见胫痛的处理不同，局限性骨痛应先评估。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["记下疼痛是一小点还是沿胫骨一段，休息和普通走路时是否也痛。", "回看近期跑量、路面和鞋的变化。无需单脚跳或按压胫骨进行验证。"],
+        "video": []
+      },
+      "differentialNotes": ["单点骨痛、夜间或走路也痛需排查骨应力损伤。紧绷伴脚麻或无力也需要就医。"],
+      "managementGuidance": ["暂停诱痛的跑跳。若走路无痛且已排除骨伤，可从扶持平衡和轻量提踵开始。", "先在平地短时间走跑交替，次日无反复再逐渐增加距离。"],
+      "redFlags": ["严重疼痛、迅速肿胀、足部麻木或发凉，立即就医", "局限性骨痛、静息痛或步行痛，停跑并尽快评估"],
+      "rehabExercises": ["ex-supported-balance"],
+      "prevention": ["ex-calf-raise", "ex-soleus-raise"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-calf-strain", "note": "增加跑量后区分胫骨内侧痛和后侧蹬地痛。两者可能共用一个训练诱因，局部骨痛先评估。", "status": "needs-validation"},
+        {"conditionId": "cond-plantar-fasciitis", "note": "对照连续跑步天数，分别记录跑动中的胫骨不适与次晨足跟反应。", "status": "needs-validation"}
+      ],
+      "source": "NHS · 运动后胫骨区疼痛",
+      "references": [
+        {"name": "NHS · 运动后胫骨区疼痛", "url": "https://www.nhs.uk/conditions/shin-splints/"},
+        {"name": "TIMS NHS · 胫骨内侧疼痛", "url": "https://www.tims.nhs.uk/wp-content/uploads/2020/06/6.17-TIMS-Shin-Splints.pdf"}
+      ],
+      "tags": ["小腿", "跑步", "胫骨"],
+      "disclaimer": "用于整理日常表现和训练反应。持续或加重的不适请就医评估。"
+    },
+    {
+      "id": "cond-achilles",
+      "manualExerciseSelection": true,
+      "name": "跟腱负荷相关疼痛",
+      "aliases": ["跟腱炎", "跟腱病", "后脚跟痛", "跟腱晨僵", "Achilles tendinopathy", "genjian yan", "genjian"],
+      "regions": ["region-ankle-right", "region-ankle-left", "region-calf-right", "region-calf-left"],
+      "system": "musculoskeletal",
+      "symptoms": "早晨脚跟后方僵硬，跑坡、跳跃或连续提踵后疼。鞋帮压住跟骨后方时可能不舒服。",
+      "description": "跟腱把小腿后侧肌肉连接到脚跟。疼痛可在肌腱中段或贴近跟骨的止点，这两处对拉伸和下降幅度的耐受可能不同。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["记录痛在跟骨后方还是再往上的腱体，留意晨起僵硬持续时间。", "回看爬坡、冲刺和跳跃量。若突然受伤或蹬地无力，不做提踵自测。"],
+        "video": []
+      },
+      "differentialNotes": ["脚掌下方第一步痛与跟腱后方痛的位置不同。突然像被踢中小腿、伴响声和无力，需排查断裂。"],
+      "managementGuidance": ["减少冲刺、坡跑和跳跃。排除急性撕裂且走路舒适后，从扶稳、平地双脚小幅提踵开始。", "靠近跟骨的止点痛时，避免在台阶边把脚跟沉到前掌以下。次晨僵痛加重就先减量。"],
+      "redFlags": ["突发断裂感或爆响后无法蹬地，停止训练并尽快急诊", "单侧小腿新发肿热疼痛要尽快就医，伴气短或胸痛立即呼叫急救"],
+      "rehabExercises": ["ex-calf-raise"],
+      "prevention": ["ex-soleus-raise", "ex-supported-balance"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-plantar-fasciitis", "note": "分别记录跟骨后方和脚掌下方的晨起症状。即使都在脚跟附近，也不应使用相同的拉伸幅度。", "status": "needs-validation"}
+      ],
+      "source": "AAOS · 跟腱疼痛与负荷",
+      "references": [
+        {"name": "AAOS · 跟腱疼痛与负荷", "url": "https://orthoinfo.aaos.org/en/diseases--conditions/achilles-tendinitis/"},
+        {"name": "NHS · 单侧下肢肿痛与血栓警讯", "url": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/"}
+      ],
+      "tags": ["跟腱", "足踝", "跑步", "提踵"],
+      "disclaimer": "用于整理日常表现和训练反应。持续或加重的不适请就医评估。"
+    },
+    {
+      "id": "cond-ankle-instability",
+      "name": "踝扭伤后反复不稳",
+      "aliases": ["反复崴脚", "慢性踝关节不稳", "脚踝不稳", "崴脚后遗症", "CAI", "ankle instability", "waijiao", "huai guanjie buwen"],
+      "regions": ["region-ankle-right", "region-ankle-left"],
+      "system": "musculoskeletal",
+      "symptoms": "走不平的路、下楼或变向时脚踝像要翻过去，同侧多次扭伤，单脚站立不放心。",
+      "description": "扭伤后可能遗留活动度、力量或平衡问题。这里针对已过急性期、能舒适负重的情况，新伤先排除骨折和严重韧带损伤。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["记录上次扭伤时间、肿胀和最不稳定的路面。", "能无痛走路后，在固定台面旁扶稳，短暂向一侧移重比较。不测试快速变向或闭眼平衡。"],
+        "video": []
+      },
+      "differentialNotes": ["脚踝活动范围不足和突然失去支撑感可以分开出现。持续深部卡痛、肿胀或反复扭伤要进一步检查。"],
+      "managementGuidance": ["先练双脚承重，再扶稳练短时单脚平衡与双脚提踵。", "平地快走和上下楼稳定后再逐步恢复跑动，最后才是变向和落地。"],
+      "redFlags": ["新伤后关节畸形、明显骨点痛、不能负重或足部发凉麻木，尽快就医", "肿痛持续、反复打软或卡住，暂停运动并评估"],
+      "rehabExercises": ["ex-supported-balance", "ex-calf-raise"],
+      "prevention": ["ex-knee-to-wall", "ex-step-down"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-ankle-dorsiflex-right", "note": "有外侧踝扭伤史的运动员更常见伤侧背屈较小。若旧伤在右侧，可对照两侧膝触墙表现，天然侧差也很常见。", "status": "source-supported", "reference": {"name": "PubMed · 踝扭伤史与负重背屈差异", "url": "https://pubmed.ncbi.nlm.nih.gov/38835979/"}},
+        {"conditionId": "cond-knee-instability-right", "note": "慢性踝不稳人群在部分落地任务中屈膝较少。对照既往落地录像即可，不借此判定膝韧带损伤。", "status": "source-supported", "reference": {"name": "PubMed · 慢性踝不稳与落地动作综述", "url": "https://pubmed.ncbi.nlm.nih.gov/30761190/"}}
+      ],
+      "source": "AAOS · 踝关节扭伤与恢复",
+      "references": [
+        {"name": "AAOS · 踝关节扭伤与恢复", "url": "https://orthoinfo.aaos.org/en/diseases--conditions/sprained-ankle/"},
+        {"name": "NHS · 扶持平衡练习", "url": "https://www.nhs.uk/live-well/exercise/balance-exercises/"}
+      ],
+      "tags": ["足踝", "旧伤", "变向"],
+      "disclaimer": "用于整理日常表现和训练反应。持续或加重的不适请就医评估。"
+    },
+    {
+      "id": "cond-calf-strain",
+      "manualExerciseSelection": true,
+      "name": "小腿后侧拉伤后不适",
+      "aliases": ["小腿拉伤", "腓肠肌拉伤", "比目鱼肌拉伤", "小腿肚疼", "calf strain", "xiaotui lashang"],
+      "regions": ["region-calf-right", "region-calf-left"],
+      "system": "musculoskeletal",
+      "symptoms": "起跑或突然加速时小腿后方拉扯，之后走路蹬地发紧，上坡时更明显。",
+      "description": "小腿肌肉参与走路蹬地和跳跃。以下内容用于明确有运动诱因、已排除严重损伤且可以舒适行走后的观察。",
+      "selfTest": {
+        "exists": true,
+        "steps": ["记录发生时的速度、动作和位置，留意有无新发肿胀、变色或热感。", "观察正常走路是否跛行。突发剧痛或不明原因单侧肿痛时不要滚压或测试提踵。"],
+        "video": []
+      },
+      "differentialNotes": ["跟腱断裂和小腿肌肉损伤都可能让蹬地变弱。单侧肿热痛也可能是血栓，网页无法鉴别。"],
+      "managementGuidance": ["急性期停止跑跳，避免用力拉伸或按摩。走路恢复舒适后从扶持移重和小幅双脚提踵开始。", "先恢复平路快走，再短距离慢跑，最后恢复冲刺和跳跃。"],
+      "redFlags": ["单侧小腿突然肿热、疼痛或颜色改变，尽快就医排查血栓。伴胸痛、气短立即呼叫急救", "爆响后不能蹬地或明显无法负重，尽快急诊"],
+      "rehabExercises": ["ex-supported-balance", "ex-calf-raise"],
+      "prevention": ["ex-soleus-raise"],
+      "upstreamCauses": [],
+      "downstreamSymptoms": [
+        {"conditionId": "cond-achilles", "note": "后侧肌肉和跟腱都参与蹬地。记录痛在小腿肚还是脚跟上方，突发无力不要靠提踵鉴别。", "status": "needs-validation"},
+        {"conditionId": "cond-ankle-dorsiflex-right", "note": "走路恢复后，若右侧小腿仍紧，比较同一站距下两侧踝前移的舒适程度。", "status": "needs-validation"}
+      ],
+      "source": "University Hospitals of Derby and Burton NHS · 小腿拉伤",
+      "references": [
+        {"name": "University Hospitals of Derby and Burton NHS · 小腿拉伤", "url": "https://www.uhdb.nhs.uk/calf-strain"},
+        {"name": "NHS · 单侧下肢肿痛与血栓警讯", "url": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/"},
+        {"name": "AAOS · 跟腱疼痛与负荷", "url": "https://orthoinfo.aaos.org/en/diseases--conditions/achilles-tendinitis/"}
+      ],
+      "tags": ["小腿", "蹬地", "加速"],
+      "disclaimer": "用于整理日常表现和训练反应。持续或加重的不适请就医评估。"
     }
   ]
 }

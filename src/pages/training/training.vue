@@ -30,6 +30,9 @@
         </view>
 
         <template v-if="todayDay && !todayDay.isRest">
+          <view v-if="needsSafetyCheck" class="safety-note">
+            训练日准备来自通用模板。请先查看关注项的就医提示，跳过不符合当前恢复阶段的练习。
+          </view>
           <view class="section-heading"><view><text class="section-title">训练日准备</text><text class="section-note">只保留与今天训练主题直接相关的准备动作</text></view></view>
           <ExerciseCard
             v-for="exercise in todayPreparationExercises"
@@ -197,25 +200,38 @@
         <view class="library-toolbar">
           <view class="search-field surface-card">
             <PhMagnifyingGlass :size="19" />
-            <input v-model="query" placeholder="搜索动作、用途或目标肌群" aria-label="搜索动作" />
+            <input v-model="query" placeholder="搜索动作、肌群、器械或教练" aria-label="搜索动作" />
             <view v-if="query" class="clear-search" @tap="query = ''"><PhX :size="16" /></view>
           </view>
           <view class="category-row">
             <view v-for="category in categories" :key="category.id" class="category-chip" :class="{ active: categoryId === category.id }" @tap="categoryId = category.id">{{ category.label }}</view>
           </view>
         </view>
+        <view v-if="showPicks" class="picks-intro surface-card">
+          <text class="section-title">{{ db.strengthPicks.title }}</text>
+          <text class="picks-copy">{{ db.strengthPicks.summary }}</text>
+          <text class="section-note">{{ db.strengthPicks.note }}</text>
+        </view>
         <view class="section-heading"><view><text class="section-title">动作库</text><text class="section-note">{{ filteredExercises.length }} 个动作 · 点击展开完整说明与来源</text></view></view>
+        <view v-if="!filteredExercises.length" class="empty-state">
+          <text class="empty-state-title">没有匹配的动作</text>
+          <view class="secondary-button" @tap="query = ''; categoryId = 'all'">查看全部动作</view>
+        </view>
         <view class="exercise-grid">
-          <ExerciseCard
-            v-for="exercise in filteredExercises"
-            :key="exercise.id"
-            :id="exerciseAnchorId(exercise.id)"
-            :exercise="exercise"
-            trackable
-            :done="completedSet.has(exercise.id)"
-            :initially-expanded="targetExerciseId === exercise.id"
-            @update:done="toggleExercise(exercise.id, $event)"
-          />
+          <view v-for="exercise in filteredExercises" :key="exercise.id" :id="exerciseAnchorId(exercise.id)">
+            <view v-if="showPicks" class="pick-context">
+              <text class="pick-focus">{{ picksById[exercise.id].focus }}</text>
+              <text class="picks-copy">{{ picksById[exercise.id].reason }}</text>
+            </view>
+            <ExerciseCard
+              :exercise="exercise"
+              :reading="picksById[exercise.id]"
+              trackable
+              :done="completedSet.has(exercise.id)"
+              :initially-expanded="targetExerciseId === exercise.id"
+              @update:done="toggleExercise(exercise.id, $event)"
+            />
+          </view>
         </view>
       </view>
 
@@ -237,6 +253,7 @@ import {
   dailyCompletionSummary,
   exerciseIdsForPlanDay,
   exercisesForFunctionalModule,
+  getCondition,
   getExercise,
   selectedTrainingSplit,
   trainingSessionGroups,
@@ -252,6 +269,7 @@ const tabs = [
 ]
 const categories = [
   { id: 'all', label: '全部' },
+  { id: 'picks', label: '谭成义选读' },
   { id: 'mobility', label: '活动度' },
   { id: 'stability', label: '稳定' },
   { id: 'activate', label: '控制' },
@@ -294,6 +312,7 @@ const todayDay = computed(() => trainingDayForSplit(selectedSplitId.value, curre
 const orderedDays = computed(() => [1, 2, 3, 4, 5, 6, 0].map((weekday) => selectedSplit.value.days.find((day) => day.weekday === weekday)))
 const selectedDay = computed(() => selectedSplit.value.days.find((day) => day.weekday === selectedWeekday.value) || selectedSplit.value.days[0])
 const todayGroups = computed(() => trainingSessionGroups(selectedConditionIds.value, todayDay.value))
+const needsSafetyCheck = computed(() => selectedConditionIds.value.some(id => getCondition(id)?.manualExerciseSelection))
 const todayPreparationExercises = computed(() => todayGroups.value.preparationIds.map(getExercise).filter(Boolean))
 const todayPersonalRehabExercises = computed(() => todayGroups.value.personalRehabIds.map(getExercise).filter(Boolean))
 const progressSummary = computed(() => dailyCompletionSummary(todayGroups.value.allIds, completedExerciseIds.value))
@@ -354,12 +373,18 @@ const exerciseUsageText = (() => {
   return usages
 })()
 
+const picksById = Object.fromEntries(db.strengthPicks.items.map((item) => [item.exerciseId, item]))
+const pickExercises = db.strengthPicks.items.map((item) => getExercise(item.exerciseId))
+const showPicks = computed(() => categoryId.value === 'picks' || /谭成义|谭师/.test(query.value))
 const filteredExercises = computed(() => {
   const keyword = query.value.trim().toLowerCase()
-  return db.exercises.filter((exercise) => {
-    const categoryMatches = categoryId.value === 'all' || exercise.category === categoryId.value
-    const text = [exercise.name, exercise.purpose, ...(exercise.targetMuscles || []), exerciseUsageText.get(exercise.id) || ''].join(' ').toLowerCase()
-    return categoryMatches && (!keyword || text.includes(keyword))
+  return (showPicks.value ? pickExercises : db.exercises).filter((exercise) => {
+    const categoryMatches = ['all', 'picks', exercise.category].includes(categoryId.value)
+    const pick = picksById[exercise.id]
+    const text = [exercise.name, exercise.purpose, ...(exercise.targetMuscles || []), ...(exercise.equipment || []),
+      exerciseUsageText.get(exercise.id), ...(pick ? [db.strengthPicks.title, '谭师', pick.focus, ...pick.aliases] : []),
+    ].join(' ').toLowerCase()
+    return categoryMatches && keyword.split(/\s+/).every((term) => text.includes(term))
   })
 })
 
@@ -395,6 +420,7 @@ activeTrackId.value = selectedSportTrackId.value || db.functionalTracks[0]?.id |
 
 onLoad((options) => {
   if (tabs.some((tab) => tab.id === options?.mode)) mode.value = options.mode
+  if (mode.value === 'library' && options?.category === 'picks') categoryId.value = 'picks'
   const requestedExercise = typeof options?.exercise === 'string' && getExercise(options.exercise) ? options.exercise : ''
   if (!requestedExercise) return
   targetExerciseId.value = requestedExercise
@@ -413,6 +439,7 @@ onLoad((options) => {
 .training-tabs { overflow-x: auto; scrollbar-width: none; }
 .training-tabs .segmented-item { min-width: 84px; flex: 1 0 auto; }
 .training-view { margin-top: 18px; }
+.training-view .safety-note { margin-top: 14px; }
 .compact-heading { margin-top: 0; }
 .session-summary { padding: 18px; display: flex; align-items: center; gap: 14px; }
 .summary-icon { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; flex: 0 0 56px; color: var(--color-teal-700); background: var(--color-teal-050); border-radius: 17px; }
@@ -495,6 +522,10 @@ onLoad((options) => {
 .purpose-strip { padding: 10px 13px; display: flex; align-items: flex-start; gap: 9px; color: var(--color-text-secondary); background: var(--color-teal-050); border: 1px solid var(--border-soft); border-bottom: 0; border-radius: var(--radius-md) var(--radius-md) 0 0; font-size: 11px; line-height: 1.5; }
 .purpose-strip text { flex: 0 0 auto; color: var(--color-teal-700); font-weight: 760; }
 .library-toolbar { display: grid; gap: 10px; }
+.picks-intro { margin-top: 16px; padding: 18px; }
+.picks-copy { display: block; margin: 7px 0; font-size: 14px; line-height: 1.65; color: var(--color-text-secondary); }
+.pick-context { margin: 0 0 10px 3px; padding-left: 12px; border-left: 3px solid var(--color-teal-500); }
+.pick-focus { font-size: 14px; color: var(--color-teal-700); font-weight: 750; }
 .search-field { min-height: 52px; padding: 0 15px; display: flex; align-items: center; gap: 10px; color: var(--color-teal-700); }
 .search-field input { min-width: 0; height: 52px; flex: 1; color: var(--color-text); font-size: 14px; }
 .clear-search { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
@@ -512,6 +543,7 @@ onLoad((options) => {
   .module-selector { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .exercise-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .exercise-grid :deep(.exercise-card) { margin-bottom: 0; }
+  .exercise-grid .pick-context { min-height: 97px; }
 }
 
 @media (max-width: 430px) {

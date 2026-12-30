@@ -7,7 +7,7 @@
 export function openUrl(url) {
   if (!url) return
   // #ifdef H5
-  window.open(url, '_blank')
+  window.open(url, '_blank', 'noopener,noreferrer')
   // #endif
   // #ifdef APP-PLUS
   plus.runtime.openURL(url)

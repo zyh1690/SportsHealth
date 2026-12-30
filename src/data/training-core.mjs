@@ -13,8 +13,8 @@ export function splitDayForWeekday(split, weekday) {
 
 const UPPER_FOCUS = /胸|背|肩|手臂|上肢|推|拉/
 const LOWER_FOCUS = /腿|下肢|蹲|髋/
-const UPPER_REGIONS = /thoracic|scapula|shoulder|neck|elbow|chest/
-const LOWER_REGIONS = /ankle|knee|hip|pelvis|lumbar/
+const UPPER_REGIONS = /thoracic|scapula|shoulder|neck|elbow|wrist|chest/
+const LOWER_REGIONS = /ankle|calf|thigh|knee|hip|glute|pelvis|lumbar|abdomen/
 
 function focusArea(focus = '') {
   if (focus.includes('全身')) return 'all'
@@ -65,7 +65,7 @@ export function trainingDayExerciseGroups({
   const selectedSet = new Set(selectedConditionIds)
   const area = focusArea(day.focus)
   const relevantConditions = conditions.filter((condition) =>
-    selectedSet.has(condition.id) && conditionMatchesArea(condition, area))
+    selectedSet.has(condition.id) && !condition.manualExerciseSelection && conditionMatchesArea(condition, area))
   const candidates = uniqueStrings([
     ...relevantConditions.flatMap((condition) => condition.rehabExercises || []),
     ...relevantConditions.flatMap((condition) => condition.prevention || []),

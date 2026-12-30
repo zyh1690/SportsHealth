@@ -7,7 +7,7 @@
 
     <view class="section-title">该部位的常见问题</view>
     <view v-if="list.length">
-      <ConditionCard v-for="c in list" :key="c.id" :condition="c" />
+      <ConditionCard v-for="c in list" :key="c.id" :condition="c" selectable :selected="selectedSet.has(c.id)" @toggle="toggleCondition" />
     </view>
     <view v-else class="empty surface-card">
       <text class="empty-title">暂无专门条目</text>
@@ -22,7 +22,9 @@ import { ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import ConditionCard from '../../components/ConditionCard.vue'
 import { getRegion, conditionsForRegion } from '../../data/index.js'
+import { useWorkspace } from '../../stores/workspace.js'
 
+const { selectedSet, toggleCondition } = useWorkspace()
 const region = ref(null)
 const list = ref([])
 

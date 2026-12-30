@@ -48,7 +48,7 @@ export interface ChainLink {
   note: string;
   /** 展示依据：个人记录、一般资料支持、仍需进一步验证 */
   status: 'personal-observation' | 'source-supported' | 'needs-validation';
-  /** 仅当资料直接支持当前关联时提供，并允许标记为 source-supported */
+  /** 只有直接支持当前关联的资料允许标记为 source-supported，背景资料仍需验证 */
   reference?: {
     name: string;
     url: string;
@@ -90,6 +90,8 @@ export interface Condition {
 
   /** 康复训练动作（Exercise id） */
   rehabExercises: string[];
+  /** 需要按恢复阶段自行选练，不从此问题自动生成今日任务 */
+  manualExerciseSelection?: boolean;
   /** 预防训练动作（Exercise id） */
   prevention: string[];
 
@@ -105,6 +107,26 @@ export interface Condition {
   references?: { name: string; url: string }[];
   tags?: string[];
   disclaimer: string;
+}
+
+/** 场景只选择节点，关系来自同一份身体问题图谱。 */
+export interface ChainScenario {
+  name: string;
+  observation: string;
+  conditionIds: string[];
+}
+
+export interface StrengthPicks {
+  title: string;
+  summary: string;
+  note: string;
+  items: {
+    exerciseId: string;
+    focus: string;
+    aliases: string[];
+    reason: string;
+    sources: { name: string; url: string }[];
+  }[];
 }
 
 export type ExerciseCategory =
